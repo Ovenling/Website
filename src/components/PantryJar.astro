@@ -70,16 +70,14 @@ const {item} = Astro.props;
     width: 66%;
     height: 56%;
     bottom: 11%;
-    display: flex;
-    align-items: end;
-    justify-content: center;
     transform: translateY(calc(-124% * var(--lift))) scale(calc(1 - 0.27 * var(--lift)))
       rotate(calc(-12deg * var(--lift)));
     transform-origin: bottom;
   }
   .load img {
-    width: auto;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-position: center bottom;
     object-fit: contain;
     filter: drop-shadow(0 3px 2px var(--shade)) !important;
   }

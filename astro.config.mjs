@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { satteri, satteriCreateHighlightFn } from '@astrojs/markdown-satteri';
 import svelte from '@astrojs/svelte';
+import { imageDimensions } from './src/lib/image-dimensions.mjs';
 
 const highlightCode = await satteriCreateHighlightFn('shiki');
 const highlightFencedCode = {
@@ -30,6 +31,18 @@ export default defineConfig({
     processor: satteri({
       features: { rawHtml: true },
       hastPlugins: [highlightFencedCode, {
+        name: 'docs-image-dimensions',
+        element: {
+          filter: ['img'],
+          async visit(node, context) {
+            const { src, width, height } = node.properties;
+            if (!src?.startsWith('/images/') || width || height) return;
+            const size = await imageDimensions(src);
+            context.setProperty(node, 'width', size.width);
+            context.setProperty(node, 'height', size.height);
+          },
+        },
+      }, {
         name: 'docs-video-playback',
         element: {
           filter: ['video'],

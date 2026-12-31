@@ -94,6 +94,7 @@
 .showcase .mast-brand img {
   width: 128px;
   height: auto;
+  aspect-ratio: 1190 / 329;
 }
 .showcase .mast-product {
   border-color: var(--whitewash);

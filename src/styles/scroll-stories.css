@@ -76,6 +76,7 @@
   box-shadow: 0.09em 0.1em var(--night);
 }
 .return-scene img {
+  flex-shrink: 0;
   width: min(35%, 320px);
   transform: translateY(calc(var(--entry) * 45%))
     rotate(calc((var(--journey) - 0.4) * 125deg));

@@ -64,6 +64,7 @@ html.coffee .product-site:not(.showcase) {
   color: var(--accent);
 }
 .feature-heading img {
+  flex-shrink: 0;
   width: min(27%, 185px);
   mix-blend-mode: multiply;
 }

@@ -1,4 +1,5 @@
 ---
+import { imageDimensions } from '../lib/image-dimensions.mjs';
 import EditionImage from '../components/EditionImage.astro';
 import BackToTop from '../components/BackToTop.astro';
 import pause from 'lucide-static/icons/pause.svg?raw';
@@ -21,12 +22,13 @@ const kitchenArt: Record<string,string> = {
   'cookie-cutter':'dive/cutter', swirl:'dive/bun', layercake:'dive/cake', parchment:'parchment',
   'rolling-pin':'dive/pin', pantry:'pantry', toast:'dive/toaster', 'yellow-pi':'dive/pi',
 };
+const returnImage = `/images/${kitchenArt[slug]}.webp`;
 const Wordmark = chapterTitle ? 'img' : EditionImage;
 const brand = {
   src: '/images/wordmark.png',
   alt: 'ovenl.ing',
-  width: 1148,
-  height: 258,
+  width: 1200,
+  height: 275,
   animatedSrc: chapterTitle ? undefined : '/images/dive/logo.webp',
 };
 const title = `${chapterTitle ?? name} — Ovenling`;
@@ -74,7 +76,7 @@ const hasDocs = !chapterTitle && (await getCollection('productDocs', (entry) => 
   {!chapterTitle && <template id="animated-return">
     <a href={'/#'+slug} class="return-scene">
       <span>Back to the kitchen</span>
-      <img src={'/images/'+kitchenArt[slug]+'.webp'} alt="" loading="lazy" />
+      <img src={returnImage} {...await imageDimensions(returnImage)} alt="" loading="lazy" />
     </a>
     <BackToTop />
   </template>}

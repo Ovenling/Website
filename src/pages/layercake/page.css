@@ -217,7 +217,7 @@
   }
 
   .cake-stage img {
-    aspect-ratio: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .cake-native {
