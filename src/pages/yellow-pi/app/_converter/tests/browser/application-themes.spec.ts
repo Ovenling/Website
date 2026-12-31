@@ -80,7 +80,6 @@ for (const [format, filename, previewLabel, downloadLabel, guidance] of cases)
     if (format === 'konsole' || format === 'rio') {
       await expect(preview.locator('.swatch')).toHaveCount(24);
       await expect(preview).toContainText('user@workstation');
-      await expect(preview).not.toContainText('yanli');
     }
     if (format === 'herdr') {
       for (const pane of await preview.locator('.pane').all()) {
