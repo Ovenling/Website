@@ -78,3 +78,11 @@ the full guides.
 The production build is the static `dist/` directory. `npm run build` runs Astro
 once to generate the site and text references, then checks the Layercake
 download and FFmpeg links and the Yellow π converter’s production output.
+
+For Cloudflare Workers Builds, use `npm run build` as the build command and
+`npx wrangler deploy` as the deploy command. The root `wrangler.jsonc` serves
+`dist/` as static assets. Keep its `name` aligned with the Worker name in
+Cloudflare. The site needs no server entry point or Astro Cloudflare adapter.
+
+After building, run `npx wrangler deploy --dry-run` to check the configuration
+without publishing.
