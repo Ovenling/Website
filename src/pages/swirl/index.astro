@@ -1,0 +1,66 @@
+---
+import EditionImage from '../../components/EditionImage.astro';
+import Animated from '../../components/animated/Swirl.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductDocsLink from '../../components/ProductDocsLink.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+import './page.css';
+
+import { features } from '../../features/swirl';
+---
+
+<ProductLayout
+  name="Swirl"
+  slug="swirl"
+  description="Build a radial menu on Linux or Windows with Swirl. Arrange shortcuts around the pointer and choose which menu opens in each app."
+  mainClass="swirl-page"
+>
+  <section class="swirl-stage" aria-labelledby="swirl-stage-title">
+    <div class="wrap swirl-stage-inner">
+      <div class="swirl-intro">
+        <h1 id="swirl-stage-title">Swirl</h1>
+        <p>Bring up a circle of shortcuts around your pointer on Linux or Windows.</p>
+        <ProductDocsLink />
+      </div>
+      <figure class="swirl-orbit">
+        <img
+          src="/images/products/swirl/classic-menu-docs.webp"
+          width="482"
+          height="482"
+          alt="Swirl’s Classic menu on Linux with six circular shortcuts and Terminal selected"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap swirl-features" id="features" aria-labelledby="swirl-features-title">
+    <div class="feature-heading">
+      <h2 class="section-title" id="swirl-features-title">Press, steer, release.</h2>
+      <EditionImage src="/images/swirl.webp" width="540" height="362" alt="" loading="lazy" />
+    </div>
+    <ProductFeatures product="swirl" features={features} width={1380} height={1020} />
+  </section>
+
+  <Animated slot="animated" />
+  <Fragment slot="guide">
+  <section class="wrap swirl-guide" id="guide" aria-labelledby="swirl-guide-title">
+    <div class="swirl-guide-header">
+      <h2 class="section-title" id="swirl-guide-title">Build a shortcut menu</h2>
+      <p>
+        Open <strong>Swirl Settings</strong> from Start on Windows or run <code>swirl-editor</code> on Linux.
+        Add your favorite apps and save. With Swirl running, press <a href="/swirl/docs/#windows">Ctrl+Alt+Space on Windows</a> or run <a href="/swirl/docs/#linux-on-x11-or-wayland"><code>swirl show</code> on Linux</a>.
+      </p>
+    </div>
+    <figure>
+      <img
+        src="/images/products/swirl/editor-docs.webp"
+        width="1500"
+        height="1000"
+        alt="Swirl’s editor with Menus and Items columns, the Work wheel, and a Firefox rule for the left half of the screen"
+        loading="lazy"
+      />
+    </figure>
+  </section>
+  </Fragment>
+</ProductLayout>

@@ -1,0 +1,20 @@
+[colors]
+background = '#18212b'
+foreground = '#e4eaf0'
+cursor_bg = '#e4eaf0'
+cursor_fg = '#18212b'
+cursor_border = '#e4eaf0'
+selection_fg = 'none'
+selection_bg = 'rgba(64, 91, 120, 0.5)'
+ansi = ['#18212b', '#d86767', '#82b580', '#dfbc6b', '#80aadd', '#b69cd8', '#80c7cb', '#e4eaf0']
+brights = ['#728293', '#e98b8b', '#a3d4a1', '#f1d88e', '#a4c7f1', '#d2b8f0', '#a4e3e5', '#ffffff']
+[colors.indexed]
+16 = '#ab7654'
+255 = '#102030'
+[colors.tab_bar.active_tab]
+bg_color = '#405b78'
+fg_color = '#ffffff'
+intensity = 'Bold'
+italic = true
+[metadata]
+name = 'Harbor'

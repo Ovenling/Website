@@ -1,0 +1,63 @@
+---
+import BackToTop from '../../components/BackToTop.astro';
+import CoffeeSwitch from '../CoffeeSwitch.astro';
+import catalog from '../../home-apps.json';
+import menu from 'lucide-static/icons/menu.svg?raw';
+import pause from 'lucide-static/icons/pause.svg?raw';
+import play from 'lucide-static/icons/play.svg?raw';
+import down from 'lucide-static/icons/chevrons-down.svg?raw';
+import Wordmark from '../../components/Wordmark.astro';
+import KitchenScene from '../../components/KitchenScene.astro';
+import '../../styles/dive.css';
+
+const apps = catalog.filter(app => app.slug !== 'cookie-factory');
+const treats = [
+  ['cake', 'layercake', 'Layercake', 510, 505],
+  ['cutter', 'cookie-cutter', 'Cookie Cutter', 480, 460],
+  ['butter', 'toast', 'Toast', 430, 390],
+  ['bun', 'swirl', 'Swirl', 610, 455],
+] as const;
+---
+
+  <a class="skip-link" href="#projects">Skip to projects</a>
+  <div class="vortex" aria-hidden="true">
+    <img src="/images/dive/tunnel.webp" alt="" fetchpriority="high" />
+    <canvas id="syrup"></canvas>
+    <canvas id="sprinkles"></canvas>
+  </div>
+  <nav class="controls" aria-label="Homepage">
+    <CoffeeSwitch returning />
+    <button popovertarget="directory">All apps <Fragment set:html={menu} /></button>
+    <button id="motion" aria-label="Pause motion" hidden>
+      <Fragment set:html={pause} /><Fragment set:html={play} />
+    </button>
+    <div id="directory" popover="auto">
+      {apps.map(app => <a href={'/'+app.slug+'/'}>{app.name}<small>{app.category}</small></a>)}
+    </div>
+  </nav>
+  <header id="top" tabindex="-1">
+    <div class="sweets">
+      {treats.map(([art, slug, name, width, height]) => (
+        <a class={'treat '+art} href={'/'+slug+'/'} aria-label={name}>
+          <img src={'/images/dive/'+art+'.webp'} width={width} height={height} alt="" />
+          <span>{name}</span>
+        </a>
+      ))}
+    </div>
+    <h1>
+      <Wordmark />
+      <span class="tagline">Software from my kitchen.</span>
+    </h1>
+    <a class="plunge" href="#projects"><Fragment set:html={down} />Explore the apps</a>
+  </header>
+  <main id="projects" aria-label="Ovenling projects">
+    {apps.map(app => (
+      <KitchenScene app={app} apps={apps} />
+    ))}
+  </main>
+  <BackToTop />
+  <footer>
+
+    <p>These tools are still in development. Expect bugs before version 1.0. Updates may break older setups.</p>
+    <p>Disclaimer: These tools are made with AI.</p>
+  </footer>

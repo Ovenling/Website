@@ -1,0 +1,227 @@
+/* Hallmark · shape: Shelf and recipe · genre: editorial · theme: Ovenling · axes: oat/serif/paprika · posture: cupboard · hero: centered shelf · nav: shared masthead · footer: shared imprint · signature: app shelf beside Pantry’s jars · v2.0.0 */
+/* Critique: Keep the real shelf legible and give the jars an adjacent space of their own. */
+.pantry-page {
+  --accent: #8d3223;
+  --surface: #f8eed7;
+  --accent-text: #fffaf0;
+  --pantry-olive: #373e27;
+  --pantry-olive-paper: #e2e4cb;
+  --pantry-rule: #aaa285;
+  --pantry-stage: #e9d8b3;
+  --pantry-ink: #24261a;
+}
+
+.pantry-page h1,
+.pantry-page h2,
+.pantry-page h3 {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.pantry-hero {
+  background: var(--surface);
+  padding-block: 62px 57px;
+}
+
+.pantry-lead {
+  container-type: inline-size;
+  text-align: center;
+}
+
+.pantry-lead h1 {
+  max-width: 14ch;
+  margin: 0 auto;
+  color: var(--pantry-ink);
+  font-family: var(--display);
+  font-size: clamp(4.3rem, 8vw, 7.2rem);
+  font-weight: 770;
+  letter-spacing: -.045em;
+  word-spacing: .025em;
+  line-height: 1.02;
+}
+
+.pantry-lead p {
+  width: min(100%, 44ch);
+  margin: 18px auto 0;
+  font-size: 1.14rem;
+  line-height: 1.45;
+}
+
+.pantry-showcase {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  column-gap: clamp(22px, 5.4vw, 71px);
+  width: min(100%, 885px);
+  margin: 40px auto 0;
+  padding-inline: clamp(12px, 3.8vw, 44px);
+}
+
+.pantry-showcase::before {
+  position: absolute;
+  z-index: -1;
+  inset: 21% 0 25px;
+  border-block: 1px solid var(--pantry-rule);
+  background: var(--pantry-stage);
+  content: "";
+}
+
+.pantry-grid-screen {
+  align-self: end;
+  min-width: 0;
+  margin: 0;
+}
+
+.pantry-grid-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.pantry-grid-screen figcaption {
+  margin-top: 10px;
+}
+
+.pantry-art {
+  align-self: end;
+  width: 109%;
+  max-width: 109%;
+  height: auto;
+  margin: 0 0 11px -5%;
+}
+
+.pantry-features {
+  --paper-rule: var(--pantry-rule);
+  --accent: var(--pantry-olive-paper);
+  --focus: var(--apricot);
+  background: var(--pantry-olive);
+  color: var(--accent-text);
+  padding-block: 61px 69px;
+}
+
+.pantry-guide h3 {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 680;
+  line-height: 1.2;
+}
+
+.pantry-guide {
+  padding-block: 74px 86px;
+}
+
+.pantry-guide-heading > p {
+  margin-top: 12px;
+}
+
+.pantry-guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.03fr);
+  align-items: start;
+  gap: clamp(29px, 5.6vw, 73px);
+  margin-top: 31px;
+}
+
+.pantry-recipe {
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.pantry-recipe > li {
+  border-top: 1px solid var(--pantry-rule);
+  padding: 17px 0 21px;
+}
+
+.pantry-recipe > li::marker {
+  color: var(--accent);
+  font-weight: 750;
+}
+
+.pantry-recipe h3 {
+  display: inline;
+  margin-left: 4px;
+}
+
+.pantry-recipe p,
+.pantry-rows > p {
+  margin-top: 7px;
+}
+
+.pantry-recipe code,
+.pantry-recipe kbd {
+  font-family: var(--mono);
+  font-size: 0.83rem;
+}
+
+.pantry-rows {
+  padding: clamp(14px, 2.3vw, 29px);
+  background: var(--pantry-olive-paper);
+  color: var(--pantry-olive);
+}
+
+.pantry-rows figure {
+  margin: 0 0 19px;
+}
+
+.pantry-rows img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.pantry-rows figcaption {
+  margin-top: 8px;
+}
+
+.pantry-rows h3 {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .pantry-hero {
+    padding-block: 50px;
+  }
+
+  .pantry-lead h1 {
+    font-size: clamp(3.4rem, 10.7vw, 5.7rem);
+  }
+
+  .pantry-guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pantry-rows {
+    width: min(100%, 520px);
+  }
+}
+
+@media (max-width: 520px) {
+  .pantry-lead h1 {
+    font-size: min(3.4rem, 15.5cqi);
+  }
+
+  .pantry-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 12px;
+  }
+
+  .pantry-showcase::before {
+    inset: 15% 0 10px;
+  }
+
+  .pantry-art {
+    justify-self: start;
+    width: min(100%, 190px);
+    margin: 0;
+  }
+
+  .pantry-features,
+  .pantry-guide {
+    padding-block: 53px;
+  }
+}

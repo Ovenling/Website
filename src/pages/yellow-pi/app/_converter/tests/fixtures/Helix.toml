@@ -1,0 +1,39 @@
+# Original Yellow Pi fixture.
+"ui.background" = { bg = "base" }
+"ui.text" = "text"
+"ui.selection" = { fg = "text", bg = "selected" }
+"ui.cursor" = { fg = "base", bg = "text" }
+"ui.linenr" = "muted"
+"ui.linenr.selected" = { fg = "blue", modifiers = ["bold"] }
+"ui.statusline" = { fg = "text", bg = "surface" }
+"ui.statusline.inactive" = { fg = "muted", bg = "surface" }
+"ui.menu" = { fg = "text", bg = "surface" }
+"ui.menu.selected" = { fg = "text", bg = "selected" }
+"comment" = { fg = "muted", modifiers = ["italic"] }
+"keyword" = { fg = "blue", modifiers = ["bold"] }
+"keyword.control" = "magenta"
+"function" = "blue"
+"type" = "cyan"
+"constant" = "magenta"
+"constant.numeric" = "yellow"
+"string" = "green"
+"variable" = "text"
+"warning" = "yellow"
+"error" = "red"
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"markup.bold" = { modifiers = ["bold"] }
+"markup.link.url" = { fg = "cyan", modifiers = ["underlined"] }
+rainbow = ["red", { fg = "blue", modifiers = ["bold"] }]
+
+[palette]
+base = "#1b2028"
+text = "#dee5ef"
+surface = "#282f3b"
+selected = "#425d86"
+muted = "#929ead"
+blue = "#82aaff"
+red = "#ee7777"
+green = "#a0c980"
+yellow = "#e8c77c"
+magenta = "#c89df0"
+cyan = "#7dc9c2"

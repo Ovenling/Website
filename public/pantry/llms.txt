@@ -1,0 +1,58 @@
+# Pantry
+
+> Pantry keeps files, images, links, and notes on named desktop shelves on Windows and Linux (X11 or Wayland). Files and folders point to the originals. Hiding a shelf keeps its contents.
+
+## Edit the settings
+
+Use UTF-8 TOML. On Linux the settings folder is `$XDG_CONFIG_HOME/ing.ovenl.pantry/`, normally `~/.config/ing.ovenl.pantry/`. On Windows it is `%APPDATA%\ing.ovenl.pantry\`.
+
+- Edit `config.toml` for app settings and shelf defaults. Leave generated `config.nix.toml` files alone. The user file overrides managed values one field at a time.
+- Edit `shelves/Work.toml` for an existing shelf named Work. Use the exact shelf name from `pantry list-shelves`. Omitted fields inherit the named defaults, then the global defaults. On Linux, keep `shelves/` private (`0700`) and its TOML files private (`0600`).
+- Merge settings into existing tables. Preserve unrelated fields and comments. In TOML, put top-level keys before the first table.
+
+Example `config.toml` for a dark theme, square tiles, and a shortcut for Work:
+
+```toml
+theme = "darcula"
+
+[view]
+mode = "squares"
+square_size = 128
+grouping = "type"
+
+[pantries.Work]
+toggle = ["Ctrl+Alt+W"]
+```
+
+If Work doesn’t exist yet, choose **Add shelf…** in Settings or run `pantry --shelf Work config set view.mode rows`. Then check `shelves/Work.toml`. To show compact rows just on Work, use these values.
+
+```toml
+version = 1
+
+[view]
+mode = "rows"
+row_width = 240
+```
+
+Use `"squares"` or `"rows"` for the mode and `"flat"`, `"type"`, or `"color"` for grouping. Leave at least one layout enabled. Use `64` to `256` for `square_size` and `160` to `320` for `row_width`.
+
+The `toggle` in `[global_shortcuts]` defaults to `["Ctrl+Alt+P"]` and applies only to Main Shelf. A `toggle` in `[pantries."Main Shelf"]` overrides it. A top-level `toggle` in each shelf file, such as `shelves/Work.toml`, takes priority over that shelf’s entry in `config.toml`. Use `[]` to disable a shortcut. In Settings, select a name under **Saved shelves** and find **Global shortcuts**.
+
+Keyboard shortcuts work on Windows, X11, and Wayland with `xx-hotkey-v1`. On Windows, X11, or GNOME with the Pantry companion, a shelf can use one gesture such as `toggle = ["Ctrl+Shift+Shake"]` instead of keys.
+
+Set the top-level `renderer` in `config.toml` to `"cpu"` or `"gpu"`. Linux defaults to CPU and offers OpenGL. Windows prefers Direct3D 12 with CPU fallback. Under `[animation]`, use `shelf` and `items` for independent motion controls.
+
+## Apply and verify
+
+**Restart Pantry after direct file edits** to ensure all running shelves and shortcuts pick up the changes. Settings rereads the files when focused and before Apply. Changes made through Settings or `pantry config set` usually apply live. A renderer change always needs a restart. Save pending edits first. Restarting clears Undo history but keeps saved items.
+
+- Linux with the user service: `systemctl --user restart ing.ovenl.pantry.service`.
+- Standalone Linux: run `pantry --stop-daemon`, then `pantry settings`.
+- Windows: choose **Quit Pantry** from the tray and reopen **Pantry Settings** from Start. In PowerShell the executable is `& "$env:LOCALAPPDATA\Programs\Pantry\pantry.exe"`.
+- Check the effective settings with `pantry config show --global` and `pantry --shelf Work config show`. Check theme names with `pantry list-themes`.
+
+## Reference
+
+- [Pantry](https://ovenl.ing/pantry/)
+- [Settings and saved data](https://ovenl.ing/pantry/docs/settings-and-storage/)
+- [Full settings guide](https://ovenl.ing/pantry/llms-full.txt)

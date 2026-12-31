@@ -1,0 +1,33 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: readonly Heading[];
+  class?: string;
+}
+
+const { headings, class: className } = Astro.props;
+const items: { heading: Heading; subheadings: Heading[] }[] = [];
+
+for (const heading of headings) {
+  const parent = items.at(-1);
+  if (parent && heading.depth > parent.heading.depth) {
+    parent.subheadings.push(heading);
+  } else {
+    items.push({ heading, subheadings: [] });
+  }
+}
+---
+
+<ul class={className}>
+  {items.map(({ heading, subheadings }) => (
+    <li>
+      <a href={`#${encodeURIComponent(heading.slug)}`}>{heading.text}</a>
+      {subheadings.length > 0 && <Astro.self headings={subheadings} />}
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,61 @@
+# Swirl
+
+> Swirl opens a radial menu around the pointer on Linux (X11 or Wayland) and Windows. Menus can launch apps, open files, send keystrokes, or run commands. Rules select a menu by active app, window title, monitor, or pointer position.
+
+## Edit the menu library
+
+Linux uses `$XDG_CONFIG_HOME/ing.ovenl.swirl/`, normally `~/.config/ing.ovenl.swirl/`. Windows uses `%APPDATA%\ing.ovenl.swirl\`. Use UTF-8 TOML. Keep the exact key capitalization. Swirl leaves old Lua files untouched.
+
+- `config.toml` starts with `schemaVersion = 1` and holds global appearance, behavior, menu order, and the default menu ID.
+- `menus/<name>.toml` defines one menu and its items. Use unique IDs. Reference the menu ID, not the displayed label.
+- `shortcuts.toml` assigns global keys on Windows, X11, and Wayland desktops with `xx-hotkey-v1`. A menu item's `shortcut` works only when the menu is open.
+- Keep generated `*.nix.toml` files intact. Change the matching writable TOML file. Merge edits with existing settings, preserving other menu IDs, items, and bindings.
+
+Example `config.toml` for a library with a menu called `main`:
+
+```toml
+schemaVersion = 1
+defaultMenu = "main"
+menuOrder = ["main"]
+
+[theme]
+preset = "round"
+```
+
+Matching `menus/main.toml` for Linux with Kitty installed. On Windows use `argv = ["notepad.exe"]` and adjust the label.
+
+```toml
+id = "main"
+label = "Main"
+
+[[items]]
+id = "terminal"
+label = "Terminal"
+shortcut = "t"
+
+[items.action]
+type = "exec"
+argv = ["kitty"]
+```
+
+Optional `shortcuts.toml` to open the menu by holding the keys and select by releasing them:
+
+```toml
+[[bindings]]
+shortcut = "Ctrl+Alt+Space"
+hold = true
+```
+
+The shortcuts file replaces the default set unless it explicitly inherits groups. Put `inherit = ["drag", "named"]` before the first binding to keep those groups while replacing the default menu shortcut.
+
+## Apply and verify
+
+**No daemon restart is needed.** Swirl watches the files and reloads valid changes automatically. Invalid changes leave the last working configuration active. Reopen the editor to see external changes. If it reports a conflict when saving, **Keep editing** preserves the draft and **Reload from disk** discards unsaved edits.
+
+Check the whole library with `swirld --check` on Linux or `& "$env:LOCALAPPDATA\Programs\Swirl\swirld.exe" --check` in PowerShell. Do not pass a single menu file as the argument. The optional filename is for a standalone configuration containing `[[menus]]`. Use `swirl status` to inspect shortcut registration and `swirl show` to try the wheel.
+
+## Reference
+
+- [Swirl](https://ovenl.ing/swirl/)
+- [Menu library](https://ovenl.ing/swirl/docs/configuration/)
+- [Full settings guide](https://ovenl.ing/swirl/llms-full.txt)

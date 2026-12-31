@@ -1,0 +1,71 @@
+---
+import EditionImage from '../../components/EditionImage.astro';
+import Animated from '../../components/animated/CookieCutter.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductDocsLink from '../../components/ProductDocsLink.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+import './page.css';
+
+import { features } from '../../features/cookie-cutter';
+---
+
+<ProductLayout
+  name="Cookie Cutter"
+  slug="cookie-cutter"
+  description="Take screenshots on Linux and Windows 11 with Cookie Cutter. Select several areas at once, add arrows and captions, and copy or save the result."
+  mainClass="cookie-page"
+>
+  <section class="cookie-cover" aria-labelledby="cookie-cover-title">
+    <div class="wrap cookie-cover-grid">
+      <div class="cookie-cover-copy">
+        <h1 id="cookie-cover-title">Cookie<br /> Cutter</h1>
+        <p>Capture and mark up screenshots on Linux and Windows 11.</p>
+        <ProductDocsLink />
+      </div>
+      <figure class="cookie-specimen">
+        <div class="cookie-specimen-frame">
+          <img
+            src="/images/products/cookie-cutter/editor-docs.webp"
+            width="1920"
+            height="1080"
+            alt="Cookie Cutter’s full toolbar in one row above a captured color palette"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="doc-meta">A color palette open in Cookie Cutter</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap cookie-features" id="features" aria-labelledby="cookie-features-title">
+    <div class="feature-heading">
+      <h2 class="section-title" id="cookie-features-title">Choose what to show.</h2>
+      <EditionImage src="/images/cookie-cutter.webp" width="900" height="720" alt="" loading="lazy" />
+    </div>
+    <ProductFeatures product="cookie-cutter" features={features} width={1440} height={810} />
+  </section>
+
+  <Animated slot="animated" />
+  <Fragment slot="guide">
+  <section class="wrap cookie-guide" id="guide" aria-labelledby="cookie-guide-title">
+    <div class="cookie-guide-copy">
+      <h2 class="section-title" id="cookie-guide-title">Your first screenshot</h2>
+      <ol>
+        <li>On Windows, open <strong>Cookie Cutter Settings</strong> from Start, <a href="/cookie-cutter/docs/configuration/#global-capture-shortcuts">set a capture shortcut</a> and press it. On Linux, <a href="/cookie-cutter/docs/#linux-on-x11-or-wayland">start the user service</a> and run <code>cookie-cutter capture</code>.</li>
+        <li>Click an outlined panel or drag around the area you want. Drag again to add another area, then choose a tool to mark it up.</li>
+        <li>Choose <strong>Copy</strong> or <strong>Save</strong>. The selection lines won’t appear in the screenshot.</li>
+      </ol>
+    </div>
+    <figure>
+      <img
+        src="/images/products/cookie-cutter/annotate-docs.webp"
+        width="1920"
+        height="1080"
+        alt="Cookie Cutter showing a crop around two swatches with a red arrow and numbered markers"
+        loading="lazy"
+      />
+      <figcaption class="doc-meta">An arrow and numbered labels mark the two colors to compare</figcaption>
+    </figure>
+  </section>
+  </Fragment>
+</ProductLayout>

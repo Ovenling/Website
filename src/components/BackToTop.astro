@@ -1,0 +1,46 @@
+---
+import arrow from 'lucide-static/icons/arrow-up.svg?raw';
+---
+<a href="#top" class="to-top" aria-label="Back to top" title="Back to top" hidden>
+  <Fragment set:html={arrow} />
+</a>
+<script>
+  function showTop() {
+    const fab = document.querySelector<HTMLAnchorElement>('.to-top');
+    if (fab) fab.hidden = scrollY < innerHeight * 0.65;
+  }
+  addEventListener('scroll', showTop, { passive: true });
+  addEventListener('resize', showTop);
+  showTop();
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('.to-top')) return;
+    event.preventDefault();
+    document.querySelector<HTMLElement>('#top')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  });
+</script>
+<style>
+  .to-top:not([hidden]) {
+    position: fixed;
+    inset: auto max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) auto;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--night);
+    color: var(--night);
+    background: var(--lemon);
+    box-shadow:
+      0 4px 0 var(--night),
+      0 8px 20px var(--shadow);
+    z-index: 12;
+  }
+  .to-top:hover {
+    background: var(--milk);
+  }
+  .to-top:active {
+    box-shadow: 0 2px 0 var(--night);
+  }
+</style>

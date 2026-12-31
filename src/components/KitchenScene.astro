@@ -1,0 +1,119 @@
+---
+import PantryJar from './PantryJar.astro';
+import type catalog from '../home-apps.json';
+type App = typeof catalog[number];
+interface Props { app: App; apps: App[] }
+const { app, apps } = Astro.props;
+const { slug, name } = app;
+const previews: Record<string, string> = {
+  'cookie-cutter': 'annotate-docs.webp',
+  swirl: 'classic-menu-docs.webp',
+  layercake: 'lagoon-preview-docs.webp',
+  parchment: 'recipe-notebook.webp',
+  'rolling-pin': 'desktop-docs.webp',
+  pantry: 'shelf-grid-docs.webp',
+  toast: 'editor.webp',
+  'yellow-pi': 'converter.png',
+};
+const preview = '/images/products/' + slug + '/' + previews[slug];
+const items = ['cake', 'cutter', 'bun'];
+---
+<article id={slug} aria-labelledby={slug+'-title'}>
+  <div class="stage">
+    <div class="art">
+      {slug === 'cookie-cutter' && (
+        <button class="press" aria-pressed="false">
+          <img src="/images/dive/cutter.webp" width="480" height="460" alt="" />
+          <span>Cut a star</span>
+        </button>
+      )}
+      {slug === 'swirl' && (
+        <div class="wheel">
+          <button aria-label="Toggle radial app menu" aria-expanded="true">
+            <img src="/images/dive/bun.webp" width="610" height="455" alt="" />
+          </button>
+          {apps.map((target,i) => (
+            <a href={'/'+target.slug+'/'} aria-label={target.name} title={target.name}
+              style={`--dx:${Math.sin(i*Math.PI/4)*40}%;--dy:${-Math.cos(i*Math.PI/4)*40}%`}>
+              <img src={'/images/products/'+target.slug+'/icon.png'} alt="" loading="lazy" />
+            </a>
+          ))}
+          <output>Pick an app</output>
+        </div>
+      )}
+      {slug === 'layercake' && (
+        <div class="stack">
+          {[1,0,-1].map(n => <img style={'--tier:'+n} src="/images/dive/layer.webp" width="601" height="520" alt="" />)}
+          <input type="range" min="0" max="100" value="50" aria-label="Scrub the cake layers" />
+        </div>
+      )}
+      {slug === 'parchment' && (
+        <div class="book">
+          <img src={preview} width="1550" height="820" alt="Apple cake recipe in Parchment" loading="lazy" />
+          <div class="paper">
+            <b>Kitchen notes</b>
+            <label><input type="checkbox" /> Slice the apples</label>
+            <label><input type="checkbox" /> Mix the batter</label>
+            <label><input type="checkbox" /> Bake the cake</label>
+          </div>
+        </div>
+      )}
+      {slug === 'rolling-pin' && (
+        <div class="roll">
+          <img class="photo" src="/images/products/rolling-pin/features/pin.webp" width="990" height="660" alt="A windmill photo pinned over a folder in Rolling Pin" loading="lazy" />
+          <img class="roller" src="/images/dive/pin.webp" width="615" height="152" alt="" />
+          <input type="range" min="10" max="100" value="100" aria-label="Pinned image opacity" />
+        </div>
+      )}
+      {slug === 'pantry' && (
+        <div class="shelf">
+          {items.map((item,i) => (
+            <button style={'--slot:'+ (i-1)} aria-label={'Store or release the '+item} aria-pressed="true">
+              <PantryJar item={item} />
+            </button>
+          ))}
+        </div>
+      )}
+      {slug === 'toast' && (
+        <form class="popper">
+          <span class="toaster">
+            <img src="/images/dive/toaster.webp" width="590" height="490" alt="" />
+            <span class="toast-slot"><output>Hello!</output></span>
+          </span>
+          <div>
+            <input aria-label="Message to toast" placeholder="Your message" maxlength="16" required />
+            <button>Pop!</button>
+          </div>
+        </form>
+      )}
+      {slug === 'yellow-pi' && (
+        <div class="palette-demo">
+          <img src="/images/dive/pi.webp" width="900" height="900" alt="" />
+          <fieldset>
+            <legend>Try a palette</legend>
+            {['Sunset','Lagoon','Orchid'].map((name,i)=>(
+              <label>
+                <input type="radio" name="sample" value={name} checked={i===0}/>
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      )}
+    </div>
+    <div class="copy">
+      <h2 id={slug+'-title'}><a href={'/'+slug+'/'}>{name}</a></h2>
+      <strong>{app.summary}</strong>
+      <p>{app.description}</p>
+      <div class="actions">
+        <a href={'/'+slug+'/'}>Explore {name}</a>
+        <button popovertarget={slug+'-preview'}>Screenshot</button>
+        {slug==='yellow-pi' && <a href="/yellow-pi/app/">Open converter</a>}
+      </div>
+    </div>
+  </div>
+  <div class="preview" id={slug+'-preview'} popover="auto" role="dialog" aria-label={name+' screenshot'}>
+    <img src={preview} alt={name+' — '+app.category} loading="lazy" />
+    <button popovertarget={slug+'-preview'} popovertargetaction="hide">Close</button>
+  </div>
+</article>

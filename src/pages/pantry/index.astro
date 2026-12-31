@@ -1,0 +1,83 @@
+---
+import EditionImage from '../../components/EditionImage.astro';
+import Animated from '../../components/animated/Pantry.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductDocsLink from '../../components/ProductDocsLink.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+import './page.css';
+
+import { features } from '../../features/pantry';
+---
+
+<ProductLayout
+  name="Pantry"
+  slug="pantry"
+  description="Pantry gives you a desktop shelf on Linux and Windows. Drop in files, photos, notes, and links to use later."
+  mainClass="pantry-page"
+>
+  <section class="pantry-hero" aria-labelledby="pantry-title">
+    <div class="wrap">
+      <div class="pantry-lead">
+        <h1 id="pantry-title">Keep things within reach.</h1>
+        <p>Keep files, photos, notes, and links on a desktop shelf on Linux or Windows.</p>
+        <ProductDocsLink />
+      </div>
+      <div class="pantry-showcase">
+        <figure class="pantry-grid-screen">
+          <img
+            src="/images/products/pantry/shelf-grid-docs.webp"
+            width="650"
+            height="364"
+            alt="A Pantry shelf holding notes, a color swatch, a landscape image, a text file, and a link"
+            fetchpriority="high"
+          />
+          <figcaption class="doc-meta">A Pantry shelf in square view</figcaption>
+        </figure>
+        <EditionImage class="pantry-art" src="/images/pantry.webp" width="900" height="675" alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="pantry-features" id="features" aria-labelledby="pantry-features-title">
+    <div class="wrap">
+      <h2 class="section-title" id="pantry-features-title">What’s on your shelf?</h2>
+      <ProductFeatures product="pantry" features={features} width={650} height={380} />
+    </div>
+  </section>
+
+  <Animated slot="animated" />
+  <Fragment slot="guide">
+  <section class="pantry-guide wrap" id="guide" aria-labelledby="pantry-guide-title">
+    <div class="pantry-guide-heading">
+      <h2 class="section-title" id="pantry-guide-title">Stock your first shelf.</h2>
+      <p>On Windows, click the Pantry tray icon. On Linux, run <code>pantry toggle</code>. While Pantry is running, <a href="/pantry/docs/desktop-integration/#open-a-shelf-with-a-desktop-shortcut">Ctrl+Alt+P</a> shows or hides <strong>Main Shelf</strong> on Windows, X11, and supported Wayland desktops.</p>
+    </div>
+    <div class="pantry-guide-grid">
+      <ol class="pantry-recipe">
+        <li>
+          <h3>Add a few things</h3>
+          <p>Drag in a photo or paste a link with <kbd>Ctrl</kbd>+<kbd>V</kbd>. Press <kbd>Ctrl</kbd>+<kbd>N</kbd> if you’d like a second shelf.</p>
+        </li>
+        <li>
+          <h3>Find them again</h3>
+          <p>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> to search the shelf. Double-click an item to copy it, or drag it into another app.</p>
+        </li>
+      </ol>
+      <div class="pantry-rows">
+        <figure>
+          <img
+            src="/images/products/pantry/shelf-rows-docs.webp"
+            width="562"
+            height="225"
+            alt="Pantry’s compact rows arranged under file, link, and text headings"
+            loading="lazy"
+          />
+          <figcaption class="doc-meta">Compact rows grouped by type</figcaption>
+        </figure>
+        <h3>Organize your shelf</h3>
+        <p>Right-click the shelf and choose <strong>View → Group by</strong>. Sort items into groups by type or color, or choose <strong>Flat</strong> to arrange them yourself.</p>
+      </div>
+    </div>
+  </section>
+  </Fragment>
+</ProductLayout>

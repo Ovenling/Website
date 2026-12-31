@@ -1,0 +1,11 @@
+/* Original Yellow Pi fixture for the Inkscape GTK 3 palette. */
+@define-color theme_fg_color #dde4ec;
+@define-color theme_bg_color #29313c;
+@define-color theme_base_color #20262f;
+@define-color theme_text_color #eef3f8;
+@define-color theme_selected_bg_color #386ca7;
+@define-color theme_selected_fg_color #ffffff;
+@define-color borders #566171;
+#InkRuler {
+  color: @theme_fg_color;
+}

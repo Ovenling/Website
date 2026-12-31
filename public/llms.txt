@@ -1,0 +1,21 @@
+# Ovenling
+
+> [Ovenling](https://ovenl.ing/) is a collection of desktop tools, a notebook, an Android sign app, and a browser-based theme converter.
+
+## Project guides
+
+- [Layercake](https://ovenl.ing/layercake/): Compose and render videos in Lua. [Lua index](https://ovenl.ing/layercake/llms.txt) · [Full Lua documentation](https://ovenl.ing/layercake/llms-full.txt)
+- [Pantry](https://ovenl.ing/pantry/): Keep files, images, links, and notes on desktop shelves. [Settings files](https://ovenl.ing/pantry/llms.txt) · [Full settings guide](https://ovenl.ing/pantry/llms-full.txt)
+- [Rolling Pin](https://ovenl.ing/rolling-pin/): Float reference images above other windows. [Settings files](https://ovenl.ing/rolling-pin/llms.txt) · [Full settings guide](https://ovenl.ing/rolling-pin/llms-full.txt)
+- [Cookie Cutter](https://ovenl.ing/cookie-cutter/): Capture and annotate screenshots. [Settings files](https://ovenl.ing/cookie-cutter/llms.txt) · [Full settings guide](https://ovenl.ing/cookie-cutter/llms-full.txt)
+- [Swirl](https://ovenl.ing/swirl/): Open radial menus of apps, commands, and file actions. [Settings files](https://ovenl.ing/swirl/llms.txt) · [Full settings guide](https://ovenl.ing/swirl/llms-full.txt)
+
+## Other projects
+
+- [Parchment](https://ovenl.ing/parchment/): Keep notes, tasks, databases, and mind maps in an offline notebook. [Documentation](https://ovenl.ing/parchment/docs/)
+- [Toast](https://ovenl.ing/toast/): Show a full-screen message on Android.
+- [Yellow π](https://ovenl.ing/yellow-pi/): Convert color themes locally in the [browser app](https://ovenl.ing/yellow-pi/app/).
+
+## Optional
+
+- [Combined reference](https://ovenl.ing/llms-full.txt): The four desktop settings guides and the full Layercake Lua documentation in one file.

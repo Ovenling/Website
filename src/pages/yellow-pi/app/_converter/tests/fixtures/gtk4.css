@@ -1,0 +1,31 @@
+/* Original Yellow Pi fixture. */
+@define-color old_accent #4D87C9;
+:root {
+  --window-bg-color: #f6f4f0;
+  --window-fg-color: #24282e;
+  --view-bg-color: #ffffff;
+  --view-fg-color: var(--window-fg-color);
+  --accent-bg-color: @old_accent;
+  --accent-fg-color: white;
+  --accent-color: #225ea3;
+  --headerbar-bg-color: color-mix(in srgb, var(--window-bg-color), white 40%);
+  --headerbar-fg-color: var(--window-fg-color);
+  --card-bg-color: var(--view-bg-color);
+  --card-fg-color: var(--view-fg-color);
+  --dim-color: rgba(36, 40, 46, 0.35);
+  --sidebar-bg-color: #ece9e3;
+  --sidebar-fg-color: var(--window-fg-color);
+  --custom-color: #4488cc80;
+  --window-radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --window-bg-color: #202631;
+    --window-fg-color: #e8ecf2;
+    --view-bg-color: #171e28;
+    --sidebar-bg-color: #2a3240;
+    --headerbar-bg-color: #293241;
+    --accent-color: #8fc2fb;
+    --dim-color: rgba(232, 236, 242, 0.6);
+  }
+}

@@ -1,0 +1,39 @@
+---
+import ProductPoster from '../../components/ProductPoster.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+import { features } from '../../features/swirl';
+---
+  <div class="spindle">
+  <ProductPoster titleId="swirl-stage-title">
+    <div class="turntable">
+      <h1 id="swirl-stage-title" class="poster-lead">Swirl</h1>
+      <nav class="poster-art flower" aria-label="Choose a feature">
+        {features.map(({title, image, icon},i)=>(
+          <a href={'#feature-'+image} style={'--a:'+i*60+'deg'}>
+            <span style={{maskImage:'url(/images/features/'+icon+'.png)'}}></span>{title}
+          </a>
+        ))}
+        <div class="carousel"><figure>
+      <img
+        src="/images/products/swirl/classic-menu-docs.webp"
+        width="482"
+        height="482"
+        alt="Swirl’s Classic menu on Linux with six circular shortcuts and Terminal selected"
+        fetchpriority="high"
+      />
+    </figure><img src="/images/dive/bun.webp" width="610" height="455" alt=""/></div>
+      </nav>
+      <div class="brief"><p>Bring up a circle of shortcuts around your pointer on Linux or Windows.</p><div class="poster-links"><a href="/swirl/docs/">Documentation</a><a href="#features">See features</a></div></div>
+    </div>
+  </ProductPoster>
+
+  <section class="wrap swirl-features" id="features" aria-labelledby="swirl-features-title">
+    <div class="feature-heading">
+      <h2 class="section-title" id="swirl-features-title">Press, steer, release.</h2>
+    </div>
+    <ProductFeatures product="swirl" features={features} width={1380} height={1020} />
+  </section>
+
+  </div>
+

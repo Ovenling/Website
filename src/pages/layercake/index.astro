@@ -1,0 +1,105 @@
+---
+import Animated from '../../components/animated/Layercake.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductDocsLink from '../../components/ProductDocsLink.astro';
+import './page.css';
+---
+
+<ProductLayout
+  name="Layercake"
+  slug="layercake"
+  description="Make videos with Lua in Layercake. Animate titles, layer images over clips, and preview the result before you export."
+  mainClass="layercake-page"
+>
+  <section class="cake-hero" aria-labelledby="cake-hero-title">
+    <div class="wrap cake-hero-grid">
+      <div class="cake-lead">
+        <h1 id="cake-hero-title">Make videos<br class="cake-desktop-break" /> with code.</h1>
+        <p>Write a scene in Lua, then play it back or step through it one frame at a time.</p>
+        <ProductDocsLink />
+      </div>
+      <figure class="cake-stage">
+        <img
+          src="/images/products/layercake/demos/lava-lagoon.webp"
+          width="960"
+          height="540"
+          alt="Glowing gold and coral edges between flowing plum shapes"
+          fetchpriority="high"
+        />
+        <figcaption class="doc-meta"><strong>Lava Lagoon</strong> <span>Rendered in Layercake</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cake-capabilities" id="features" aria-labelledby="cake-features-title">
+    <div class="wrap">
+      <h2 class="section-title" id="cake-features-title">Build a scene.</h2>
+      <dl class="cake-process">
+        <div>
+          <dt>Arrange the layers</dt>
+          <dd>Start with a video clip or a moving background. Add a title, a photo, or a chart on top.</dd>
+        </div>
+        <div>
+          <dt>Set the timing</dt>
+          <dd>Slide the title into place, let it slow to a stop, then fade it out as the next shot begins.</dd>
+        </div>
+        <div>
+          <dt>Export the video</dt>
+          <dd>Check the timing in Preview. Save the whole clip as a video or pick one frame to keep as a PNG.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <Animated slot="animated" />
+  <Fragment slot="guide">
+  <section class="cake-guide wrap" id="guide" aria-labelledby="cake-guide-title">
+    <header class="cake-guide-intro">
+      <h2 class="section-title" id="cake-guide-title">Try Lava Lagoon.</h2>
+      <p>This short script makes a four-second clip using one of Layercake’s built-in backgrounds.</p>
+    </header>
+    <div class="cake-workbench">
+      <div class="cake-reference">
+        <div class="cake-compose">
+          <h3>Write a scene</h3>
+          <p>Save this as <code>lagoon.motion.lua</code>.</p>
+          <pre class="cake-lua"><code><span class="cake-keyword">return</span> Layercake.composition &#123;
+  width = 1280, height = 720,
+  fps = 30, duration_in_frames = 120,
+  setup = <span class="cake-keyword">function</span>(scene)
+    scene:shader &#123;
+      width = 1280, height = 720,
+      source =
+        Layercake.bg.lava_lagoon &#123;&#125;
+    &#125;
+  <span class="cake-keyword">end</span>,
+&#125;</code></pre>
+        </div>
+        <div class="cake-run">
+          <h3>Preview and export</h3>
+          <p><a href="/layercake/docs/#install-layercake">Install Layercake</a> and run the Linux command below or use <a href="/layercake/docs/first-composition/#inspect-frame-73">PowerShell on Windows</a>. Press Space to play or choose Export to save the clip.</p>
+          <pre><code>layercake-preview lagoon.motion.lua \
+  --fps 30 --duration 120 --frame 73</code></pre>
+        </div>
+      </div>
+      <figure class="cake-native">
+        <img
+          src="/images/products/layercake/lagoon-preview-docs.webp"
+          width="1487"
+          height="1058"
+          alt="Layercake Preview showing the glowing curves of Lava Lagoon above the timeline"
+          loading="lazy"
+        />
+        <figcaption class="doc-meta">Lava Lagoon in Layercake Preview</figcaption>
+      </figure>
+    </div>
+  </section>
+  <p class="wrap cake-download">
+    <a href="https://github.com/Ovenling/Layercake/releases/latest">Download Layercake</a> for Windows or Linux.
+    Layercake uses <a href="https://ffmpeg.org/">FFmpeg</a> under the
+    <a href="https://www.gnu.org/licenses/lgpl-3.0.html">GNU LGPL version 3 or later</a>.
+    <a href="https://github.com/Ovenling/Layercake/releases/latest/download/ffmpeg-source.tar.gz">FFmpeg source and build instructions</a> ·
+    <a href="https://github.com/Ovenling/Layercake/releases/latest/download/windows-dependency-sources.tar.gz">Windows dependency sources and notices</a>
+  </p>
+  </Fragment>
+</ProductLayout>

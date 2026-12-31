@@ -1,0 +1,39 @@
+---
+import ProductPoster from '../../components/ProductPoster.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+import { features } from '../../features/cookie-cutter';
+---
+  <ProductPoster titleId="cookie-cover-title">
+    <div class="capture-sheet">
+      <figure>
+        <div class="selection">
+          <h1 class="poster-lead" id="cookie-cover-title">Cookie<br/>Cutter</h1>
+          <div class="poster-art stamp"><img src="/images/dive/cutter.webp" width="480" height="460" alt=""/></div>
+          <img
+            class="snapshot"
+            src="/images/products/cookie-cutter/editor-docs.webp"
+            width="1920"
+            height="1080"
+            alt="Cookie Cutter’s full toolbar in one row above a captured color palette"
+            fetchpriority="high"
+          />
+          <span class="corner" aria-hidden="true"></span>
+        </div>
+        <figcaption class="doc-meta">A color palette open in Cookie Cutter</figcaption>
+      </figure>
+      <label class="crop-control">Reveal screenshot <input type="range" min="0" max="100" value="24" /></label>
+      <div class="brief"><p>Capture and mark up screenshots on Linux and Windows 11.</p><div class="poster-links"><a href="/cookie-cutter/docs/">Documentation</a><a href="#features">See features</a></div></div>
+    </div>
+  </ProductPoster>
+
+  <section class="wrap cookie-features" id="features" aria-labelledby="cookie-features-title">
+    <div class="feature-heading">
+      <h2 class="section-title" id="cookie-features-title">Choose what to show.</h2>
+      <img src="/images/cookie-cutter.webp" width="900" height="720" alt="" loading="lazy" />
+    </div>
+    <div class="proof-strip" aria-hidden="true">
+      {[...features,...features].map(({image})=><img src={'/images/products/cookie-cutter/features/'+image+'.webp'} loading="lazy" alt="" />)}
+    </div>
+    <ProductFeatures product="cookie-cutter" features={features} width={1440} height={810} />
+  </section>

@@ -1,0 +1,17 @@
+{
+  // Local configuration; this command is data, never evaluated by the converter.
+  "logo": { "type": "builtin", "color": { "1": "#7EB8DA", "2": "#9ABE82", "3": "#C19CE8" } },
+  "display": {
+    "separator": " → ",
+    "color": { "keys": "bold_blue", "title": "#7EB8DA", "output": "#E4EAF0", "separator": "@244" },
+  },
+  "modules": [
+    "title",
+    {
+      "type": "os",
+      "keyColor": "38;2;126;184;218",
+      "outputColor": "1;38;2;228;234;240;48;2;24;33;43",
+    },
+    { "type": "custom", "format": "{##9ABE82}Local colors{#}", "key": "Palette" },
+  ],
+}

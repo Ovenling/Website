@@ -1,0 +1,8 @@
+---
+const productPath = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<a class="product-docs-link" href={`${productPath}/docs/`}>
+  <span>Read the documentation</span>
+  <span aria-hidden="true">→</span>
+</a>

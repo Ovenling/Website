@@ -1,0 +1,179 @@
+/* Hallmark · shape: reference board · genre: editorial · theme: Ovenling · axes: wheat/soft serif/forest green · posture: image first · hero: pinned image board · nav: family masthead · footer: family links · signature: real floating reference · v2.0.0 */
+/* critique: The desktop capture leads with the floating reference, and the illustration makes the brand visible in the next spread. */
+.pin-page {
+  --accent: #2d513b;
+  --surface: #f3e6c4;
+  --pin-rule: #a69a73;
+  --pin-shadow: #2d2a2133;
+  --pin-sage: #e5ecdd;
+}
+
+.pin-cover {
+  background: var(--surface);
+  border-block-end: 1px solid var(--pin-rule);
+}
+
+.pin-cover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  align-items: center;
+  gap: 57px;
+  min-height: min(619px, 78vh);
+  padding-block: 74px 69px;
+}
+
+.pin-board {
+  position: relative;
+  margin: 10px 0 0;
+  min-width: 0;
+}
+
+.pin-board-print {
+  position: relative;
+  padding: 11px;
+  background: var(--paper);
+  transform: rotate(-2deg);
+  box-shadow: 0 12px 21px var(--pin-shadow);
+}
+
+.pin-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pin-board figcaption {
+  margin-block-start: 23px;
+}
+
+.pin-intro h1 {
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: clamp(58px, 7.68vw, 102px);
+  font-weight: 815;
+  line-height: .96;
+  letter-spacing: -.045em;
+  word-spacing: .02em;
+  min-width: 0;
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+.pin-intro > p {
+  max-width: 28ch;
+  margin-block-start: 22px;
+  font-size: clamp(17px, 1.75vw, 22px);
+  line-height: 1.36;
+}
+
+.pin-features {
+  padding-block: clamp(51px, 7vw, 83px);
+}
+
+.pin-guide h2 {
+  color: var(--accent);
+}
+
+.pin-guide pre {
+  margin: 20px 0 0;
+  padding: 14px 15px;
+  background: var(--pin-sage);
+  border-inline-start: 3px solid var(--accent);
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pin-guide {
+  border-block-start: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 46px;
+  align-items: start;
+  padding-block: clamp(56px, 7vw, 95px);
+}
+
+.pin-guide figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.pin-guide figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.pin-controls {
+  margin: 15px 0 0;
+}
+
+.pin-controls > div {
+  display: grid;
+  grid-template-columns: minmax(0, .34fr) minmax(0, .66fr);
+  gap: 13px;
+  border-block-end: 1px solid var(--rule);
+  padding: 11px 0;
+}
+
+.pin-controls dt {
+  font-weight: 700;
+}
+
+.pin-controls dd {
+  margin: 0;
+}
+
+.pin-guide-copy > p {
+  margin-block-start: 17px;
+  max-width: 40ch;
+}
+
+.pin-page pre code {
+  font-size: inherit;
+}
+
+@media (max-width: 820px) {
+  .pin-cover-grid {
+    min-height: 0;
+    gap: 30px;
+    padding-block: 60px;
+  }
+
+  .pin-board-print {
+    padding: 8px;
+  }
+
+  .pin-guide {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 650px) {
+  .pin-cover-grid,
+  .pin-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pin-cover-grid {
+    padding-block: 45px 38px;
+  }
+
+  .pin-intro {
+    grid-row: 1;
+  }
+
+  .pin-intro h1 {
+    font-size: min(clamp(56px, 11vw, 81px), 16.9vw);
+  }
+
+  .pin-board {
+    margin: 0;
+  }
+
+  .pin-guide-copy {
+    grid-row: 1;
+  }
+}

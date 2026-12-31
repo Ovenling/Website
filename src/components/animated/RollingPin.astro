@@ -1,0 +1,43 @@
+---
+import ProductPoster from '../../components/ProductPoster.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+import { features } from '../../features/rolling-pin';
+---
+  <ProductPoster titleId="pin-title">
+    <div class="pin-wall">
+      <h1 id="pin-title" class="poster-lead"><span>Rolling</span> <span>Pin</span></h1>
+      <div class="poster-art pin-prints">
+        <div class="loose-print" tabindex="0" role="group" aria-label="Move the poppy field with arrow keys"><img src="/images/products/rolling-pin/features/pin.webp" alt="Pinned poppy field" width="990" height="660"/></div>
+        <div class="loose-print" tabindex="0" role="group" aria-label="Move the garden with arrow keys"><figure>
+      <img
+        src="/images/products/rolling-pin/desktop-docs.webp"
+        width="1147"
+        height="740"
+        alt="A garden illustration pinned over a Files window"
+        fetchpriority="high"
+      />
+      <figcaption class="doc-meta">The garden picture stays in sight while you browse other files</figcaption>
+    </figure></div>
+        <div class="loose-print" tabindex="0" role="group" aria-label="Move the underwater picture with arrow keys"><img src="/images/products/rolling-pin/features/opacity.webp" width="990" height="660" alt="Underwater illustration"/></div>
+        <img class="pin-tool" src="/images/dive/pin.webp" width="615" height="152" alt="" />
+      </div>
+      <div class="pin-help">Drag the prints <button type="button">Reset</button></div>
+      <div class="brief"><p>Keep a photo, sketch, or screenshot above other apps on Linux or Windows 11.</p><div class="poster-links"><a href="/rolling-pin/docs/">Documentation</a><a href="#features">See features</a></div></div>
+    </div>
+  </ProductPoster>
+
+  <section class="wrap pin-features" id="features" aria-labelledby="pin-features-title">
+    <div class="feature-heading">
+      <h2 class="section-title" id="pin-features-title">Keep it in view.</h2>
+      <div class="pin-deck" aria-hidden="true">
+        {features.map(({image})=><img src={'/images/products/rolling-pin/features/'+image+'.webp'} loading="lazy" alt="" />)}
+      </div>
+      <div class="print-controls">
+        <label>Opacity<input type="range" min="10" max="100" value="100"/></label>
+        <label>Rotate<input type="range" min="-35" max="35" value="-3"/></label>
+      </div>
+    </div>
+    <ProductFeatures product="rolling-pin" features={features} width={990} height={660} />
+  </section>
+

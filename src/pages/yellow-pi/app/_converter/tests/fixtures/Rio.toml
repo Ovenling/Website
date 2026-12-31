@@ -1,0 +1,6 @@
+[colors]
+background = "#1E1E2E"
+foreground = "#CDD6F4"
+blue = "#89B4FA"
+vi-cursor = "#F5C2E7"
+tabs-active = "#FFFFFF"

@@ -1,0 +1,8 @@
+[decorations]
+bg_color = "#21252B"
+fg_color = "#ABB2BF"
+border_color = "#4B526380"
+border_color_focused = "#61AFEF"
+
+[output.outline]
+color = "#56B6C2C0"

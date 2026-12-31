@@ -1,0 +1,170 @@
+/* Hallmark · shape: contact sheet · genre: editorial · theme: Ovenling · axes: cream/soft serif/red · posture: side by side · hero: capture crop · nav: family masthead · footer: family links · signature: real selected region · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · the narrow frame stays close to the capture and leaves the feature index its own space */
+.cookie-page {
+  --accent: #a72527;
+  --surface: #f9e4df;
+  --cookie-veil: #f3c7bd;
+  --cookie-rule: #c08e87;
+  --cookie-shadow: #311e2033;
+}
+
+.cookie-cover {
+  background: var(--surface);
+  border-block-end: 1px solid var(--cookie-rule);
+}
+
+.cookie-cover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  align-items: center;
+  gap: 46px;
+  min-height: min(632px, 80svh);
+  padding-block: 76px 67px;
+}
+
+.cookie-cover-copy {
+  container-type: inline-size;
+}
+
+.cookie-cover-copy h1 {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: min(clamp(74px, 9.3vw, 126px), 28cqi);
+  font-weight: 850;
+  letter-spacing: -.02em;
+  line-height: .94;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.cookie-cover-copy > p {
+  max-width: 25ch;
+  margin-block-start: 30px;
+  font-size: clamp(17px, 1.8vw, 22px);
+  line-height: 1.3;
+}
+
+.cookie-specimen {
+  margin: 10px 0 0;
+  min-width: 0;
+}
+
+.cookie-specimen-frame {
+  position: relative;
+  padding: 17px;
+  background: var(--cookie-veil);
+  border: 1px solid var(--cookie-rule);
+}
+
+.cookie-specimen-frame::before,
+.cookie-specimen-frame::after {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  content: "";
+  pointer-events: none;
+}
+
+.cookie-specimen-frame::before {
+  inset: -2px auto auto -2px;
+  border-block-start: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
+}
+
+.cookie-specimen-frame::after {
+  inset: auto -2px -2px auto;
+  border-block-end: 3px solid var(--accent);
+  border-inline-end: 3px solid var(--accent);
+}
+
+.cookie-specimen-frame img,
+.cookie-guide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.cookie-specimen-frame img {
+  box-shadow: 0 10px 24px var(--cookie-shadow);
+}
+
+.cookie-specimen figcaption,
+.cookie-guide figcaption {
+  margin-block-start: 13px;
+}
+
+.cookie-features,
+.cookie-guide {
+  padding-block: clamp(55px, 8vw, 105px);
+}
+
+.cookie-guide {
+  border-block-start: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 46px;
+}
+
+.cookie-guide h2 {
+  color: var(--accent);
+}
+
+.cookie-guide ol {
+  margin: 19px 0 0;
+  padding-inline-start: 22px;
+}
+
+.cookie-guide li {
+  max-width: 38ch;
+  padding: 0 0 12px 7px;
+}
+
+.cookie-guide code {
+  font-family: var(--mono);
+  font-size: .85em;
+}
+
+.cookie-guide figure {
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .cookie-cover-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 31px;
+    padding-block: 60px;
+    min-height: 0;
+  }
+
+  .cookie-cover-copy h1 {
+    font-size: min(clamp(63px, 12vw, 83px), 28cqi);
+  }
+
+  .cookie-guide {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 630px) {
+  .cookie-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cookie-cover-grid {
+    padding-block: 47px 42px;
+  }
+
+  .cookie-cover-copy h1 {
+    font-size: min(clamp(63px, 17vw, 83px), 28cqi);
+  }
+
+  .cookie-specimen {
+    margin-block-start: 0;
+  }
+
+  .cookie-specimen-frame {
+    padding: 10px;
+  }
+}

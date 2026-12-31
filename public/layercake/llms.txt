@@ -1,0 +1,85 @@
+# Layercake
+
+> [Layercake](https://ovenl.ing/layercake/) renders videos from Lua. A composition describes the canvas, layers, frame rate, and duration. An edit joins scenes with cuts and transitions.
+
+- [Full Lua documentation](https://ovenl.ing/layercake/llms-full.txt): All guides, Lua API signatures, option fields, examples, effects, shaders, command-line flags, and demo descriptions in one file.
+- [Documentation home](https://ovenl.ing/layercake/docs/): Requirements, installation, and navigation.
+
+## First composition
+
+Save this as `lagoon.motion.lua`. Layercake supplies the `Layercake` global. The scene uses a built-in shader and needs no external assets.
+
+```lua
+return Layercake.composition {
+  width = 1280, height = 720,
+  fps = 30, duration_in_frames = 120,
+  setup = function(scene)
+    scene:shader {
+      width = 1280, height = 720,
+      source = Layercake.bg.lava_lagoon {},
+    }
+  end,
+}
+```
+
+```sh
+layercake-preview lagoon.motion.lua --fps 30 --duration 120 --frame 73
+layercake-render --lua lagoon.motion.lua --width 1280 --height 720 --fps 30 --frame 73 --output lagoon.png
+```
+
+Use Vulkan or desktop OpenGL for shaders and 3D. For basic 2D work, pass `--backend software` to Preview or the renderer. On Windows 11 x64, setup leaves PATH unchanged. Run the installed programs directly in PowerShell.
+
+```powershell
+$bin = Join-Path $env:LOCALAPPDATA 'Programs\Layercake'
+& "$bin\layercake-preview.exe" '.\lagoon.motion.lua' --fps 30 --duration 120 --frame 73
+```
+
+## Preview and export
+
+- Press F5 to reload. Open **Layercake Preview → Inspector** for inputs, layers, frame timings, or the log. The frame counter starts at one. CLI frames and the inclusive **Export Review** range start at zero.
+- Pass the authored width, height, and frame rate to `layercake-render`. Use `--frames all --video-output lagoon.mp4` for a movie or `--frames 0:119 --frames-dir frames` for a PNG sequence.
+- The renderer uses the linked FFmpeg libraries. `native` is the only encoder backend. Use `--hardware-encoder none` for software encoding with OpenH264 or Kvazaar. Run `layercake-render --check-ffmpeg` to check the installed libraries.
+- ShaderToy Image shaders use GLSL validated by Naga. [Process a 3D viewport](https://ovenl.ing/layercake/docs/filters-and-shaders/#apply-a-shader-to-a-3d-scene) by adding it to the shader and leaving `channels[1]` empty.
+- JPEG XL decoding, Velato for Lottie JSON, and RaTeX for math are built in. See [migration notes](https://ovenl.ing/layercake/docs/native-plugins/#update-export-commands) for older projects.
+
+## Guides
+
+- [Render your first composition](https://ovenl.ing/layercake/docs/first-composition/)
+- [Animate layers and add media](https://ovenl.ing/layercake/docs/animation-and-media/)
+- [Preview and export](https://ovenl.ing/layercake/docs/preview-and-export/)
+- [Reusable layouts and inputs](https://ovenl.ing/layercake/docs/reusable-compositions/)
+
+## Lua reference
+
+- [Compositions, frame callbacks, and edits](https://ovenl.ing/layercake/docs/lua-api/)
+- [Scene graph, nodes, groups, masks, and 3D](https://ovenl.ing/layercake/docs/scene-and-nodes/)
+- [Animation, timing, and layout](https://ovenl.ing/layercake/docs/animation-and-layout/)
+- [Text, captions, and geometry](https://ovenl.ing/layercake/docs/text-and-geometry/)
+- [Media, sound, and particles](https://ovenl.ing/layercake/docs/media-and-particles/)
+- [Inputs, data, and HTTP](https://ovenl.ing/layercake/docs/data-and-inputs/)
+- [Components A–F](https://ovenl.ing/layercake/docs/components-api/)
+- [Components G–N](https://ovenl.ing/layercake/docs/components-g-n/)
+- [Components O–Z](https://ovenl.ing/layercake/docs/components-o-z/)
+- [Shaders and graphics](https://ovenl.ing/layercake/docs/filters-and-shaders/)
+- [Effects](https://ovenl.ing/layercake/docs/effects-api/)
+- [Command-line reference](https://ovenl.ing/layercake/docs/command-line/)
+- [Update older scenes](https://ovenl.ing/layercake/docs/native-plugins/)
+
+## Rendered examples
+
+- [Window and control demos](https://ovenl.ing/layercake/docs/demo-components/)
+- [Interface details](https://ovenl.ing/layercake/docs/demo-interface-details/)
+- [Animated objects](https://ovenl.ing/layercake/docs/demo-objects/)
+- [Charts and metrics](https://ovenl.ing/layercake/docs/demo-charts/)
+- [Diagrams and formulas](https://ovenl.ing/layercake/docs/demo-diagrams/)
+- [Story and media](https://ovenl.ing/layercake/docs/demo-story/)
+- [Social and creator tools](https://ovenl.ing/layercake/docs/demo-social/)
+- [Typography](https://ovenl.ing/layercake/docs/demo-typography/)
+- [Motion objects](https://ovenl.ing/layercake/docs/demo-motion/)
+- [Native nodes](https://ovenl.ing/layercake/docs/demo-primitives/)
+- [Background shaders](https://ovenl.ing/layercake/docs/demo-shaders/)
+- [Material and optical effects](https://ovenl.ing/layercake/docs/demo-effects-materials/)
+- [Motion and display effects](https://ovenl.ing/layercake/docs/demo-effects-motion/)
+- [Patterns and themed effects](https://ovenl.ing/layercake/docs/demo-effects-patterns/)
+- [Edge and contour effects](https://ovenl.ing/layercake/docs/demo-effects-edges/)
+- [One-shot effects](https://ovenl.ing/layercake/docs/demo-effects-one-shot/)

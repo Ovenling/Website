@@ -1,0 +1,17 @@
+[app]
+overall = { fg = "#E4EAF0", bg = "#18212B" }
+[mgr]
+cwd = { fg = "#7EB8DA", bold = true }
+border_style = { fg = "#516577" }
+[indicator]
+current = { fg = "#FFFFFF", bg = "#394963", bold = true }
+preview = { underline = true }
+[tabs]
+active = { fg = "#FFFFFF", bg = "#394963" }
+inactive = { fg = "gray" }
+[mode]
+normal_main = { fg = "#18212B", bg = "#7EB8DA" }
+[status]
+overall = { fg = "#E4EAF0", bg = "#222F3D" }
+[filetype]
+rules = [{ url = "*/", fg = "#7EB8DA" }, { url = "*", fg = "#E4EAF0" }]

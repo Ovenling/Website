@@ -1,0 +1,68 @@
+---
+import EditionImage from './EditionImage.astro';
+import coffee from 'lucide-static/icons/coffee.svg?raw';
+
+interface Props {
+  returning?: boolean;
+}
+
+const { returning = false } = Astro.props;
+const label = returning ? 'Return to the simple site' : 'Switch to the animated site';
+
+// Build the loop at compile time. The two edges of each ribbon follow the
+// same rising wave, with the base fixed at (0, 0) throughout the cycle.
+function ribbon(phase: number) {
+  const angle = (height: number) => 2 * Math.PI * (1.42 * height - phase);
+  const center = (height: number) =>
+    (3 + 22 * height) * Math.sin(angle(height)) + 3 * height * Math.sin(2 * angle(height) + 0.5);
+
+  function edge(side: number) {
+    const points = Array.from({ length: 9 }, (_, i) => {
+      const h = (i + 1) / 10;
+      const width = 2 + 9 * Math.sin(Math.PI * h) * (1 + 0.15 * Math.sin(angle(h)));
+      return [Math.round(center(h) + side * width), -200 * h];
+    });
+    if (side > 0) points.reverse();
+    // Join quadratic curves at the midpoints for a smooth, continuous edge.
+    const joins = points.slice(1).map(([x, y], i) =>
+      [(x + points[i][0]) / 2, (y + points[i][1]) / 2]
+    );
+    return `Q${points[0]} ${joins[0]} T${joins.slice(1).join(' ')}`;
+  }
+  return `M-1 0 ${edge(-1)} ${Math.round(center(1))},-200 ${edge(1)} 1,0 Z`;
+}
+
+const frames = returning ? [] : Array.from({ length: 9 }, (_, i) => ribbon(i / 8));
+---
+
+<button
+  type="button"
+  class={returning ? 'coffee-return' : 'coffee-corner'}
+  data-coffee-switch
+  aria-label={label}
+  title={label}
+>
+  {returning ? <Fragment set:html={coffee} /> : (
+    <Fragment>
+      <EditionImage src="/images/coffee.png" width="260" height="418" alt="" />
+      <svg class="steam" viewBox="0 0 260 418" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="vapor" x1="0" x2="0" y1="1" y2="0">
+            <stop stop-color="#fff" stop-opacity=".32" />
+            <stop offset=".22" stop-color="#fff" />
+            <stop offset=".6" stop-color="#fff8ea" stop-opacity=".84" />
+            <stop offset="1" stop-color="#fff8ea" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <g fill="url(#vapor)">
+          <path transform="translate(72 228) scale(1 1.11) skewX(3)" d={frames[0]}>
+            <animate attributeName="d" values={frames.join(';')} dur="3.5s" repeatCount="indefinite" />
+          </path>
+          <path transform="translate(134 228) scale(.9 .86) skewX(-5)" d={frames[0]}>
+            <animate attributeName="d" values={frames.join(';')} dur="3s" begin="-1.2s" repeatCount="indefinite" />
+          </path>
+        </g>
+      </svg>
+    </Fragment>
+  )}
+</button>

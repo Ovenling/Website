@@ -1,0 +1,61 @@
+{
+  "name": "Harbor",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#18212B",
+    "editor.foreground": "#E4EAF0",
+    "editor.selectionBackground": "#82AAFF55",
+    "sideBar.background": "#222F3D",
+    "sideBar.foreground": "#E4EAF0",
+    "statusBar.background": "#345579",
+    "statusBar.foreground": "#FFFFFF",
+    "terminal.ansiBlue": "#82AAFF",
+    "customExtension.decoration": "#AABBCC80"
+  },
+  "tokenColors": [
+    {
+      "name": "Comment",
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": {
+        "foreground": "#55616D",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Keyword",
+      "scope": "keyword, storage",
+      "settings": {
+        "foreground": "#C792EA"
+      }
+    },
+    {
+      "name": "Function",
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#82AAFF"
+      }
+    },
+    {
+      "name": "String",
+      "scope": "string",
+      "settings": {
+        "foreground": "#C3E88D"
+      }
+    },
+    {
+      "name": "Number",
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "#FFCB6B"
+      }
+    }
+  ],
+  "semanticHighlighting": true,
+  "semanticTokenColors": {
+    "variable.readonly": {
+      "foreground": "#F78C6C",
+      "bold": true
+    },
+    "function:rust": "#82AAFF"
+  }
+}

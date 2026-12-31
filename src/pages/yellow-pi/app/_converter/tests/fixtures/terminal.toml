@@ -1,0 +1,31 @@
+# Original test palette; no shell, font, or window configuration belongs in exports.
+[general]
+live_config_reload = true
+
+[colors]
+draw_bold_text_with_bright_colors = true
+transparent_background_colors = false
+indexed_colors = [{ index = 16, color = "#446688" }, { index = 255, color = "0xCCDDEE" }]
+
+[colors.primary]
+background = "#171C28"
+foreground = "#D8E2EF"
+dim_foreground = "#46516B"
+
+[colors.normal]
+black = "#202635"
+red = "#DF6874"
+green = "#98C379"
+yellow = "#E5C07B"
+blue = "#61AFEF"
+magenta = "#C678DD"
+cyan = "#56B6C2"
+white = "#D8E2EF"
+
+[colors.cursor]
+text = "CellBackground"
+cursor = "CellForeground"
+
+[colors.selection]
+text = "CellBackground"
+background = "CellForeground"

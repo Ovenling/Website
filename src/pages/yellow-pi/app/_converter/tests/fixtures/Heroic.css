@@ -1,0 +1,13 @@
+/* Original test palette, not an upstream theme. */
+body.Heroic {
+  --body-background: #18212c;
+  --background: #25313f;
+  --navbar-background: #202a36;
+  --navbar-active-background: #3e607e;
+  --navbar-active: #ffffff;
+  --text-default: #e4edf4;
+  --text-secondary: #aabbce;
+  --accent: #8ebfd9;
+  --play-button: var(--accent);
+  --text-tertiary: #122132;
+}

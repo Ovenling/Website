@@ -1,0 +1,254 @@
+/* Hallmark · shape: Motion poster and workbench · genre: atmospheric · theme: Ovenling · axes: cream/serif/berry · posture: stage · hero: split stage · nav: shared masthead · footer: shared imprint · signature: Lava Lagoon render · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · the render leads and the matching composition sits beside its real Preview screenshot */
+.layercake-page {
+  --accent: #8d2348;
+  --surface: #f7e4e7;
+  --accent-text: #fffcf5;
+  --cake-dark: #231119;
+  --cake-rose: #c47587;
+  --cake-line: #cf929e;
+  --cake-code: #f6e9ec;
+  --cake-keyword: #ffacbf;
+}
+
+.layercake-page h1,
+.layercake-page h2,
+.layercake-page h3 {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.cake-hero {
+  background: var(--surface);
+}
+
+.cake-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(26px, 4.5vw, 68px);
+  min-height: 660px;
+  padding-block: 70px 92px;
+}
+
+.cake-lead {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.cake-lead h1 {
+  margin: 0 0 25px;
+  color: var(--cake-dark);
+  font-family: var(--display);
+  font-size: min(clamp(3.8rem, 7.6vw, 6rem), 20.8cqi);
+  font-weight: 750;
+  letter-spacing: -.045em;
+  word-spacing: .02em;
+  line-height: 0.91;
+}
+
+.cake-lead p {
+  max-width: 29ch;
+  font-size: clamp(1.05rem, 1.8vw, 1.27rem);
+  line-height: 1.45;
+}
+
+.cake-stage {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  margin: 18px 0 0;
+  border-block: 1px solid var(--cake-line);
+  padding-block: 13px 12px;
+}
+
+.cake-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.37;
+  object-fit: cover;
+}
+
+.cake-stage figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: 12px;
+  color: var(--cake-dark);
+}
+
+.cake-stage figcaption strong {
+  font-weight: 650;
+}
+
+.cake-capabilities {
+  background: var(--cake-dark);
+  color: var(--accent-text);
+  padding-block: 62px 73px;
+}
+
+.cake-capabilities .section-title {
+  color: inherit;
+}
+
+.cake-process {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3.3vw, 42px);
+  margin: 35px 0 0;
+}
+
+.cake-process > div {
+  border-top: 1px solid var(--cake-rose);
+  padding-top: 13px;
+}
+
+.cake-process dt,
+.cake-reference h3 {
+  font-family: var(--display);
+  font-size: 1.59rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.cake-process dd {
+  max-width: 27ch;
+  margin: 8px 0 0;
+}
+
+.cake-guide {
+  padding-block: 73px 90px;
+}
+
+.cake-guide-intro > p {
+  margin-top: 12px;
+}
+
+.cake-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(26px, 5.8vw, 78px);
+  margin-top: 32px;
+}
+
+.cake-reference {
+  min-width: 0;
+}
+
+.cake-reference > div {
+  border-top: 1px solid var(--cake-line);
+  padding-block: 16px 23px;
+}
+
+.cake-reference h3 {
+  margin: 0 0 6px;
+}
+
+.cake-reference p {
+  margin: 0 0 12px;
+}
+
+.cake-reference code {
+  font-family: var(--mono);
+  font-size: 0.86rem;
+}
+
+.cake-reference pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 13px 17px;
+  background: var(--cake-code);
+  color: var(--cake-dark);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cake-reference .cake-lua {
+  background: var(--cake-dark);
+  color: var(--accent-text);
+}
+
+.cake-keyword {
+  color: var(--cake-keyword);
+}
+
+.cake-native {
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+}
+
+.cake-native img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cake-native figcaption {
+  margin-top: 10px;
+}
+
+@media (max-width: 770px) {
+  .cake-hero-grid,
+  .cake-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cake-hero-grid {
+    min-height: 0;
+    padding-block: 53px 55px;
+  }
+
+  .cake-lead h1 {
+    font-size: clamp(3.8rem, 7.6vw, 6rem);
+    max-width: 11ch;
+  }
+
+  .cake-desktop-break {
+    display: none;
+  }
+
+  .cake-stage {
+    margin-top: 0;
+  }
+
+  .cake-stage img {
+    aspect-ratio: auto;
+  }
+
+  .cake-native {
+    width: min(100%, 440px);
+  }
+}
+
+@media (max-width: 485px) {
+  .cake-lead h1 {
+    font-size: clamp(3.2rem, 10.6vw, 4.65rem);
+  }
+
+  .cake-capabilities,
+  .cake-guide {
+    padding-block: 52px;
+  }
+
+  .cake-process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cake-reference pre {
+    padding-inline: 11px;
+  }
+}
+
+.cake-download {
+  padding-block: 1.5rem 3rem;
+  line-height: 1.6;
+}
+.cake-download a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}

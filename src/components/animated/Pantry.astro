@@ -1,0 +1,43 @@
+---
+import PantryJar from '../../components/PantryJar.astro';
+import ProductPoster from '../../components/ProductPoster.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+const jars = ['cake','cutter','bun','butter','pi','cake'];
+import { features } from '../../features/pantry';
+---
+  <ProductPoster titleId="pantry-title">
+    <div class="dispenser">
+      <h1 class="poster-lead" id="pantry-title">Keep things within reach.</h1>
+      <div class="poster-art jars">
+        {features.map(({title,image,alt},i)=>(
+          <button data-image={image} data-alt={alt} aria-pressed="false">
+            <PantryJar item={jars[i]} />
+            <span>{title}</span>
+          </button>
+        ))}
+      </div>
+      <div class="chute">
+        <span>Pick a jar</span>
+        <figure>
+      <img
+        src="/images/products/pantry/shelf-grid-docs.webp"
+        width="650"
+        height="364"
+        alt="A Pantry shelf holding notes, a color swatch, a landscape image, a text file, and a link"
+        fetchpriority="high"
+      />
+      <figcaption class="doc-meta">A Pantry shelf in square view</figcaption>
+    </figure>
+        <div class="brief"><p>Keep files, photos, notes, and links on a desktop shelf on Linux or Windows.</p><div class="poster-links"><a href="/pantry/docs/">Documentation</a><a href="#features">See features</a></div></div>
+      </div>
+    </div>
+  </ProductPoster>
+
+  <section class="pantry-features" id="features" aria-labelledby="pantry-features-title">
+    <div class="wrap">
+      <h2 class="section-title" id="pantry-features-title">What’s on your shelf?</h2>
+      <ProductFeatures product="pantry" jars={jars} features={features} width={650} height={380} />
+    </div>
+  </section>
+

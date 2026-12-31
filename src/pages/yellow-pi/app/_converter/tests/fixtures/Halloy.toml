@@ -1,0 +1,11 @@
+[general]
+background = "#1E1E2E"
+border = "#45475A"
+
+[text]
+primary = { color = "#CDD6F4", font_style = "normal" }
+secondary = "#BAC2DE"
+
+[buffer]
+background = "#1E1E2E"
+selection = "#45475A"

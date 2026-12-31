@@ -1,0 +1,69 @@
+---
+import EditionImage from '../../components/EditionImage.astro';
+import Animated from '../../components/animated/YellowPi.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import './page.css';
+---
+
+<ProductLayout
+  name="Yellow π"
+  slug="yellow-pi"
+  description="Use your favorite color theme in a different app. Yellow π converts themes for terminals, editors, and desktops in your browser."
+  mainClass="yellow-page"
+>
+    <section class="yellow-hero" aria-labelledby="yellow-title">
+      <div class="wrap">
+        <div class="yellow-intro">
+          <div>
+            <h1 id="yellow-title">Take your colors along.</h1>
+            <p>Use your terminal’s colors in your editor, or try a favorite theme on your desktop.</p>
+            <div class="actions">
+              <a class="button" href="/yellow-pi/app/">Open converter</a>
+            </div>
+          </div>
+          <EditionImage class="yellow-art" src="/images/yellow-pi.webp" width="900" height="900" alt="" loading="lazy" />
+        </div>
+
+        <figure class="yellow-workbench">
+          <div class="yellow-strip" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <img class="yellow-screen" src="/images/products/yellow-pi/converter.png" width="1190" height="650" alt="The original Kitty colors beside a preview of the Vicinae launcher and controls for adjusting the new theme" />
+          <figcaption class="doc-meta">How a Kitty terminal theme looks in Vicinae</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap yellow-formats" id="features" aria-labelledby="yellow-format-title">
+      <h2 class="section-title" id="yellow-format-title">Where you can use your theme.</h2>
+      <dl>
+        <div><dt>Terminals</dt><dd>Alacritty, Ghostty, Kitty, WezTerm</dd></div>
+        <div><dt>Editors</dt><dd>Neovim, Helix, Zed, VS Code</dd></div>
+        <div><dt>Desktop apps</dt><dd>Qt, KDE, GTK, and more</dd></div>
+      </dl>
+    </section>
+
+  <Animated slot="animated" />
+  <Fragment slot="guide">
+  <section class="yellow-guide" id="guide" aria-labelledby="yellow-guide-title">
+      <div class="wrap">
+        <h2 class="section-title" id="yellow-guide-title">Convert your first theme.</h2>
+        <ol>
+          <li><h3>Import a theme</h3><p>Drop a theme file into the converter or paste its contents. If Yellow π can’t tell which app it came from, choose it from the list.</p></li>
+          <li><h3>Choose an app</h3><p>Pick the app you want to use the theme in. Check the preview and adjust any colors that look off.</p></li>
+          <li><h3>Download the theme</h3><p>Click <strong>Download</strong> to save the file. Yellow π will show you how to use it in the app you picked.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap yellow-access" aria-labelledby="yellow-access-title">
+      <h2 class="section-title" id="yellow-access-title">Your files stay on your device.</h2>
+      <div>
+        <p>Yellow π runs in your browser. Download your theme before you close the tab or you’ll lose your changes.</p>
+        <div class="actions">
+          <a class="button" href="/yellow-pi/app/">Open converter</a>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</ProductLayout>

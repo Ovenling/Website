@@ -1,0 +1,83 @@
+---
+import EditionImage from '../../components/EditionImage.astro';
+import Animated from '../../components/animated/Toast.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+import './page.css';
+
+import { features } from '../../features/toast';
+---
+
+<ProductLayout
+  name="Toast"
+  slug="toast"
+  description="Turn your Android phone into a full-screen sign with Toast. Type a name or message, choose a theme, and hold it up. Works offline."
+  mainClass="toast-page"
+>
+  <section class="toast-hero" aria-labelledby="toast-title">
+    <div class="wrap toast-hero-layout">
+      <div class="toast-head">
+        <h1 id="toast-title">Say it big.</h1>
+        <p>Turn your Android phone into a sign someone can read from across the room.</p>
+      </div>
+      <figure class="toast-hero-sign">
+        <img
+          class="toast-sign"
+          src="/images/products/toast/alpine-glow.webp"
+          width="1920"
+          height="1080"
+          alt="“Welcome home!” in large letters over a sunrise in the mountains"
+          fetchpriority="high"
+        />
+        <EditionImage class="toast-art" src="/images/toast.webp" width="900" height="675" alt="" loading="lazy" />
+        <figcaption class="doc-meta">Alpine Glow theme</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap toast-features" id="features" aria-labelledby="toast-features-title">
+    <h2 class="section-title" id="toast-features-title">What do you want to say?</h2>
+    <ProductFeatures product="toast" features={features} width={1920} height={1080} />
+  </section>
+
+  <Animated slot="animated" />
+  <Fragment slot="guide">
+  <section class="toast-guide" id="guide" aria-labelledby="toast-guide-title">
+    <div class="wrap toast-guide-layout">
+      <div class="toast-guide-content">
+        <h2 class="section-title" id="toast-guide-title">Show your first sign.</h2>
+        <ol class="toast-steps" role="list">
+          <li>
+            <div>
+              <h3>Enter a message</h3>
+              <p>Tap the sign preview and type a name, number, or note.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Choose a theme</h3>
+              <p>Tap the theme name below the preview to pick a different one or make your own.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Tap Show</h3>
+              <p>Toast keeps the screen awake while you show the sign. Use Back to return to the editor and restore your usual brightness.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <figure class="toast-editor">
+        <img
+          src="/images/products/toast/editor.webp"
+          width="1170"
+          height="2532"
+          alt="Toast editor with “Welcome home!” in Alpine Glow, Save to favorites, and Show"
+          loading="lazy"
+        />
+        <figcaption class="doc-meta">Toast editor</figcaption>
+      </figure>
+    </div>
+  </section>
+  </Fragment>
+</ProductLayout>

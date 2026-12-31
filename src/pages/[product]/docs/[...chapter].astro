@@ -1,0 +1,276 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import DocsExampleDialog from '../../../components/DocsExampleDialog.astro';
+import DocsNavigation from '../../../components/DocsNavigation.astro';
+import DocsSearch from '../../../components/DocsSearch.astro';
+import DocumentationOutline from '../../../components/DocumentationOutline.astro';
+import ProductLayout from '../../../layouts/ProductLayout.astro';
+import { withInlineOptions } from '../../../lib/docs-type-preview.mjs';
+import '../../../styles/documentation.css';
+
+type Chapter = CollectionEntry<'productDocs'>;
+
+interface Props {
+  entry: Chapter;
+  name: string;
+  product: string;
+  chapters: Chapter[];
+  position: number;
+}
+
+export async function getStaticPaths() {
+  const names = {
+    'cookie-cutter': 'Cookie Cutter',
+    swirl: 'Swirl',
+    layercake: 'Layercake',
+    'rolling-pin': 'Rolling Pin',
+    pantry: 'Pantry',
+    parchment: 'Parchment',
+  };
+  const entries = await getCollection('productDocs');
+
+  return Object.entries(names).flatMap(([product, name]) => {
+    const chapters = entries
+      .filter((entry) => entry.id.startsWith(`${product}/`))
+      .sort((a, b) => a.data.order - b.data.order);
+
+    return chapters.map((entry, position) => {
+      const [, chapter] = entry.id.split('/');
+      return {
+        params: { product, chapter: chapter === 'overview' ? undefined : chapter },
+        props: { entry, name, product, chapters, position },
+      };
+    });
+  });
+}
+
+const { entry, name, product, chapters, position } = Astro.props;
+const hasInlineOptions = product === 'layercake' && entry.data.navigation?.section === 'reference' && entry.rendered?.html;
+const { Content, headings } = await render(hasInlineOptions ? await withInlineOptions(entry, chapters) : entry);
+const sections = headings.filter((heading) => heading.depth > 1);
+const overview = `/${product}/docs/`;
+const chapterTitle = Astro.params.chapter ? `${entry.data.title} | ${name}` : entry.data.title;
+const previous = chapters[position - 1];
+const next = chapters[position + 1];
+
+function chapterPath(chapter: Chapter) {
+  const [, slug] = chapter.id.split('/');
+  return slug === 'overview' ? overview : `${overview}${slug}/`;
+}
+
+const chapterLinks = chapters.map((chapter) => ({
+  href: chapterPath(chapter),
+  label: chapter.data.navigation?.label ?? (chapter.id.endsWith('/overview') ? 'Overview' : chapter.data.title),
+  current: chapter.id === entry.id,
+  section: chapter.data.navigation?.section ?? 'guides',
+}));
+const navigationSections = [
+  { id: 'guides', label: 'Guides' },
+  { id: 'reference', label: 'API', accessibleLabel: 'API reference' },
+  { id: 'demos', label: 'Demos' },
+];
+const hasGroupedChapters = chapters.some((chapter) => chapter.data.navigation);
+const currentSection = entry.data.navigation?.section ?? 'guides';
+const visibleChapters = hasGroupedChapters
+  ? chapterLinks.filter((chapter) => chapter.section === currentSection)
+  : chapterLinks;
+---
+
+<ProductLayout
+  name={name}
+  slug={product}
+  description={entry.data.description}
+  chapterTitle={chapterTitle}
+>
+  <div
+    class="docs-shell wrap"
+    data-product={product}
+    data-anchor-redirects={entry.data.anchorRedirects && JSON.stringify(entry.data.anchorRedirects)}
+  >
+    <header class="docs-header">
+      <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+        <a href={`/${product}/`}>{name}</a>
+        <span aria-hidden="true">/</span>
+        {Astro.params.chapter ? <a href={overview}>Documentation</a> : <span aria-current="page">Documentation</span>}
+      </nav>
+      <h1>{entry.data.title}</h1>
+    </header>
+
+    <nav class="docs-chapters" aria-label="Documentation chapters">
+      <DocsSearch {product} {name} />
+      <DocsNavigation id="docs-chapter-links" label="Chapters">
+        {hasGroupedChapters && (
+          <ul class="docs-chapter-switch" aria-label="Documentation sections">
+            {navigationSections.map(({ id, label, accessibleLabel }) => {
+              const firstChapter = chapterLinks.find((chapter) => chapter.section === id);
+              return firstChapter && (
+                <li>
+                  <a href={firstChapter.href} aria-current={id === currentSection ? 'true' : undefined} aria-label={accessibleLabel}>
+                    {label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <ul class="docs-chapter-list">
+          {visibleChapters.map((link) => (
+            <li><a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a></li>
+          ))}
+        </ul>
+      </DocsNavigation>
+    </nav>
+
+    {sections.length > 0 && (
+      <nav class="docs-contents" aria-label="On this page">
+        <DocsNavigation id="docs-outline-links" label="On this page">
+          <DocumentationOutline headings={sections} class="docs-contents-list" />
+        </DocsNavigation>
+      </nav>
+    )}
+
+    <article class="docs-article">
+      <div class:list={['docs-prose', { 'docs-api-reference': hasInlineOptions }]}>
+        <Content />
+      </div>
+
+      <nav class="docs-pagination" aria-label="Adjacent chapters">
+        {previous && <a href={chapterPath(previous)}><span>Previous</span>{previous.data.title}</a>}
+        {next && <a href={chapterPath(next)} rel="next"><span>Next</span>{next.data.title}</a>}
+      </nav>
+    </article>
+
+    {hasInlineOptions && <DocsExampleDialog />}
+  </div>
+</ProductLayout>
+
+<script>
+  const anchorRedirects = document.querySelector<HTMLElement>('.docs-shell')?.dataset.anchorRedirects;
+  if (anchorRedirects) {
+    const redirects = new Map(Object.entries(JSON.parse(anchorRedirects) as Record<string, string>));
+    const followMovedAnchor = () => {
+      const destination = redirects.get(window.location.hash.slice(1));
+      if (destination) window.location.replace(destination);
+    };
+    followMovedAnchor();
+    window.addEventListener('hashchange', followMovedAnchor);
+  }
+
+  function revealChapter() {
+    const activeChapter = document.querySelector('.docs-chapters [aria-current="page"]');
+    const chapterList = activeChapter?.closest('ul');
+    if (!chapterList || !activeChapter) return;
+    const list = chapterList.getBoundingClientRect();
+    const active = activeChapter.getBoundingClientRect();
+    if (active.bottom > list.bottom) chapterList.scrollTop += active.bottom - list.bottom;
+    else if (active.top < list.top) chapterList.scrollTop += active.top - list.top;
+  }
+  revealChapter();
+
+  const toggles = document.querySelectorAll<HTMLButtonElement>('.docs-nav-toggle');
+  function showNavigation(selected?: HTMLButtonElement) {
+    for (const toggle of toggles) {
+      toggle.setAttribute('aria-expanded', String(toggle === selected));
+    }
+  }
+
+  for (const toggle of toggles) {
+    // Until the controls are ready, keep the navigation links available at all widths.
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const opening = toggle.getAttribute('aria-expanded') === 'false';
+      showNavigation(opening ? toggle : undefined);
+      if (opening) {
+        revealChapter();
+        toggle.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+    });
+    toggle.parentElement?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || !toggle.offsetWidth ||
+          toggle.getAttribute('aria-expanded') !== 'true' || document.querySelector('dialog[open]')) return;
+      showNavigation();
+      toggle.focus();
+    });
+  }
+
+  function openLinkedType() {
+    const { hash } = window.location;
+    if (!hash.startsWith('#api-')) return;
+
+    const target = document.getElementById(hash.slice(1));
+    let disclosure = target?.closest('details');
+    while (disclosure) {
+      disclosure.open = true;
+      disclosure = disclosure.parentElement?.closest('details');
+    }
+  }
+
+  openLinkedType();
+  window.addEventListener('hashchange', openLinkedType);
+  document.querySelector('.docs-shell')?.addEventListener('click', (event) => {
+    if (!(event instanceof MouseEvent) || event.defaultPrevented) return;
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
+    if (!(link instanceof HTMLAnchorElement)) return;
+    showNavigation();
+    // A second click on the current fragment will not fire hashchange.
+    if (link.hash === window.location.hash) openLinkedType();
+  });
+
+  const outline = document.querySelector<HTMLElement>('.docs-contents-list');
+  if (outline) {
+    const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    const readingLine = Number.isFinite(scrollPadding) ? scrollPadding + 12 : 32;
+    const locations = Array.from(outline.querySelectorAll('a'), (link) => ({
+      link,
+      target: document.getElementById(decodeURIComponent(link.hash.slice(1))),
+    }));
+    let activeLink: HTMLAnchorElement | undefined;
+    let scheduled = false;
+
+    const revealLink = (link: HTMLAnchorElement) => {
+      const root = link.closest('.docs-contents-list > li')?.querySelector<HTMLElement>(':scope > a');
+      const inset = root && root !== link ? root.offsetHeight : 0;
+      const listTop = outline.getBoundingClientRect().top + outline.clientTop;
+      const listBottom = listTop + outline.clientHeight;
+      const bounds = link.getBoundingClientRect();
+      const aboveRoot = bounds.top - (listTop + inset);
+      if (aboveRoot < 0) {
+        outline.scrollTop += aboveRoot;
+      } else if (bounds.bottom > listBottom) {
+        outline.scrollTop += Math.min(bounds.bottom - listBottom, aboveRoot);
+      }
+    };
+
+    const updateLocation = () => {
+      scheduled = false;
+      let nextLink = locations[0]?.link;
+      for (const { link, target } of locations) {
+        if (!target?.getClientRects().length) continue;
+        if (target.getBoundingClientRect().top > readingLine) break;
+        nextLink = link;
+      }
+
+      if (nextLink === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      activeLink = nextLink;
+      activeLink?.setAttribute('aria-current', 'location');
+      if (activeLink) revealLink(activeLink);
+    };
+
+    function queueUpdate() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(updateLocation);
+    }
+
+    updateLocation();
+    outline.addEventListener('focusin', ({ target }) => {
+      if (target instanceof HTMLAnchorElement) requestAnimationFrame(() => revealLink(target));
+    });
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
+    window.addEventListener('load', queueUpdate);
+    window.addEventListener('hashchange', queueUpdate);
+  }
+</script>

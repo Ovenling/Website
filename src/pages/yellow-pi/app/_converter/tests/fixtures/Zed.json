@@ -1,0 +1,32 @@
+{
+  "name": "Harbor family",
+  "author": "Example",
+  "themes": [
+    {
+      "name": "Harbor Dark",
+      "appearance": "dark",
+      "style": {
+        "background": "#202630",
+        "text": "#dce5ee",
+        "editor.background": "#18212c",
+        "editor.foreground": "#e4edf4",
+        "players": [{ "cursor": "#78c0dd", "selection": "#38608080" }],
+        "syntax": {
+          "comment": { "color": "#8a99a8", "font_style": "italic" },
+          "keyword": { "color": "#ba9be0", "font_weight": 700 }
+        }
+      }
+    },
+    {
+      "name": "Harbor Light",
+      "appearance": "light",
+      "style": {
+        "background": "#f0f2f5",
+        "text": "#243044",
+        "editor.background": "#ffffff",
+        "editor.foreground": "#243044",
+        "syntax": { "keyword": { "color": "#743fa1" } }
+      }
+    }
+  ]
+}

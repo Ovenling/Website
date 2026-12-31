@@ -1,0 +1,55 @@
+# Rolling Pin
+
+> Rolling Pin keeps images above other windows on Windows 11 and Linux (X11 or Wayland). Move, fade, crop, flip, or rotate a pin while keeping the original image intact.
+
+## Edit the settings
+
+- Linux: `$XDG_CONFIG_HOME/ing.ovenl.rolling_pin/config.toml`, normally `~/.config/ing.ovenl.rolling_pin/config.toml`.
+- Windows: `%APPDATA%\ing.ovenl.rolling_pin\config.toml`.
+- Use UTF-8 TOML with `schema_version = 1` at the top of each file. Unknown keys are rejected. Merge changes into the matching tables. Keep unrelated settings. On Linux the user file overrides system defaults and the generated `config.nix.toml`.
+
+Example for new pins at 85% opacity, a 5% minimum, and a shortcut to restore clicks:
+
+```toml
+schema_version = 1
+
+[pin]
+default_opacity = 0.85
+minimum_opacity = 0.05
+maximum_count = 20
+
+[global_shortcuts]
+restore_interaction = ["Ctrl+Shift+F11"]
+```
+
+Use `[limits]` for image dimensions, megapixels, and memory. On Linux, `[save]` sets the output directory and PNG filename. Windows prompts for the destination. Other shortcut keys are `pin_clipboard` and `toggle_visibility`. Each takes an array of strings. Use `[]` to disable one action.
+
+All shortcuts start unbound. Global shortcuts work on Windows, X11, and Wayland with `xx-hotkey-v1`. The icons beside the actions in Settings work even when the desktop has no shortcut recorder.
+
+## Apply and verify
+
+**No restart is needed for TOML changes.** Run the check first. Only reload a running daemon after the check succeeds. A stopped daemon reads the file on startup. Quitting would close your pins.
+
+Linux:
+
+```sh
+rolling-pin config check --print && rolling-pin reload
+```
+
+Windows PowerShell:
+
+```powershell
+$pin = "$env:LOCALAPPDATA\Programs\Rolling Pin\rolling-pin.exe"
+& $pin config check --print
+if ($LASTEXITCODE -eq 0) { & $pin reload }
+```
+
+A rejected reload preserves the active settings. Check whether an open pin would exceed a new limit. Test new defaults on a newly opened pin. Use `rolling-pin status --json` to inspect the running session.
+
+**Renderer changes need a restart.** Save the images you need before quitting. Set `ROLLING_PIN_RENDERER` in the daemon’s environment, outside TOML. Use `cpu` on either system to disable acceleration. On Linux, use `readback` to skip direct Vulkan presentation or `vulkan` for diagnostics. On Windows, `dx12` also allows software Direct3D 12. Unset the variable for automatic selection with CPU fallback.
+
+## Reference
+
+- [Rolling Pin](https://ovenl.ing/rolling-pin/)
+- [Configuration](https://ovenl.ing/rolling-pin/docs/configuration/)
+- [Full settings guide](https://ovenl.ing/rolling-pin/llms-full.txt)

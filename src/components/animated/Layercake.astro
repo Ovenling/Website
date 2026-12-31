@@ -1,0 +1,66 @@
+---
+import ProductPoster from '../../components/ProductPoster.astro';
+---
+  <ProductPoster titleId="cake-hero-title">
+    <div class="cut-room">
+      <div class="sequence">
+        <h1 id="cake-hero-title" class="poster-lead"><span>Make</span> <span>videos</span> <span>with code.</span></h1>
+        <div class="poster-art monitor">
+          <figure>
+      <video width="960" height="540" muted loop playsinline preload="metadata" poster="/images/products/layercake/demos/lava-lagoon.webp" aria-label="Lava Lagoon animation" src="/images/products/layercake/demos/lava-lagoon.mp4">
+        <img
+          src="/images/products/layercake/demos/lava-lagoon.webp"
+          width="960"
+          height="540"
+          alt="Glowing gold and coral edges between flowing plum shapes"
+          fetchpriority="high"
+        />
+      </video>
+      <figcaption class="doc-meta"><strong>Lava Lagoon</strong> <span>Rendered in Layercake</span></figcaption>
+    </figure>
+          <div class="tiers" aria-hidden="true">
+            {[0,1,2].map(i=><img style={'--i:'+i} src="/images/dive/layer.webp" width="601" height="520" alt=""/>)}
+          </div>
+        </div>
+        <div class="needle" aria-hidden="true"></div>
+      </div>
+      <div class="timebar">
+        <button class="transport" aria-label="Play preview">Play</button>
+        <input class="seek" type="range" min="0" max="1000" value="0" aria-label="Scrub Lava Lagoon" />
+        <output aria-live="off">0.00 s</output>
+      </div>
+      <div class="brief"><p>Write a scene in Lua, then play it back or step through it one frame at a time.</p><div class="poster-links"><a href="/layercake/docs/">Documentation</a><a href="#features">See features</a></div></div>
+    </div>
+  </ProductPoster>
+
+  <section class="cake-capabilities" id="features" aria-labelledby="cake-features-title">
+    <div class="wrap">
+      <h2 class="section-title" id="cake-features-title">Build a scene.</h2>
+      <div class="editing-bench">
+        <div class="rushes" aria-hidden="true">
+          {['orbit-rings','spiral-text','lava-lagoon','native-particles','animated-title'].map((name,i)=>(
+            <img loading="lazy" src={'/images/products/layercake/demos/'+name+'.webp'} alt="" style={'--frame:'+i} />
+          ))}
+        </div>
+        <input class="playhead" type="range" min="0" max="400" value="200" aria-label="Scrub through Layercake examples" hidden />
+      </div>
+      <div class="track-bed">
+      <dl class="cake-process">
+        <div>
+          <dt>Arrange the layers</dt>
+          <dd>Start with a video clip or a moving background. Add a title, a photo, or a chart on top.</dd>
+        </div>
+        <div>
+          <dt>Set the timing</dt>
+          <dd>Slide the title into place, let it slow to a stop, then fade it out as the next shot begins.</dd>
+        </div>
+        <div>
+          <dt>Export the video</dt>
+          <dd>Check the timing in Preview. Save the whole clip as a video or pick one frame to keep as a PNG.</dd>
+        </div>
+      </dl>
+      <div class="track-needle" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+

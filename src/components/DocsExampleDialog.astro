@@ -1,0 +1,160 @@
+<dialog class="docs-example-dialog" id="docs-example-dialog" aria-labelledby="docs-example-title">
+  <div class="example-panel">
+    <header class="example-header">
+      <h2><code id="docs-example-title"></code></h2>
+      <form method="dialog">
+        <button class="example-close" type="submit" autofocus>Close</button>
+      </form>
+    </header>
+    <div class="example-body">
+      <p data-example-status role="status"></p>
+      <a data-example-fallback hidden>Open demo page</a>
+      <div class="docs-prose" data-example-media></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#docs-example-dialog');
+  const title = dialog?.querySelector('#docs-example-title');
+  const status = dialog?.querySelector<HTMLElement>('[data-example-status]');
+  const fallback = dialog?.querySelector<HTMLAnchorElement>('[data-example-fallback]');
+  const media = dialog?.querySelector<HTMLElement>('[data-example-media]');
+
+  async function loadFigures(url: URL, signal: AbortSignal) {
+    const response = await fetch(url.pathname + url.search, { signal });
+    if (!response.ok) throw new Error('Unable to load the demo page');
+
+    // Parse the gallery off the page so only the requested figures become live.
+    const gallery = document.createElement('template');
+    gallery.innerHTML = await response.text();
+    const heading = gallery.content.getElementById(decodeURIComponent(url.hash.slice(1)));
+    const figures = document.createDocumentFragment();
+    let figure = heading?.matches('.docs-prose > h3') ? heading.nextElementSibling : null;
+    while (figure?.matches('figure')) {
+      const next = figure.nextElementSibling;
+      for (const link of figure.querySelectorAll<HTMLAnchorElement>('figcaption a[href]')) {
+        if (link.textContent?.trim() === 'API reference') {
+          link.remove();
+        } else {
+          link.href = new URL(link.getAttribute('href')!, url).href;
+        }
+      }
+      for (const video of figure.querySelectorAll('video')) video.muted = true;
+      figures.append(figure);
+      figure = next;
+    }
+    if (!figures.hasChildNodes()) throw new Error('No rendered examples found');
+    return figures;
+  }
+
+  if (dialog && title && status && fallback && media && typeof dialog.showModal === 'function') {
+    let trigger: HTMLAnchorElement | undefined;
+    let pending: AbortController | undefined;
+
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.docs-api-reference a[href^="/layercake/docs/demo-"]')) {
+      if (!link.hash || !/^Rendered examples?$/i.test(link.textContent?.trim() ?? '')) continue;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+      link.addEventListener('click', async (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+
+        const url = new URL(link.href);
+        trigger = link;
+        title.textContent = url.hash.slice(1);
+        status.textContent = 'Loading examples…';
+        status.hidden = false;
+        fallback.hidden = true;
+        fallback.href = url.href;
+        dialog.showModal();
+
+        pending = new AbortController();
+        const { signal } = pending;
+        try {
+          const figures = await loadFigures(url, signal);
+          if (signal.aborted || !dialog.open) return;
+          media.replaceChildren(figures);
+          status.hidden = true;
+        } catch {
+          if (signal.aborted || !dialog.open) return;
+          status.textContent = 'The examples couldn’t load here. Try opening the demo page.';
+          fallback.hidden = false;
+        }
+      });
+    }
+
+    dialog.addEventListener('close', () => {
+      pending?.abort();
+      for (const video of media.querySelectorAll('video')) video.pause();
+      media.replaceChildren();
+      trigger?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .docs-example-dialog {
+    --example-height: calc(100dvh - 2rem);
+    width: min(64rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: var(--example-height);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--paper-rule);
+    border-radius: .65rem;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 16px 60px #09192940;
+  }
+
+  .docs-example-dialog::backdrop { background: #091929a6; }
+
+  .example-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(var(--example-height) - 2px);
+  }
+
+  .example-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .75rem clamp(1rem, 3vw, 1.5rem);
+    border-bottom: 1px solid var(--paper-rule);
+  }
+
+  .example-header h2 {
+    color: var(--docs-accent);
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .example-close {
+    min-height: 44px;
+    padding-inline: .8rem;
+    border: 1px solid var(--paper-rule);
+    border-radius: .3rem;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .example-close:hover { background: var(--docs-wash); }
+
+  .example-body {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .example-body > a {
+    color: var(--docs-accent);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+</style>

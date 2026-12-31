@@ -1,0 +1,11 @@
+* {
+    background: #1E1E2E;
+    foreground: #CDD6F4;
+    selected-normal-background: #45475A;
+    selected-normal-foreground: #FFFFFF;
+}
+
+window {
+    background-color: @background;
+    border-color: #89B4FA;
+}

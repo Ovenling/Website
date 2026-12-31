@@ -1,0 +1,15 @@
+gui:
+  border: rounded
+  theme:
+    activeBorderColor: ['#7EB8DA', bold]
+    inactiveBorderColor: ['#516577']
+    optionsTextColor: ['#7EB8DA']
+    selectedLineBgColor: ['#394963']
+    defaultFgColor: ['#E4EAF0']
+    unstagedChangesColor: [red]
+    cherryPickedCommitFgColor: ['#18212B']
+    cherryPickedCommitBgColor: ['#9ABE82']
+  authorColors:
+    'A. Example': '#C19CE8'
+git:
+  autoFetch: false

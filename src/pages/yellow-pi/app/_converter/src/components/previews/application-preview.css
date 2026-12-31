@@ -1,0 +1,56 @@
+.application-preview {
+  container-type: inline-size;
+}
+.application-preview :where(.app-surface) {
+  width: 100%;
+  min-height: 440px;
+  border-radius: 5px;
+  box-shadow: none;
+  font:
+    12px/1.65 ui-monospace,
+    'Cascadia Code',
+    Consolas,
+    monospace;
+}
+.application-preview .app-token {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
+}
+.application-preview .app-token:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.application-preview .app-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px;
+  font-size: 11px;
+  border-bottom: 1px solid currentColor;
+}
+.application-preview .app-rule {
+  border-top: 1px solid;
+  margin: 14px 0;
+}
+.application-preview .application-repair {
+  margin-top: 8px;
+  padding: 8px 12px;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+@container (max-width: 560px) {
+  .application-preview .app-surface {
+    font-size: 10px;
+  }
+}

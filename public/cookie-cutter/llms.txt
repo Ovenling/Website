@@ -1,0 +1,57 @@
+# Cookie Cutter
+
+> Cookie Cutter freezes the desktop on Linux (X11 or Wayland) and Windows 11. Select one or more regions, annotate them, and copy or save the result. Rolling Pin and Pantry integrations are optional.
+
+## Edit the settings
+
+- Linux: `$XDG_CONFIG_HOME/ing.ovenl.cookie_cutter/config.toml`, normally `~/.config/ing.ovenl.cookie_cutter/config.toml`.
+- Windows: `%APPDATA%\ing.ovenl.cookie_cutter\config.toml`.
+- Use UTF-8 TOML, at most 1 MiB per file. Every file needs `schema_version = 1` before the tables. Unknown keys are rejected. On Linux, the writable user file overrides system and managed `config.nix.toml` settings. Edit only the keys being changed and preserve unrelated tables.
+
+Example to require an explicit selection, hide the pointer, use compact tools, and set a capture shortcut:
+
+```toml
+schema_version = 1
+
+[capture]
+select_all_screens_by_default = false
+include_cursor = false
+
+[editor]
+toolbar_layout = "compact"
+
+[global_shortcuts]
+capture = ["Ctrl+Shift+F8"]
+```
+
+Toolbar layouts are `"compact"` and `"spacious"`. Use `[editor.shortcuts]` for keys inside the editor and `[global_shortcuts]` to start a capture from another app. An empty list disables that action. Use `[save]` for directory and filename templates. The optional `[pantry]` and `[rolling_pin]` sections control integrations.
+
+Global capture shortcuts work on Windows, X11, and Wayland desktops with `xx-hotkey-v1`. On other Wayland desktops, bind `cookie-cutter capture` in the desktop’s settings. Leave existing global shortcuts in the file. On X11, Cookie Cutter ignores `capture.preferred_backend` and requires XFixes to include the cursor.
+
+## Apply and verify
+
+**No restart is needed.** Check the edited file offline. If the check succeeds and Cookie Cutter is running, reload its settings. Otherwise it reads the file on next launch.
+
+Linux:
+
+```sh
+config_home=${XDG_CONFIG_HOME:-$HOME/.config}
+cookie-cutter config check --file "$config_home/ing.ovenl.cookie_cutter/config.toml" --print &&
+  cookie-cutter reload
+```
+
+Windows PowerShell:
+
+```powershell
+$cc = "$env:LOCALAPPDATA\Programs\Cookie Cutter\cookie-cutter.exe"
+& $cc config check --file "$env:APPDATA\ing.ovenl.cookie_cutter\config.toml" --print
+if ($LASTEXITCODE -eq 0) { & $cc reload }
+```
+
+If validation or reload fails, fix the file and retry. The running daemon keeps its last valid settings. Run `cookie-cutter status --verbose` to check shortcut registration, then try a new capture.
+
+## Reference
+
+- [Cookie Cutter](https://ovenl.ing/cookie-cutter/)
+- [Settings and shortcuts](https://ovenl.ing/cookie-cutter/docs/configuration/)
+- [Full settings guide](https://ovenl.ing/cookie-cutter/llms-full.txt)

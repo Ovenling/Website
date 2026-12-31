@@ -1,0 +1,129 @@
+---
+interface Props {
+  id: string;
+  item: string;
+  width: number;
+  height: number;
+}
+const { id, item, width, height } = Astro.props;
+const titleId = `${id}-name`;
+---
+
+<dialog
+  id={id}
+  class="screenshot-preview"
+  closedby="any"
+  aria-labelledby={titleId}
+  style={{ '--preview-width': `${width}px`, '--ratio': width / height }}
+>
+  <header>
+    <strong id={titleId} aria-live="polite"></strong>
+    <button type="button" data-step="-1" aria-label={`Previous ${item}`}>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+    </button>
+    <button type="button" data-step="1" aria-label={`Next ${item}`}>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
+    <form method="dialog">
+      <button type="submit" aria-label="Close preview" autofocus>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    </form>
+  </header>
+  <a title="Open full-size image" data-astro-prefetch="false"><img width={width} height={height} alt="" /></a>
+</dialog>
+
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('.screenshot-preview')) {
+    if (!dialog.showModal) continue;
+    const title = dialog.querySelector('strong')!;
+    const full = dialog.querySelector('a')!;
+    const image = full.querySelector('img')!;
+    let choices: HTMLAnchorElement[] = [];
+    let current = 0;
+
+    function show(index: number) {
+      current = (index + choices.length) % choices.length;
+      const link = choices[current];
+      const thumbnail = link.querySelector('img')!;
+      title.textContent = link.dataset.preview!;
+      full.href = link.href;
+      image.alt = thumbnail.alt;
+      image.src = link.href;
+    }
+
+    for (const group of document.querySelectorAll(`[data-gallery="${dialog.id}"]`)) {
+      const links = Array.from(group.querySelectorAll<HTMLAnchorElement>('a[data-preview]'));
+      links.forEach((link, index) => {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          choices = links;
+          show(index);
+          dialog.showModal();
+        });
+      });
+    }
+
+    for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => show(current + Number(button.dataset.step)));
+    }
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', ({ target, clientX, clientY }) => {
+        if (target !== dialog) return;
+        // Both the backdrop and the dialog's padding target the dialog itself.
+        const { left, right, top, bottom } = dialog.getBoundingClientRect();
+        if (clientX < left || clientX >= right || clientY < top || clientY >= bottom) dialog.close();
+      });
+    }
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+  }
+</script>
+
+<style>
+  :global(html:has(.screenshot-preview)) { scrollbar-gutter: stable; }
+  :global(html:has(.screenshot-preview[open])) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  dialog {
+    --focus: #0b5cd2;
+    width: min(var(--preview-width) + 32px, 100% - 24px, (100dvh - 110px) * var(--ratio) + 32px);
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    padding: 0 16px 16px;
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  dialog::backdrop { background: #0c161cc9; }
+  dialog header {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    gap: 4px;
+  }
+  dialog strong { margin-right: auto; line-height: 1.2; overflow-wrap: anywhere; }
+  dialog button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+  }
+  dialog button:hover { background: #eef0d9; }
+  dialog svg {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  dialog a { display: block; cursor: zoom-in; }
+  dialog img { width: 100%; }
+</style>

@@ -1,0 +1,18 @@
+# Original fixture: active and inactive colors must remain separate.
+[General]
+Name=Header states
+
+[Colors:Window]
+BackgroundNormal=255,255,255
+
+[Colors:Header]
+BackgroundNormal=250,251,252
+ForegroundNormal=20,30,40
+
+[Colors:Header][Inactive]
+BackgroundNormal=230,231,232
+ForegroundNormal=90,100,110,150
+
+[Colors:Selection]
+BackgroundNormal=49,91,239
+ForegroundNormal=255,255,255

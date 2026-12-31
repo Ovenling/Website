@@ -1,0 +1,42 @@
+---
+import ProductPoster from '../../components/ProductPoster.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+import { features } from '../../features/toast';
+---
+  <ProductPoster titleId="toast-title">
+    <div class="sign-shop">
+      <div class="billboard">
+        <h1 class="poster-lead" id="toast-title">Say it big.</h1>
+        <output hidden></output>
+      </div>
+      <div class="poster-art ticket">
+        <figure>
+      <img
+        src="/images/products/toast/alpine-glow.webp"
+        width="1920"
+        height="1080"
+        alt="“Welcome home!” in large letters over a sunrise in the mountains"
+        fetchpriority="high"
+      />
+      <figcaption class="doc-meta">Alpine Glow theme</figcaption>
+    </figure>
+        <img class="launcher" src="/images/dive/toaster.webp" width="590" height="490" alt=""/>
+        <form><input type="text" maxlength="22" aria-label="Your sign" placeholder="Type a message"/><button>Show</button></form>
+      </div>
+      <div class="brief"><p>Turn your Android phone into a sign someone can read from across the room.</p><div class="poster-links"><a href="#guide">Make a sign</a><a href="#features">See features</a></div></div>
+    </div>
+  </ProductPoster>
+
+  <section class="wrap toast-features" id="features" aria-labelledby="toast-features-title">
+    <h2 class="section-title" id="toast-features-title">What do you want to say?</h2>
+    <div class="sign-lights" aria-hidden="true">
+      {features.map(()=> <span></span>)}
+    </div>
+    <ProductFeatures product="toast" features={features} width={1920} height={1080} />
+  </section>
+
+  <div class="sign-reprise" aria-hidden="true">
+    {[0,1,2].map(()=> <span>Welcome home!</span>)}
+  </div>
+

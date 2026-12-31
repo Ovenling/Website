@@ -1,0 +1,174 @@
+---
+import ScreenshotPreview from './ScreenshotPreview.astro';
+
+const groups = [
+  {
+    mode: 'light', style: 'illustrated',
+    names: ['Riviera', 'Wildflower', 'Cloud Nine', 'Koi Garden', 'Snowbound', 'Lavender',
+      'Honeycomb', 'Lagoon', 'Saffron', 'Air Mail', 'Maple', 'Patisserie'],
+  },
+  {
+    mode: 'dark', style: 'illustrated',
+    names: ['Moonlit', 'Woodland', 'Sakura', 'Deep Sea', 'Ember', 'Aurora',
+      'Witchcraft', 'Orbit', 'Matcha', 'Synthwave', 'Midway', 'Glowstone'],
+  },
+  {
+    mode: 'light', style: 'plain',
+    names: ['Porcelain', 'Linen', 'Sea Glass', 'Mist', 'Petal', 'Almond', 'Lilac', 'Sage'],
+  },
+  {
+    mode: 'dark', style: 'plain',
+    names: ['Graphite', 'OLED', 'Indigo', 'Pine', 'Aubergine', 'Cinder', 'Rosewood', 'Slate'],
+  },
+];
+const base = '/images/products/parchment/themes';
+---
+
+<section class="notebook-themes wrap" id="themes" aria-labelledby="themes-title">
+  <h2 class="section-title" id="themes-title">Pick a theme.</h2>
+  <p>See the same recipe in all 40 themes. Choose yours in <strong>Settings → Theme</strong> on desktop or <strong>Settings → Appearance</strong> on Android.</p>
+  <div class="theme-filters">
+    <fieldset class="notebook-switch" aria-label="Brightness">
+      <label><input type="radio" name="mode" value="light" checked />Light</label>
+      <label><input type="radio" name="mode" value="dark" />Dark</label>
+    </fieldset>
+    <fieldset class="notebook-switch" aria-label="Background">
+      <label><input type="radio" name="style" value="illustrated" checked />Illustrated</label>
+      <label><input type="radio" name="style" value="plain" />Plain</label>
+    </fieldset>
+  </div>
+  {groups.map(({ mode, style, names }) => (
+    <ul class="theme-grid" data-gallery="theme-preview" data-mode={mode} data-style={style} aria-label={`${mode} ${style} themes`}>
+      {names.map((name) => {
+        const file = name.toLowerCase().replaceAll(' ', '-') + '.webp';
+        return (
+          <li>
+            <a href={`${base}/${file}`} aria-label={name} data-preview={name} data-astro-prefetch="false">
+              <img src={`${base}/thumbs/${file}`} width="544" height="340" alt={`Sunday apple cake notes in the ${name} theme`} loading="lazy" decoding="async" />
+              {name}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  ))}
+
+  <ScreenshotPreview id="theme-preview" item="theme" width={1280} height={800} />
+</section>
+
+<style>
+  .notebook-themes {
+    padding-block: var(--notebook-space);
+    border-block-start: 1px solid var(--paper-rule);
+  }
+  .notebook-themes > p { margin-top: 1rem; }
+  .theme-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-block: 24px;
+  }
+  .theme-filters fieldset {
+    display: flex;
+    border-bottom: 1px solid var(--paper-rule);
+  }
+  :global(.showcase) .theme-filters {gap: 12px 16px;}
+  :global(.showcase) .theme-filters .notebook-switch {
+    display: flex;
+    border: 0;
+    padding: 5px;
+    gap: 4px;
+    border-radius: 40px;
+    background: var(--pink);
+    --focus: var(--night);
+  }
+  :global(.showcase) .theme-filters .notebook-switch + .notebook-switch {
+    background: var(--grape);
+  }
+  :global(.showcase) .theme-filters .notebook-switch label {
+    justify-content: center;
+    padding-inline: 16px;
+    border: 0;
+    border-radius: inherit;
+    font-weight: 750;
+    color: var(--night);
+  }
+  :global(.showcase) .theme-filters .notebook-switch label:hover {
+    background: var(--whitewash);
+  }
+  :global(.showcase) .theme-filters .notebook-switch label:has(:checked) {
+    background: var(--milk);
+    box-shadow: 0 2px 3px var(--shadow);
+  }
+  @media (max-width: 540px) {
+    :global(.showcase) .theme-filters .notebook-switch {
+      width: 100%;
+    }
+    :global(.showcase) .theme-filters .notebook-switch label {
+      flex: 1;
+      padding-inline: 6px;
+    }
+  }
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px) clamp(12px, 1.8vw, 24px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .theme-filters:has([value="dark"]:checked) ~ [data-mode="light"],
+  .theme-filters:has([value="light"]:checked) ~ [data-mode="dark"],
+  .theme-filters:has([value="plain"]:checked) ~ [data-style="illustrated"],
+  .theme-filters:has([value="illustrated"]:checked) ~ [data-style="plain"] {
+    display: none;
+  }
+  .theme-grid a {
+    display: block;
+    font-size: .9375rem;
+    font-weight: 600;
+    cursor: zoom-in;
+  }
+  .theme-grid img { margin-bottom: 6px; }
+  .theme-grid a:is(:hover, :focus-visible) img { outline: 2px solid var(--accent); }
+  @media (max-width: 850px) {
+    :global(.showcase) .theme-filters {gap: 12px 16px;}
+  :global(.showcase) .theme-filters .notebook-switch {
+    display: flex;
+    border: 0;
+    padding: 5px;
+    gap: 4px;
+    border-radius: 40px;
+    background: var(--pink);
+    --focus: var(--night);
+  }
+  :global(.showcase) .theme-filters .notebook-switch + .notebook-switch {
+    background: var(--grape);
+  }
+  :global(.showcase) .theme-filters .notebook-switch label {
+    justify-content: center;
+    padding-inline: 16px;
+    border: 0;
+    border-radius: inherit;
+    font-weight: 750;
+    color: var(--night);
+  }
+  :global(.showcase) .theme-filters .notebook-switch label:hover {
+    background: var(--whitewash);
+  }
+  :global(.showcase) .theme-filters .notebook-switch label:has(:checked) {
+    background: var(--milk);
+    box-shadow: 0 2px 3px var(--shadow);
+  }
+  @media (max-width: 540px) {
+    :global(.showcase) .theme-filters .notebook-switch {
+      width: 100%;
+    }
+    :global(.showcase) .theme-filters .notebook-switch label {
+      flex: 1;
+      padding-inline: 6px;
+    }
+  }
+  .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

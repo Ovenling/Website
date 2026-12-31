@@ -1,0 +1,356 @@
+---
+interface Props {
+  product: string;
+  name: string;
+}
+
+const { product, name } = Astro.props;
+---
+
+<button
+  id="docs-search-trigger"
+  class="search-trigger"
+  type="button"
+  aria-haspopup="dialog"
+  aria-controls="docs-search-dialog"
+  aria-keyshortcuts="Control+K Meta+K"
+>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.35-4.35"></path>
+  </svg>
+  Search docs
+  <kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+
+<dialog id="docs-search-dialog" class="search-dialog" aria-label="Search documentation">
+  <div class="search-panel">
+    <div class="search-header">
+      <form role="search" class="search-form">
+        <input
+          type="search"
+          name="query"
+          aria-label="Search documentation"
+          aria-controls="docs-search-results"
+          placeholder="Search documentation…"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus
+        />
+        <select name="scope" aria-label="Where to search">
+          <option value={product}>{name}</option>
+          <option value="">All docs</option>
+        </select>
+      </form>
+      <form method="dialog">
+        <button class="search-close" type="submit">Close</button>
+      </form>
+    </div>
+    <div class="search-body">
+      <p class="search-status" role="status"></p>
+      <ul id="docs-search-results" class="search-results" aria-label="Search results"></ul>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { createDocsSearch, type DocsSearchEntry } from '../lib/docs-search';
+
+  const trigger = document.querySelector<HTMLButtonElement>('#docs-search-trigger');
+  const dialog = document.querySelector<HTMLDialogElement>('#docs-search-dialog');
+  const form = dialog?.querySelector<HTMLFormElement>('.search-form');
+  const input = form?.querySelector<HTMLInputElement>('input[type="search"]');
+  const scope = form?.querySelector<HTMLSelectElement>('select');
+  const status = dialog?.querySelector<HTMLElement>('.search-status');
+  const results = dialog?.querySelector<HTMLUListElement>('#docs-search-results');
+
+  if (trigger && dialog && form && input && scope && status && results) {
+    let index: Promise<ReturnType<typeof createDocsSearch>> | undefined;
+    let searchVersion = 0;
+    let previousFocus: HTMLElement = trigger;
+    const shortcut = trigger.querySelector('kbd');
+    if (shortcut && /Macintosh|iPad|iPhone/.test(navigator.userAgent)) shortcut.textContent = '⌘ K';
+
+    function loadIndex() {
+      index ??= fetch('/docs/search-index.json').then(async (response) => {
+        if (!response.ok) throw new Error('Could not load the documentation search index');
+        return createDocsSearch(await response.json() as DocsSearchEntry[]);
+      }).catch((error) => {
+        index = undefined;
+        throw error;
+      });
+      return index;
+    }
+
+    const updateResults = async () => {
+      const version = ++searchVersion;
+      const query = input.value.trim();
+      const product = scope.value;
+      results.replaceChildren();
+      status.textContent = '';
+      if (!query) return;
+
+      if (!index) status.textContent = 'Searching…';
+      try {
+        const search = await loadIndex();
+        if (version !== searchVersion || !dialog.open) return;
+        const matches = search(query, product || undefined);
+        if (!matches.length) {
+          status.textContent = 'No results found.';
+          return;
+        }
+
+        const list = document.createDocumentFragment();
+        for (const { entry, excerpt } of matches) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          const target = new URL(entry.href, window.location.origin);
+          link.href = target.pathname === window.location.pathname && target.hash ? target.hash : entry.href;
+
+          const title = document.createElement('strong');
+          title.textContent = entry.title;
+          const context = document.createElement('small');
+          const productName = entry.product.replace(/(^|-)([a-z])/g, (_, separator, letter) =>
+            (separator ? ' ' : '') + letter.toUpperCase());
+          context.textContent = product ? entry.chapter : `${productName} · ${entry.chapter}`;
+
+          link.append(title, context);
+          if (excerpt) {
+            const snippet = document.createElement('p');
+            snippet.textContent = excerpt;
+            link.append(snippet);
+          }
+
+          item.append(link);
+          list.append(item);
+        }
+
+        results.append(list);
+        results.parentElement?.scrollTo(0, 0);
+        status.textContent = '';
+      } catch {
+        if (version === searchVersion && dialog.open) {
+          status.textContent = 'Search couldn’t load. Change the search text to try again.';
+        }
+      }
+    };
+
+    const showSearch = () => {
+      if (!dialog.open) {
+        if (document.querySelector('dialog[open]')) return;
+        previousFocus = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+          ? document.activeElement : trigger;
+        dialog.showModal();
+        void updateResults();
+      }
+      input.focus();
+      input.select();
+    };
+
+    trigger.addEventListener('click', showSearch);
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey ||
+          event.key.toLowerCase() !== 'k' || document.querySelector('dialog[open]:not(#docs-search-dialog)')) return;
+      event.preventDefault();
+      showSearch();
+    });
+
+    input.addEventListener('input', updateResults);
+    scope.addEventListener('change', updateResults);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      results.querySelector('a')?.click();
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dialog.close();
+        return;
+      }
+      if (event.key !== 'ArrowDown') return;
+      const first = results.querySelector('a');
+      if (!first) return;
+      event.preventDefault();
+      first.focus();
+    });
+    results.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const links = Array.from(results.querySelectorAll('a'));
+      const active = links.findIndex((link) => link === document.activeElement);
+      if (active < 0) return;
+      event.preventDefault();
+      if (event.key === 'ArrowUp' && active === 0) input.focus();
+      else links[active + (event.key === 'ArrowDown' ? 1 : -1)]?.focus();
+    });
+
+    results.addEventListener('click', (event) => {
+      const link = event.target instanceof Element && event.target.closest('a');
+      if (link && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        dialog.close();
+      }
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      searchVersion++;
+      previousFocus.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .search-trigger,
+  .search-close {
+    min-height: 44px;
+    border: 1px solid var(--paper-rule);
+    border-radius: .35rem;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: .55rem;
+    max-width: 19rem;
+    margin-block-end: .75rem;
+    padding-inline: .7rem;
+    white-space: nowrap;
+    font-size: .875rem;
+  }
+
+  .search-trigger svg { color: var(--docs-accent); }
+
+  .search-trigger kbd {
+    margin-inline-start: auto;
+    padding: .12em .35em;
+    border-radius: .25rem;
+    background: var(--docs-code);
+    color: var(--muted);
+    font-size: .75rem;
+  }
+
+  .search-close { padding-inline: .7rem; }
+
+  .search-trigger:hover,
+  .search-close:hover { background: var(--docs-wash); }
+
+  .search-dialog {
+    --search-top: clamp(1rem, 9dvh, 5rem);
+    --search-height: calc(100dvh - var(--search-top) - 1rem);
+    width: min(46rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: var(--search-height);
+    margin: var(--search-top) auto auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--paper-rule);
+    border-radius: .65rem;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 16px 60px #09192940;
+  }
+
+  .search-dialog::backdrop { background: #091929a6; }
+
+  .search-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(var(--search-height) - 2px);
+  }
+
+  .search-header,
+  .search-form {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+
+  .search-header {
+    padding: .75rem;
+  }
+
+  .search-form { flex: 1; min-width: 0; }
+
+  .search-form :is(input, select) {
+    min-height: 44px;
+    border: 1px solid var(--paper-rule);
+    border-radius: .35rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .search-form :is(input, select):focus-visible {
+    outline: 2px solid var(--docs-accent);
+    outline-offset: 1px;
+  }
+
+  .search-form input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: .75rem;
+  }
+
+  .search-form select {
+    max-width: 42%;
+    padding-inline: .4rem;
+    font-size: .875rem;
+  }
+
+  .search-body {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .search-status:not(:empty) {
+    padding: .5rem 1rem 1rem;
+    color: var(--muted);
+  }
+
+  .search-results {
+    display: grid;
+    margin: 0;
+    padding: 0 .75rem;
+    list-style: none;
+  }
+
+  .search-results:not(:empty) { padding-block-end: .75rem; }
+
+  .search-results :global(a) {
+    display: grid;
+    gap: .2rem;
+    padding: .65rem .75rem;
+    border: 0;
+    border-radius: .35rem;
+    color: var(--ink);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .search-results :global(a:hover),
+  .search-results :global(a:focus-visible) {
+    background: var(--docs-wash);
+    outline-offset: -2px;
+  }
+
+  .search-results :global(strong) { color: var(--docs-accent); }
+
+  .search-results :global(small),
+  .search-results :global(p) {
+    color: var(--muted);
+    font-size: .875rem;
+  }
+
+  @media (max-width: 560px) {
+    .search-trigger kbd { display: none; }
+    .search-header { align-items: flex-start; }
+    .search-form { flex-wrap: wrap; }
+    .search-form input { flex-basis: 100%; }
+    .search-form select { max-width: 100%; }
+  }
+</style>

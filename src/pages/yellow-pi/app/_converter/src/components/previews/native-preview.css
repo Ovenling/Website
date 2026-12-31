@@ -1,0 +1,27 @@
+.native {
+  border: 1px solid #9997;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px #081c3012;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  min-width: 0;
+  width: 100%;
+}
+.native button {
+  color: inherit;
+}
+.native-inspect {
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  font-size: inherit;
+  text-align: left;
+  font-weight: inherit;
+}
+.native button:hover:not(:disabled) {
+  filter: none;
+  outline: 1px dashed currentColor;
+  outline-offset: -3px;
+}

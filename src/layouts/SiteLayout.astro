@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import PageMorph from '../components/PageMorph.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  bodyClass?: string;
+  editions?: boolean;
+}
+
+const homeTitle = 'Ovenling — Software from my kitchen.';
+const homeDescription =
+  'Ovenling is my collection of apps for Linux, Windows, Android, and the web. Take notes, mark up screenshots, or make videos with a few lines of code.';
+const { title = homeTitle, description = homeDescription, bodyClass } = Astro.props;
+const editions = Astro.props.editions || bodyClass === "classic";
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-motion-key="ovenling.motionPaused">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    {editions && <script is:inline>
+      try {
+        const root = document.documentElement;
+        if (localStorage.getItem('ovenling.coffee') === 'true') root.classList.add('coffee');
+        if (localStorage.getItem(root.dataset.motionKey) === 'true') root.classList.add('motion-paused');
+      } catch { /* Storage is optional. */ }
+    </script>}
+    <title>{title}</title>
+    {editions && <PageMorph />}
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=d514afcc88b3" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=6782f2969edd" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=f63721db4cfa" />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/coiny-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonical} />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+    {editions && <script is:inline>
+      // Only the selected layout is in the document. Images inside the
+      // other edition's template remain inert until the cup is clicked.
+      function mountEditionImages() {
+        const animated = document.documentElement.classList.contains('coffee');
+        for (const template of document.querySelectorAll('template[data-edition-image]')) {
+          const img = template.content.firstElementChild;
+          if (animated && template.dataset.editionImage) img.src = template.dataset.editionImage;
+          template.replaceWith(img);
+        }
+      }
+      mountEditionImages();
+    </script>}
+  </body>
+</html>

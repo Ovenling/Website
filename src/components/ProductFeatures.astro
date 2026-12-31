@@ -1,0 +1,90 @@
+---
+import PantryJar from "./PantryJar.astro";
+import ScreenshotPreview from './ScreenshotPreview.astro';
+
+interface Props {
+  product: string;
+  jars?: string[];
+  width: number;
+  height: number;
+  features: {
+    title: string;
+    icon: string;
+    guide?: string;
+    text: string;
+    image: string;
+    alt: string;
+    legacyId?: string;
+  }[];
+}
+
+const { jars, product, width, height, features } = Astro.props;
+---
+
+<div class="gallery-run">
+  <dl data-gallery="feature-preview">
+    {features.map(({ title, icon, guide, text, image, alt, legacyId }, index) => {
+      const src = `/images/products/${product}/features/${image}.webp`;
+      return (
+        <div class="feature-beat" id={'feature-'+image}>
+          <dt id={legacyId}>
+            {jars && <PantryJar item={jars[index]} />}
+            <span aria-hidden="true" style={{ maskImage: `url(/images/features/${icon}.png)` }}></span>
+            {guide ? <a href={`/${product}/docs/${guide}`}>{title}</a> : title}
+          </dt>
+          <dd>
+            <a href={src} data-preview={title} data-astro-prefetch="false" aria-label={`Enlarge screenshot of ${title}`}>
+              <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+            </a>
+            <span class="feature-text">{text}</span>
+          </dd>
+        </div>
+      );
+    })}
+  </dl>
+</div>
+<ScreenshotPreview id="feature-preview" item="screenshot" width={width} height={height} />
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 36px clamp(24px, 3.5vw, 48px);
+    margin: 32px 0 0;
+  }
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--paper-rule);
+    padding-top: 16px;
+    font: 700 1.4rem/1.2 var(--display);
+    letter-spacing: -.025em;
+  }
+  dt > span:not(.glass-jar) {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    mask-size: contain;
+  }
+  dt a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+  dt a:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+  dd { margin: 16px 0 0; text-wrap: pretty; }
+  dd a {
+    display: block;
+    margin-bottom: 14px;
+    cursor: zoom-in;
+    border-radius: 6px;
+  }
+  dd a:hover { outline: 2px solid var(--accent); outline-offset: 2px; }
+  dd img { width: 100%; border-radius: inherit; }
+</style>

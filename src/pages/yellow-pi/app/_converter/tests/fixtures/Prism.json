@@ -1,0 +1,21 @@
+{
+  "name": "Prism fixture",
+  "widgets": "Fusion",
+  "colors": {
+    "Window": "#293440",
+    "WindowText": "#e5edf5",
+    "Base": "#202832",
+    "Text": "#e5edf5",
+    "Button": "#344454",
+    "ButtonText": "#e5edf5",
+    "Highlight": "#416681",
+    "HighlightedText": "#ffffff",
+    "fadeColor": "#293440",
+    "fadeAmount": 0.4
+  },
+  "logColors": {
+    "Message": "#ddeeff",
+    "Warning": "#f0bc75",
+    "WarningHighlight": "#302820"
+  }
+}

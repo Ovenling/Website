@@ -1,0 +1,184 @@
+/* Hallmark · shape: Poster and field guide · genre: playful · theme: Ovenling · axes: honey/Fraunces/amber · posture: asymmetric · hero: sign stage · nav: shared masthead · footer: shared masthead · signature: Alpine Glow sign · v2.0.0 */
+/* critique: Let an actual sign establish scale, and use the editor where the guide explains the controls. */
+.toast-page {
+  --accent: #8b4817;
+  --surface: #ffcf87;
+  --toast-ink: #301911;
+  --toast-border: #9f6939;
+  --toast-pale: #fff0d8;
+}
+
+.toast-hero {
+  padding-block: clamp(57px, 8vw, 104px) clamp(42px, 5.5vw, 74px);
+  color: var(--toast-ink);
+  background: var(--surface);
+}
+
+.toast-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(28px, 5.5vw, 78px);
+}
+
+.toast-head {
+  min-width: 0;
+  padding-block-end: 24px;
+}
+
+.toast-head h1 {
+  max-width: 6ch;
+  margin-block: 0 24px;
+  font-family: var(--display);
+  font-size: clamp(78px, 9.5vw, 144px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  word-spacing: .02em;
+  line-height: .87;
+  overflow-wrap: break-word;
+}
+
+.toast-head > p {
+  max-width: 36ch;
+  margin-block: 0 28px;
+  font-size: clamp(16px, 1.7vw, 21px);
+  text-wrap: balance;
+}
+
+.toast-hero-sign,
+.toast-editor {
+  margin: 0;
+  min-width: 0;
+}
+
+.toast-hero-sign {
+  position: relative;
+}
+
+.toast-sign {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--toast-ink);
+  border-radius: 4px;
+}
+
+.toast-art {
+  position: absolute;
+  right: -6%;
+  bottom: -23px;
+  width: 30%;
+  max-width: 182px;
+  height: auto;
+  transform: rotate(8deg);
+}
+
+.toast-hero-sign figcaption,
+.toast-editor figcaption {
+  margin-block-start: 10px;
+}
+
+.toast-hero-sign figcaption {
+  color: var(--toast-ink);
+}
+
+.toast-features {
+  padding-block: 72px;
+}
+
+.toast-guide {
+  padding-block: 70px;
+  background: var(--toast-pale);
+}
+
+.toast-guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 100px);
+}
+
+.toast-steps {
+  display: grid;
+  gap: 17px;
+  margin-block: 25px 0;
+  padding-inline-start: 0;
+  list-style: none;
+  counter-reset: toast-step;
+}
+
+.toast-steps li {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr);
+  align-items: start;
+  gap: 13px;
+  padding-block-start: 15px;
+  border-block-start: 1px solid var(--toast-border);
+  counter-increment: toast-step;
+}
+
+.toast-steps li::before {
+  content: counter(toast-step);
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--toast-border);
+  border-radius: 50%;
+  font-family: var(--body);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.toast-steps h3 {
+  margin: 0 0 5px;
+  font-family: var(--body);
+  font-size: 1.085rem;
+  line-height: 1.35;
+}
+
+.toast-steps p {
+  margin: 0;
+}
+
+.toast-editor {
+  justify-self: center;
+  width: min(100%, 228px);
+}
+
+.toast-editor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+@media (max-width: 730px) {
+  .toast-hero-layout,
+  .toast-guide-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toast-hero, .toast-features, .toast-guide {
+    padding-block: 43px;
+  }
+  .toast-head {
+    padding-block-end: 0;
+  }
+  .toast-head h1 {
+    max-width: 12ch;
+    font-size: clamp(60px, 11vw, 96px);
+  }
+  .toast-art {
+    right: -2%;
+    bottom: -10px;
+  }
+  .toast-editor {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 380px) {
+  .toast-head h1 {
+    font-size: 53px;
+  }
+}

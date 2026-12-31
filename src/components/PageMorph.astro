@@ -1,0 +1,248 @@
+<style is:inline>
+  @view-transition {
+    navigation: auto;
+  }
+  /* Keep the snapshot and the live page at the same width, including on
+     platforms with non-overlay scrollbars. */
+  html {
+    scrollbar-gutter: stable;
+  }
+  html:has(.dive) {
+    scroll-padding-top: 0;
+  }
+  html:active-view-transition {
+    scroll-behavior: auto;
+    overflow-anchor: none;
+  }
+  html:active-view-transition :is(.poster, .sweets, .dive h1, .feature-heading) *,
+  html:active-view-transition .poster::before,
+  html:active-view-transition .poster-art::before,
+  html:active-view-transition .poster-art::after {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase:not(.returning) .poster-art,
+    .dive [data-morph] .art,
+    .dive .treat[data-morph],
+    .dive .wordmark[data-morph] {
+      view-transition-name: pastry;
+    }
+    .showcase.returning .return-scene span,
+    .showcase:not(.returning) .poster-lead,
+    .dive [data-morph] .copy {
+      view-transition-name: headline;
+    }
+    /* Move the actual foreground object independently of the changing scene. */
+    .showcase.returning .return-scene img,
+    .showcase:not(.returning)
+      :is(
+        .stamp img,
+        .carousel > img,
+        .tiers img:last-of-type,
+        .poster-screen picture img,
+        .pin-tool,
+        .dispenser .jars button:nth-child(2) .glass-jar,
+        .launcher,
+        .pigment img
+      ),
+    .dive
+      [data-morph]
+      :is(
+        .press img,
+        .wheel button img,
+        .stack img:last-of-type,
+        .book img,
+        .roller,
+        .shelf button:nth-child(2) .glass-jar,
+        .popper img,
+        .palette-demo img
+      ),
+    .dive .treat[data-morph] img {
+      view-transition-name: ingredient;
+    }
+    /* Both cake stacks are painted bottom to top. A named snapshot floats
+       above its parent, so preserve that order in the transition tree too. */
+    .showcase:not(.returning) .tiers img:first-of-type,
+    .dive [data-morph] .stack img:first-of-type {
+      view-transition-name: cake-base;
+    }
+    .showcase:not(.returning) .tiers img:nth-of-type(2),
+    .dive [data-morph] .stack img:nth-of-type(2) {
+      view-transition-name: cake-middle;
+    }
+    ::view-transition-group(cake-base) { z-index: 1; }
+    ::view-transition-group(cake-middle) { z-index: 2; }
+    ::view-transition-group(ingredient) { z-index: 3; }
+    ::view-transition-group(cake-base),
+    ::view-transition-group(cake-middle),
+    ::view-transition-group(ingredient),
+    ::view-transition-group(pastry),
+    ::view-transition-group(headline) {
+      animation-duration: 0.82s;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.18, 1);
+    }
+    ::view-transition-old(cake-base),
+    ::view-transition-new(cake-base),
+    ::view-transition-old(cake-middle),
+    ::view-transition-new(cake-middle),
+    ::view-transition-old(ingredient),
+    ::view-transition-new(ingredient),
+    ::view-transition-old(pastry),
+    ::view-transition-new(pastry),
+    ::view-transition-old(headline),
+    ::view-transition-new(headline) {
+      height: 100%;
+      width: 100%;
+      object-fit: contain;
+      animation-fill-mode: both;
+      animation-duration: 0.82s;
+    }
+    ::view-transition-old(pastry) {
+      animation-name: dissolve-out;
+    }
+    ::view-transition-new(pastry) {
+      animation-name: dissolve-in;
+    }
+    /* Move each block as a unit. Crossfading unrelated lines at the same
+       position produces a double exposure, especially in the stacked layout. */
+    ::view-transition-old(headline) {
+      animation-name: copy-out;
+    }
+    ::view-transition-new(headline) {
+      animation-name: copy-in;
+    }
+    @keyframes copy-out {
+      0%, 8% { opacity: 1; }
+      40%, 100% { opacity: 0; }
+    }
+    @keyframes copy-in {
+      0%, 53% { opacity: 0; }
+      90%, 100% { opacity: 1; }
+    }
+    ::view-transition-image-pair(pastry) {
+      animation: swing 0.82s ease-in-out both;
+    }
+    @keyframes swing {
+      50% {
+        transform: translateY(-5vh) rotate(-9deg) scale(1.12);
+      }
+    }
+    @keyframes dissolve-out {
+      0%,
+      30% {
+        opacity: 1;
+      }
+      70%,
+      100% {
+        opacity: 0;
+      }
+    }
+    @keyframes dissolve-in {
+      0%,
+      30% {
+        opacity: 0;
+      }
+      70%,
+      100% {
+        opacity: 1;
+      }
+    }
+    html::view-transition-old(root) {
+      animation: none;
+    }
+    html::view-transition-new(root) {
+      animation: iris 0.72s ease-in-out both;
+    }
+    @keyframes iris {
+      from {
+        clip-path: circle(0 at 50% 50%);
+      }
+      to {
+        clip-path: circle(76vmax at 50% 50%);
+      }
+    }
+  }
+</style>
+<script is:inline>
+  // Register before the incoming document's first paint, including history traversal.
+  (() => {
+    const navigationApi = Reflect.get(window, 'navigation');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const prepare = (event, other) => {
+      const transition = event.viewTransition;
+      if (!transition) return;
+      if (!document.documentElement.classList.contains('coffee') || reduced.matches || document.documentElement.classList.contains('motion-paused') || document.body?.matches('.still,.motion-off')) {
+        transition.skipTransition();
+        return;
+      }
+      const ending = document.querySelector('.return-scene');
+      if (ending && ending.getBoundingClientRect().top < innerHeight) {
+        document.body.classList.add('returning');
+        transition.finished.finally(() => document.body.classList.remove('returning'));
+      }
+      if (!document.body?.classList.contains('dive') || !other) return;
+      const path = new URL(other).pathname;
+      const chapter = document.getElementById(path.split('/')[1]);
+      if (!chapter?.matches('article')) return;
+      const entry = [...document.querySelectorAll('.treat')].find((a) => a.pathname === path);
+      const target =
+        scrollY < innerHeight * 0.5
+          ? entry || document.querySelector('.dive .wordmark')
+          : document.querySelector('article[data-current]') || chapter;
+      target.setAttribute('data-morph', '');
+      transition.finished.finally(() => target.removeAttribute('data-morph'));
+    };
+    // The first frame can precede deferred modules and browser scroll restoration.
+    // Save just the current history entry, so a fresh visit still starts at the top.
+    const positionKey = 'ovenling-return';
+    addEventListener('pageswap', (event) => {
+      if (document.body?.matches('.dive')) {
+        const scene =
+          scrollY < innerHeight / 2 ? null : document.querySelector('article[data-current]');
+        try {
+          sessionStorage.setItem(
+            positionKey,
+            JSON.stringify({
+              key: navigationApi?.currentEntry?.key,
+              id: scene?.id,
+              y: scene ? scene.getBoundingClientRect().top : scrollY,
+            }),
+          );
+        } catch {
+          /* Browser restoration remains available. */
+        }
+      }
+      prepare(event, event.activation?.entry?.url);
+    });
+    addEventListener('pagereveal', (event) => {
+      if (document.body?.matches('.dive')) {
+        const traverse = navigationApi?.activation?.navigationType === 'traverse';
+        let saved;
+        try {
+          const last = JSON.parse(sessionStorage.getItem(positionKey) || 'null');
+          if (traverse && last?.key === navigationApi?.currentEntry?.key) saved = last;
+        } catch {
+          /* Storage may be unavailable. */
+        }
+        const chapter = document.getElementById(saved ? saved.id : location.hash.slice(1));
+        if (chapter?.matches('article') && (!traverse || saved)) {
+          if (!document.body.matches('.playing,.still') && !reduced.matches && !document.documentElement.classList.contains('motion-paused')) {
+            document.body.classList.add('playing');
+            chapter.setAttribute('data-active', '');
+            chapter.setAttribute('data-current', '');
+            // Match the first frame that updateKitchen will render at the anchor.
+            chapter.querySelector('.stage').style.setProperty('--progress', '0');
+            const paper = getComputedStyle(chapter).getPropertyValue('--paper');
+            document.getElementById('projects').style.setProperty('--from', paper);
+          }
+          window.scrollTo({ top: chapter.offsetTop - (saved?.y ?? 0), behavior: 'instant' });
+        } else if (saved) {
+          window.scrollTo({ top: saved.y, behavior: 'instant' });
+        }
+        dispatchEvent(new Event('scroll'));
+      }
+      const previous = navigationApi?.activation?.from?.url || document.referrer;
+      prepare(event, previous);
+    });
+  })();
+</script>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+artifacts/
+test-results/
+package-lock.json
+yellow-pi-design-document.md
+src/data/notices.txt

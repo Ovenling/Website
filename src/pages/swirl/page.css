@@ -1,0 +1,123 @@
+/* Hallmark · shape: central stage · genre: atmospheric · theme: Ovenling · axes: aubergine/soft serif/violet · posture: centered · hero: Classic menu · nav: family masthead · footer: family links · signature: native Classic menu crop · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V5 · place the default connected-circle menu first and give the editor a full-width view below */
+.swirl-page {
+  --accent: #503995;
+  --swirl-night: #221d34;
+  --swirl-soft-ink: #e8deed;
+  --swirl-signal: #ffd9b2;
+  --swirl-ring: #70628d;
+  --swirl-shine: #171620;
+}
+
+.swirl-stage {
+  background: var(--swirl-night);
+  color: var(--swirl-soft-ink);
+  border-bottom: 1px solid var(--swirl-ring);
+}
+
+.swirl-stage-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: clamp(20px, 2.2vw, 30px);
+  min-height: min(648px, 85svh);
+  padding-block: 38px;
+}
+
+.swirl-intro {
+  --accent: var(--swirl-signal);
+  --focus: var(--swirl-signal);
+  text-align: center;
+}
+
+.swirl-intro h1 {
+  margin: 0;
+  color: var(--swirl-signal);
+  font-family: var(--display);
+  font-size: clamp(87px, 11.5vw, 148px);
+  font-weight: 820;
+  line-height: .87;
+  letter-spacing: -.045em;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.swirl-intro > p {
+  margin: 13px 0 0;
+  font-size: clamp(17px, 1.75vw, 22px);
+}
+
+.swirl-orbit {
+  width: min(100%, 396px);
+  padding: 10px;
+  border: 1px solid var(--swirl-ring);
+  border-radius: 50%;
+}
+
+.swirl-orbit img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px var(--swirl-shine);
+}
+
+.swirl-features {
+  padding-block: clamp(55px, 8vw, 100px);
+}
+
+.swirl-guide h2 {
+  color: var(--accent);
+}
+
+.swirl-guide {
+  border-block-start: 1px solid var(--rule);
+  padding-block: clamp(55px, 8vw, 96px);
+}
+
+.swirl-guide-header {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 43px;
+  align-items: end;
+  margin-block-end: 30px;
+}
+
+.swirl-guide-header p {
+  margin: 0;
+  max-width: 46ch;
+}
+
+.swirl-guide figure {
+  margin: 0;
+}
+
+.swirl-guide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.swirl-guide code {
+  font-family: var(--mono);
+  font-size: .84em;
+}
+
+@media (max-width: 640px) {
+  .swirl-stage-inner {
+    min-height: 0;
+    padding-block: 43px 36px;
+  }
+
+  .swirl-orbit {
+    width: min(100%, 312px);
+    padding: 8px;
+  }
+
+  .swirl-guide-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

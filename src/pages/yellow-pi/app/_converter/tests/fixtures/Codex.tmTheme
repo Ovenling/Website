@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+  <key>name</key><string>Harbor</string>
+  <key>settings</key><array>
+    <dict><key>settings</key><dict>
+      <key>foreground</key><string>#E4EAF0</string>
+      <key>background</key><string>#18212B</string>
+    </dict></dict>
+    <dict><key>name</key><string>Comment</string><key>scope</key><string>comment</string><key>settings</key><dict>
+      <key>foreground</key><string>#8799AA</string><key>fontStyle</key><string>italic</string>
+    </dict></dict>
+    <dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword, storage</string><key>settings</key><dict>
+      <key>foreground</key><string>#C19CE8</string>
+    </dict></dict>
+    <dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function, support.function</string><key>settings</key><dict>
+      <key>foreground</key><string>#7EB8DA</string>
+    </dict></dict>
+    <dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict>
+      <key>foreground</key><string>#9ABE82</string>
+    </dict></dict>
+    <dict><key>name</key><string>Added</string><key>scope</key><string>markup.inserted</string><key>settings</key><dict>
+      <key>background</key><string>#263D32</string>
+    </dict></dict>
+    <dict><key>name</key><string>Removed</string><key>scope</key><string>markup.deleted</string><key>settings</key><dict>
+      <key>background</key><string>#422D34</string>
+    </dict></dict>
+  </array>
+</dict></plist>

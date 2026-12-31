@@ -1,0 +1,173 @@
+import { ANSI_NAMES } from './alacritty-profile';
+
+export const CAVA_KEYS = [
+  'background',
+  'foreground',
+  ...Array.from({ length: 8 }, (_, i) => `gradient_color_${i + 1}`),
+  ...Array.from({ length: 8 }, (_, i) => `horizontal_gradient_color_${i + 1}`),
+];
+export const CAVA_DEFAULT_OPTIONS = {
+  gradient: true,
+  horizontalGradient: false,
+  blendDirection: 'up',
+} as const;
+
+// Foot 1.28.0, Starlight v4 defaults. Palette data is attributed in the notices.
+export const FOOT_ANSI = [
+  '242424',
+  'f62b5a',
+  '47b413',
+  'e3c401',
+  '24acd4',
+  'f2affd',
+  '13c299',
+  'e6e6e6',
+  '616161',
+  'ff4d51',
+  '35d450',
+  'e9e836',
+  '5dc5f8',
+  'feabf2',
+  '24dfc4',
+  'ffffff',
+];
+export const FOOT_SIXEL = [
+  '000000',
+  '3333cc',
+  'cc2121',
+  '33cc33',
+  'cc33cc',
+  '33cccc',
+  'cccc33',
+  '878787',
+  '424242',
+  '545499',
+  '994242',
+  '549954',
+  '995499',
+  '549999',
+  '999954',
+  'cccccc',
+];
+export const FOOT_PAIRS = [
+  'cursor',
+  'jump-labels',
+  'scrollback-indicator',
+  'search-box-no-match',
+  'search-box-match',
+];
+export const FOOT_CSD = [
+  'color',
+  'border-color',
+  'button-color',
+  'button-minimize-color',
+  'button-maximize-color',
+  'button-close-color',
+];
+export const FOOT_KEYS = [
+  'background',
+  'foreground',
+  ...Array.from({ length: 8 }, (_, i) => `regular${i}`),
+  ...Array.from({ length: 8 }, (_, i) => `bright${i}`),
+  ...Array.from({ length: 8 }, (_, i) => `dim${i}`),
+  'selection-foreground',
+  'selection-background',
+  ...FOOT_PAIRS.flatMap((key) => [`${key}.foreground`, `${key}.background`]),
+  'urls',
+  'flash',
+  ...FOOT_SIXEL.map((_, i) => `sixel${i}`),
+  ...FOOT_CSD.map((key) => `csd.${key}`),
+];
+export const footIndexedKey = (key: string) =>
+  /^indexed\.(\d+)$/.test(key) && Number(key.slice(8)) >= 16 && Number(key.slice(8)) <= 255;
+export const FOOT_TO_TERMINAL: Record<string, string> = {
+  'primary.background': 'background',
+  'primary.foreground': 'foreground',
+  'selection.text': 'selection-foreground',
+  'selection.background': 'selection-background',
+  'cursor.text': 'cursor.foreground',
+  'cursor.cursor': 'cursor.background',
+  'search.matches.foreground': 'search-box-no-match.foreground',
+  'search.matches.background': 'search-box-no-match.background',
+  'search.focused_match.foreground': 'search-box-match.foreground',
+  'search.focused_match.background': 'search-box-match.background',
+  'hints.start.foreground': 'jump-labels.foreground',
+  'hints.start.background': 'jump-labels.background',
+  'line_indicator.foreground': 'scrollback-indicator.foreground',
+  'line_indicator.background': 'scrollback-indicator.background',
+  ...Object.fromEntries(
+    ANSI_NAMES.flatMap((name, i) => [
+      [`normal.${name}`, `regular${i}`],
+      [`bright.${name}`, `bright${i}`],
+      [`dim.${name}`, `dim${i}`],
+    ]),
+  ),
+};
+
+export const EMACS_FACES = [
+  'default',
+  'cursor',
+  'region',
+  'secondary-selection',
+  'mode-line',
+  'mode-line-inactive',
+  'header-line',
+  'fringe',
+  'line-number',
+  'line-number-current-line',
+  'minibuffer-prompt',
+  'shadow',
+  'highlight',
+  'hl-line',
+  'isearch',
+  'lazy-highlight',
+  'match',
+  'link',
+  'link-visited',
+  'error',
+  'warning',
+  'success',
+  'font-lock-builtin-face',
+  'font-lock-comment-face',
+  'font-lock-comment-delimiter-face',
+  'font-lock-constant-face',
+  'font-lock-doc-face',
+  'font-lock-function-name-face',
+  'font-lock-keyword-face',
+  'font-lock-negation-char-face',
+  'font-lock-preprocessor-face',
+  'font-lock-regexp-grouping-backslash',
+  'font-lock-regexp-grouping-construct',
+  'font-lock-string-face',
+  'font-lock-type-face',
+  'font-lock-variable-name-face',
+  'font-lock-warning-face',
+  ...ANSI_NAMES.map((name) => `ansi-color-${name}`),
+  ...ANSI_NAMES.map((name) => `ansi-color-bright-${name}`),
+];
+export const EMACS_KEYS = EMACS_FACES.flatMap((face) => [
+  `${face}.foreground`,
+  `${face}.background`,
+]);
+export const EMACS_TO_TERMINAL: Record<string, string> = {
+  'primary.background': 'default.background',
+  'primary.foreground': 'default.foreground',
+  'primary.dim_foreground': 'shadow.foreground',
+  'primary.bright_foreground': 'default.foreground',
+  'selection.background': 'region.background',
+  'selection.text': 'region.foreground',
+  'cursor.cursor': 'cursor.background',
+  'cursor.text': 'cursor.foreground',
+  'search.matches.background': 'lazy-highlight.background',
+  'search.matches.foreground': 'lazy-highlight.foreground',
+  'search.focused_match.background': 'isearch.background',
+  'search.focused_match.foreground': 'isearch.foreground',
+  'footer_bar.background': 'mode-line.background',
+  'footer_bar.foreground': 'mode-line.foreground',
+  ...Object.fromEntries(
+    ANSI_NAMES.flatMap((name) => [
+      [`normal.${name}`, `ansi-color-${name}.foreground`],
+      [`bright.${name}`, `ansi-color-bright-${name}.foreground`],
+    ]),
+  ),
+};

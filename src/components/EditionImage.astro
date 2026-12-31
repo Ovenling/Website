@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'img'> & { animatedSrc?: string };
+const { animatedSrc = '', ...image } = Astro.props;
+---
+
+{/* The preload scanner must never see a live src for the inactive design.
+    Browsers with scripting disabled always get the classic illustration. */}
+<template data-edition-image={animatedSrc}><img {...image} /></template>
+<noscript><img {...image} /></noscript>

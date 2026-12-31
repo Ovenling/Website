@@ -1,0 +1,86 @@
+.tui-preview {
+  border-radius: 5px;
+  overflow: hidden;
+  font:
+    12px/1.6 ui-monospace,
+    'DejaVu Sans Mono',
+    monospace;
+}
+.tui-backdrop {
+  position: relative;
+  padding: 10px 14px 16px;
+  min-width: 0;
+}
+.tui-backdrop-label {
+  font: 600 10px/1.4 var(--font-sans, sans-serif);
+  margin-bottom: 8px;
+}
+.tui-preview .tui-text {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre;
+  vertical-align: baseline;
+}
+.tui-preview .tui-text:hover {
+  outline: 1px dotted currentColor;
+  outline-offset: 1px;
+}
+.tui-panel {
+  min-width: 0;
+  overflow-x: auto;
+}
+.tui-box {
+  border: 1px solid;
+  border-radius: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+.tui-row {
+  min-height: 1.6em;
+  white-space: pre;
+}
+.tui-title {
+  padding: 0 7px;
+  font-weight: 600;
+}
+.tui-content {
+  padding: 6px 8px;
+  min-width: 0;
+  overflow-x: auto;
+}
+.tui-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 8px;
+}
+.tui-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 6px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.tui-caption {
+  margin-top: 6px;
+  font-size: 10px;
+}
+@container native-preview (max-width:420px) {
+  .tui-preview {
+    font-size: 10px;
+  }
+  .tui-backdrop {
+    padding: 8px;
+  }
+  .tui-columns {
+    gap: 4px;
+  }
+  .tui-content {
+    padding: 4px;
+  }
+}

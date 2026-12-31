@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "cookie-cutter",
+    "name": "Cookie Cutter",
+    "category": "Screenshots",
+    "summary": "Mark up a screenshot.",
+    "description": "Capture your screen or a single window. Add an arrow, highlight a detail, or cover a name before sharing."
+  },
+  {
+    "slug": "swirl",
+    "name": "Swirl",
+    "category": "Radial menu",
+    "summary": "Press, steer, release.",
+    "description": "Arrange your favorite apps and shortcuts in a circle around the pointer."
+  },
+  {
+    "slug": "layercake",
+    "name": "Layercake",
+    "category": "Video engine",
+    "summary": "Make videos with code.",
+    "description": "Write a few lines of Lua to slide a title into view or draw a chart bar by bar."
+  },
+  {
+    "slug": "parchment",
+    "name": "Parchment",
+    "category": "Notes and lists",
+    "summary": "A notebook for every day.",
+    "description": "Keep a journal, save recipes, or plan your next trip. Works offline on Linux, Windows, and Android."
+  },
+  {
+    "slug": "rolling-pin",
+    "name": "Rolling Pin",
+    "category": "Floating images",
+    "summary": "Keep it in view.",
+    "description": "Pin a photo above your drawing app. Fade it and turn on Click through to trace the outline."
+  },
+  {
+    "slug": "pantry",
+    "name": "Pantry",
+    "category": "Desktop shelf",
+    "summary": "Keep things within reach.",
+    "description": "Drop files, photos, notes, and links onto a shelf. They’ll be there when you come back, ready to drag into another app."
+  },
+  {
+    "slug": "cookie-factory",
+    "name": "Cookie Factory",
+    "category": "Image processing",
+    "summary": "One recipe. A whole batch.",
+    "description": "Connect image operations, preview the result, and export a batch as PNG or JPEG. Save recipes and revisit past runs."
+  },
+  {
+    "slug": "toast",
+    "name": "Toast",
+    "category": "Android signs",
+    "summary": "Say it big.",
+    "description": "Turn your phone into a sign. Hold up a name at the airport or wish a friend happy birthday across a crowded room. Works offline on Android."
+  },
+  {
+    "slug": "yellow-pi",
+    "name": "Yellow π",
+    "category": "Theme conversion",
+    "summary": "Convert color themes between apps.",
+    "description": "Like the colors in your terminal? Try them in your editor, tweak a shade or two, and download the new theme. It all runs in your browser."
+  }
+]

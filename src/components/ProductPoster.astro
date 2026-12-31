@@ -1,0 +1,30 @@
+---
+interface Props { titleId: string }
+---
+<section class="poster" aria-labelledby={Astro.props.titleId}>
+  <slot />
+</section>
+<script>
+  import { bindMotion } from '../motion';
+  import { setupStories } from '../scroll-stories';
+  import { setupInstruments, setupTransport } from "../instruments";
+  if (document.body.classList.contains("showcase")) {
+    setupInstruments();
+    const updateStory = setupStories();
+    const control = document.querySelector<HTMLButtonElement>('.poster-motion')!;
+    const movie = document.querySelector<HTMLVideoElement>('.poster video');
+    if(movie) setupTransport(movie);
+    function motion(stop: boolean) {
+      document.body.classList.toggle('motion-off', stop);
+
+      updateStory(stop);
+
+      if (stop) movie?.pause();
+      else
+        movie?.play().catch(() => {
+          /* The still poster remains available. */
+        });
+    }
+    bindMotion(control, motion);
+  }
+</script>

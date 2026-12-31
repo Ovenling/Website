@@ -1,0 +1,769 @@
+/* Hallmark · shape: product scroll stories · genre: playful · theme: Impossible Kitchen · axes: candy/DM Sans/ink · hero: animated poster · nav: sticky mast · footer: kitchen return · signature: product-driven motion · v2.0.0 */
+/* Critique: make each tool's gesture visible through its features and guide. */
+.showcase {
+  --journey: 0.5;
+  --entry: 0;
+  --perforation: rgba(255, 255, 255, 0.21);
+  --inset: clamp(20px, 5.5vw, 86px);
+}
+.showcase .mast {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+}
+.showcase .product-skip {
+  z-index: 10;
+}
+.showcase :is(section[id], .feature-beat, main:focus) {
+  scroll-margin-top: 72px;
+}
+.showcase #features .feature-beat dt {
+  font-size: clamp(25px, 2.5vw, 42px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  border: 0;
+  padding: 0;
+}
+.showcase .feature-beat {
+  min-width: 0;
+  --side: 1;
+}
+.showcase .feature-beat:nth-child(even) {
+  --side: -1;
+}
+.showcase .feature-text {
+  display: block;
+  font-weight: 550;
+  max-width: 50ch;
+}
+.showcase .gallery-run {
+  min-width: 0;
+}
+.showcase #features .section-title {
+  max-width: 16ch;
+}
+.showcase .feature-beat dt > span:not(.glass-jar) {
+  width: 1.05em;
+  height: 1.05em;
+}
+.showcase .poster + section {
+  position: relative;
+}
+.showcase .poster + section:before {
+  pointer-events: none;
+}
+.showcase .return-scene {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(270px, 45svh, 540px);
+  padding: 50px var(--inset);
+  overflow: clip;
+  background: var(--base);
+  color: var(--night);
+  --focus: var(--night);
+}
+.return-scene span {
+  font: 1000 clamp(44px, 7vw, 126px) / 0.87 var(--heading);
+  letter-spacing: -0.065em;
+  max-width: 9ch;
+  transform: rotate(-5deg);
+  position: relative;
+  padding: 0.25em;
+  background: var(--lemon);
+  box-shadow: 0.09em 0.1em var(--night);
+}
+.return-scene img {
+  width: min(35%, 320px);
+  transform: translateY(calc(var(--entry) * 45%))
+    rotate(calc((var(--journey) - 0.4) * 125deg));
+  filter: drop-shadow(5px 12px 0 var(--shadow));
+}
+.showcase .return-scene:hover span {
+  background: var(--milk);
+  color: var(--plum);
+}
+.showcase .return-scene:focus-visible {
+  outline-offset: -9px;
+}
+.showcase #guide.wrap {
+  clip-path: inset(0 -100vmax);
+  border: 0;
+}
+.showcase #guide .section-title,
+.showcase .notebook-guides .section-title {
+  transform: translateY(calc(var(--entry) * 30px))
+    rotate(calc(var(--entry) * -6deg));
+  transform-origin: left;
+}
+.showcase .feature-beat:focus-within {
+  --entry: 0 !important;
+}
+
+/* Cookie Cutter: a moving contact strip, clipped prints, then a live crop. */
+.cookie-page .proof-strip {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  background: var(--night);
+  padding: 14px 0;
+  margin: clamp(50px, 6vw, 100px) 0;
+  transform-origin: 28% center;
+  transform: translateX(calc(-4% - var(--journey) * 29%)) rotate(-3deg);
+  box-shadow: 0 9px var(--cherry);
+}
+.cookie-page .proof-strip img {
+  width: clamp(156px, 21vw, 350px);
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.cookie-features .feature-beat dd a {
+  position: relative;
+}
+.cookie-features .feature-beat dd a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px dashed var(--cherry);
+  transform: scale(calc(0.96 - var(--entry) * 0.2));
+  opacity: calc(var(--entry) * 2);
+  pointer-events: none;
+}
+.showcase .cookie-guide {
+  --base: var(--orange);
+  align-items: center;
+}
+.cookie-guide figure {
+  position: relative;
+  transform: rotate(calc(4deg - var(--entry) * 16deg));
+}
+.cookie-guide figure img {
+  border: 8px solid var(--milk);
+  box-shadow: 9px 10px var(--night);
+}
+.cookie-guide figure:after {
+  content: "";
+  position: absolute;
+  inset: 3% 3% 18%;
+  border: 4px dashed var(--cherry);
+  transform-origin: top left;
+  transform: scale(calc(0.24 + var(--journey) * 1.14));
+  pointer-events: none;
+}
+.cookie-guide li::marker {
+  font-weight: 1000;
+  color: var(--berry);
+}
+.cookie-guide figcaption {
+  padding-top: 12px;
+}
+
+/* Swirl: turn the feature selector as the reader moves past each shortcut. */
+.showcase .swirl-features dl {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12svh;
+  margin: 0;
+}
+.swirl-guide figure {
+  position: relative;
+  perspective: 1000px;
+}
+.swirl-guide figure img {
+  border: 8px solid var(--night);
+  border-radius: 24px;
+  box-shadow: 0 14px var(--purple);
+}
+
+/* Layercake: the center frame advances while the timeline unspools. */
+.showcase .cake-capabilities {
+  overflow: clip;
+  background: var(--berry);
+}
+.cake-capabilities h2 {
+  color: var(--pink);
+}
+.editing-bench {
+  position: relative;
+  margin: 50px auto 70px;
+  --frame-time: 2;
+}
+.rushes {
+  width: min(72%, 720px);
+  aspect-ratio: 16/9;
+  position: relative;
+  margin: auto;
+  perspective: 1200px;
+}
+.rushes img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  --d: calc(var(--frame) - var(--frame-time));
+  --abs: max(var(--d), calc(-1 * var(--d)));
+  z-index: calc(10 - var(--abs) * 3);
+  transform: translateX(calc(var(--d) * 100%)) rotateY(calc(var(--d) * -28deg))
+    scale(calc(1 - min(0.36, var(--abs) * 0.23)));
+  border: 6px solid var(--milk);
+  border-radius: 12px;
+  box-shadow: 0 14px 0 var(--night);
+  opacity: calc(1.4 - var(--abs) * 0.75);
+}
+.playhead:not([hidden]) {
+  display: block;
+  accent-color: var(--lemon);
+  width: min(80%, 800px);
+  height: 44px;
+  cursor: ew-resize;
+  margin: 32px auto 0;
+}
+.showcase .cake-process > div {
+  border: 0;
+  background: var(--pink);
+  color: var(--berry);
+  padding: 26px;
+  box-shadow:
+    0 10px var(--coral),
+    0 20px var(--night);
+  transform: translateY(calc(70px * var(--entry)));
+}
+.cake-process > div:nth-child(2) {
+  background: var(--butter);
+}
+.cake-process > div:nth-child(3) {
+  background: var(--mint);
+}
+.showcase .cake-process dt {
+  font-weight: 950;
+}
+.cake-guide .cake-native {
+  position: sticky;
+  top: 17svh;
+  transform: rotate(calc(6deg - var(--journey) * 10deg));
+}
+.cake-guide .cake-native img {
+  border: 6px solid var(--berry);
+  box-shadow:
+    0 9px var(--milk),
+    0 18px var(--cherry);
+}
+.cake-guide .cake-native figcaption {
+  padding-top: 22px;
+}
+.cake-guide pre {
+  border-radius: 16px;
+}
+
+/* Parchment: open each spread from the spine, then fan out the swatches. */
+.showcase .notebook-features dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 0;
+  perspective: 1900px;
+}
+.notebook-features .feature-beat {
+  padding: clamp(22px, 3vw, 46px);
+  background: var(--butter);
+  border-radius: 16px 0 0 16px;
+  box-shadow:
+    inset -16px 0 18px -14px var(--shadow),
+    0 8px var(--kelp);
+  transform-origin: right;
+  transform: rotateY(calc(var(--entry) * -52deg));
+  position: relative;
+}
+.notebook-features .feature-beat:nth-child(even) {
+  background: var(--milk);
+  border-radius: 0 16px 16px 0;
+  transform-origin: left;
+  transform: rotateY(calc(var(--entry) * 52deg));
+  box-shadow:
+    inset 16px 0 18px -14px var(--shadow),
+    0 8px var(--kelp);
+}
+.notebook-features .feature-beat:before {
+  content: "";
+  position: absolute;
+  right: 7%;
+  top: -12px;
+  width: 24%;
+  height: 30px;
+  background: var(--pink);
+  rotate: -4deg;
+}
+.notebook-features .feature-beat:nth-child(3n):before {
+  background: var(--lemon);
+  rotate: 8deg;
+}
+.showcase .notebook-features dt {
+  font-family: var(--font-poster);
+  color: var(--kelp);
+}
+.showcase .notebook-example {
+  background: var(--mint);
+  box-shadow: 0 0 0 100vmax var(--mint);
+  clip-path: inset(0 -100vmax);
+}
+.notebook-example .notebook-views {
+  transform: rotate(calc(4deg - 8deg * var(--journey)));
+  padding: 18px;
+  background: var(--milk);
+  box-shadow: 10px 12px var(--kelp);
+  min-width: 0;
+}
+.notebook-themes .theme-grid li a {
+  padding: 10px;
+  background: var(--milk);
+  color: var(--night);
+  box-shadow: 0 6px var(--shadow);
+  transform: rotate(calc(var(--entry) * -15deg))
+    translateY(calc(var(--entry) * 50px));
+}
+.notebook-themes .theme-grid li:nth-child(even) a {
+  transform: rotate(calc(var(--entry) * 13deg))
+    translateY(calc(var(--entry) * 75px));
+}
+.notebook-themes:has(input[value="dark"]:checked) {
+  background: var(--kelp);
+  color: var(--milk);
+  box-shadow: 0 0 0 100vmax var(--kelp);
+  clip-path: inset(0 -100vmax);
+}
+.notebook-guides .notebook-links > div {
+  background: var(--lemon);
+  padding: 26px;
+  box-shadow: 0 9px var(--shadow);
+  transform: rotate(calc(-4deg + var(--entry) * 14deg));
+}
+.notebook-guides .notebook-links > div:nth-child(2) {
+  background: var(--pink);
+  rotate: 7deg;
+}
+.notebook-guides .notebook-links > div:last-child {
+  background: var(--butter);
+}
+
+/* Rolling Pin: the current illustration joins a stack of floating photos. */
+.showcase .pin-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 9%;
+  align-items: start;
+}
+.pin-features .feature-heading {
+  position: sticky;
+  top: 16svh;
+  display: block;
+}
+.pin-deck {
+  position: relative;
+  aspect-ratio: 1.45;
+  margin: 70px 0 20px;
+}
+.showcase .pin-deck img {
+  mix-blend-mode: normal;
+  animation: none;
+  width: 86%;
+  position: absolute;
+  left: 5%;
+  top: 0;
+  background: var(--milk);
+  padding: 10px 10px 28px;
+  box-shadow: 2px 10px 18px var(--shadow);
+  transform: rotate(-9deg);
+}
+.pin-deck img:nth-child(even) {
+  transform: rotate(11deg);
+}
+.pin-deck img:nth-child(3n) {
+  transform: rotate(5deg) translate(6%, -4%);
+}
+.pin-deck img.on-top {
+  z-index: 1;
+  transform: rotate(-3deg) translateY(-4%);
+}
+.showcase .pin-features dl {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10svh;
+  margin: 0;
+}
+.pin-features .feature-beat dd a {
+  transform: translateX(calc(33% * var(--entry)))
+    rotate(calc(var(--side) * var(--entry) * 21deg));
+}
+.showcase .pin-guide {
+  --base: var(--lime);
+}
+.pin-guide figure {
+  position: sticky;
+  top: 18svh;
+  transform: rotate(calc(-10deg + var(--journey) * 18deg));
+}
+.showcase .pin-guide figure img {
+  border: 12px solid var(--milk);
+  box-shadow: 10px 14px var(--plum);
+}
+.pin-guide .pin-controls dt {
+  color: var(--plum);
+  font-size: 1.2em;
+  font-weight: 950;
+}
+
+/* Pantry: stock the jars, then slide screenshots onto the shelf rails. */
+.pantry-features .feature-beat {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 13px solid var(--cyan);
+  box-shadow: 0 10px var(--night);
+}
+.pantry-features .feature-beat dd {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pantry-features .feature-beat dd a {
+  order: 2;
+  margin: auto 0 0;
+  padding-top: 20px;
+  transform: translateX(calc(var(--entry) * var(--side) * 75%))
+    rotate(calc(var(--entry) * var(--side) * 13deg));
+}
+.pantry-features dd img {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.pantry-guide .pantry-rows figure {
+  transform: translateY(calc(var(--entry) * 45%))
+    rotate(calc(var(--entry) * 10deg));
+}
+
+/* Toast: a continuous sideways parade of illuminated signs. */
+.showcase .toast-features {
+  background: var(--night);
+  color: var(--milk);
+  box-shadow: 0 0 0 100vmax var(--night);
+  clip-path: inset(0 -100vmax);
+  --accent: var(--lemon);
+}
+.showcase .toast-features#features {
+  --focus: var(--lemon);
+}
+.showcase .toast-features .section-title {
+  font-size: clamp(56px, 9vw, 150px);
+  letter-spacing: -0.07em;
+  text-shadow: 4px 7px var(--cherry);
+  transform: rotate(-4deg);
+  color: var(--lemon);
+  margin: 0 auto 7vw;
+  text-align: center;
+}
+.toast-features .feature-beat dt {
+  color: var(--pink);
+}
+.toast-features .feature-beat dd a {
+  padding: 10px;
+  border: 6px dotted var(--lemon);
+  border-radius: 22px;
+}
+.toast-features .feature-beat:nth-child(even) dd a {
+  border-color: var(--mint);
+}
+.toast-features .feature-beat .feature-text {
+  margin: 24px auto 0;
+}
+.sign-lights {
+  display: none;
+}
+@media (min-width: 860px) and (min-height: 650px) {
+  .story-motion .toast-features .gallery-run {
+    height: 390svh;
+  }
+  .story-motion .toast-features dl {
+    position: sticky;
+    top: 75px;
+    display: flex;
+    align-items: center;
+    gap: 7vw;
+    height: calc(100svh - 95px);
+    margin: 0;
+  }
+  .story-motion .toast-features .feature-beat {
+    flex: none;
+    width: min(64vw, 88svh, 890px);
+    text-align: center;
+    translate: var(--pan, 0px) 0;
+    transform: scale(calc(1 - var(--distance, 0) * 0.22))
+      rotate(calc(var(--distance, 0) * var(--side) * 9deg));
+  }
+  .story-motion .toast-features .feature-beat dt {
+    justify-content: center;
+    font-size: clamp(32px, min(4.3vw, 6.4svh), 80px);
+  }
+  .story-motion .sign-lights {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    position: sticky;
+    top: calc(100svh - 32px);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .sign-lights span {
+    width: 48px;
+    height: 7px;
+    background: var(--perforation);
+  }
+  .sign-lights .lit {
+    background: var(--lemon);
+  }
+}
+.toast-guide .toast-editor {
+  transform: rotate(calc(14deg - var(--journey) * 25deg));
+}
+.toast-guide .toast-steps h3 {
+  font-weight: 950;
+  font-size: clamp(25px, 3vw, 44px);
+}
+
+/* Yellow π: the palette on the workbench drives the rest of the route. */
+.show-yellow-pi[data-pigment="Mint"] {
+  --base: var(--mint);
+  --paper: var(--pool);
+}
+.show-yellow-pi[data-pigment="Rose"] {
+  --base: var(--pink);
+  --paper: var(--blush);
+}
+.show-yellow-pi[data-pigment="Lilac"] {
+  --base: var(--grape);
+  --paper: var(--ice);
+}
+.showcase .yellow-page {
+  --surface: var(--base);
+}
+.yellow-formats .color-score {
+  display: contents;
+}
+.showcase .yellow-formats {
+  gap: 32px 6%;
+  align-items: center;
+}
+.paintbox {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.paintbox legend {
+  font-weight: 850;
+  font-size: 1.2em;
+  margin-bottom: 16px;
+}
+.paintbox label {
+  display: inline-block;
+  margin-right: 8px;
+}
+.paintbox input {
+  appearance: none;
+  background: var(--lemon);
+  width: clamp(42px, 5vw, 78px);
+  aspect-ratio: 1;
+  border: 3px solid var(--night);
+  border-radius: 50%;
+  box-shadow: 0 6px var(--night);
+  cursor: pointer;
+  margin: 0;
+}
+.paintbox input[value="Mint"] {
+  background: var(--mint);
+}
+.paintbox input[value="Rose"] {
+  background: var(--pink);
+}
+.paintbox input[value="Lilac"] {
+  background: var(--grape);
+}
+.paintbox input:checked {
+  box-shadow:
+    inset 0 0 0 7px var(--milk),
+    0 2px var(--night);
+  transform: translateY(5px);
+}
+.paintbox input:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 5px;
+}
+.yellow-formats .color-score dl {
+  grid-row: 1/3;
+  grid-column: 2;
+}
+.yellow-formats .color-score dl > div {
+  display: block;
+  padding: 24px 7%;
+  background: var(--mint);
+  border: 0;
+  box-shadow: 0 8px var(--night);
+  transform: translateX(calc(var(--entry) * 45%))
+    rotate(calc(var(--entry) * -22deg - 3deg));
+  transform-origin: left;
+}
+.color-score dl > div:nth-child(2) {
+  background: var(--pink);
+  rotate: 6deg;
+}
+.color-score dl > div:nth-child(3) {
+  background: var(--grape);
+}
+.color-score dt {
+  font-size: clamp(25px, 3vw, 52px);
+  font-weight: 1000;
+  letter-spacing: -0.05em;
+}
+.showcase .yellow-guide ol {
+  display: block;
+  margin-top: 60px;
+}
+.yellow-guide ol li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 14% minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4%;
+  padding: 28px 0;
+  border-top: 3px solid var(--night);
+}
+.yellow-guide ol li:before {
+  font: 1000 clamp(70px, 10vw, 160px) / 0.9 var(--heading);
+  color: var(--purple);
+  transform: rotate(calc(-30deg * var(--entry)))
+    scale(calc(1 - var(--entry) * 0.6));
+}
+.yellow-guide ol li:nth-child(2):before {
+  color: var(--berry);
+}
+.yellow-guide ol h3 {
+  font-size: clamp(28px, 3.7vw, 66px);
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.yellow-access .button {
+  background: var(--night);
+  color: var(--milk);
+  border-radius: 48px;
+  box-shadow: 6px 6px var(--coral);
+  transform: rotate(calc(-12deg * var(--entry)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-motion .pin-deck img {
+    transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.32, 1.23);
+  }
+  .story-motion .flower a,
+  .story-motion .yellow-guide,
+  .story-motion .yellow-formats,
+  .story-motion .yellow-access {
+    transition: background-color 0.35s;
+  }
+}
+@media (max-width: 859px), (max-height: 649px) {
+  .showcase .swirl-features,
+  .showcase .pin-features {
+    display: block;
+  }
+  .showcase :is(.swirl-features, .pin-features) .feature-heading {
+    position: relative;
+    top: auto;
+  }
+  .showcase .pin-features dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+    margin-top: 64px;
+  }
+  .showcase .pin-deck {
+    max-width: 450px;
+    margin: 42px auto 90px;
+  }
+  .toast-features .feature-beat dd a {
+    transform: rotate(calc(var(--side) * var(--entry) * 9deg))
+      scale(calc(1 - var(--entry) * 0.22));
+  }
+  .showcase .cake-native,
+  .showcase .pin-guide figure {
+    position: relative;
+    top: auto;
+  }
+}
+@media (max-width: 730px) {
+  .yellow-formats .color-score {
+    display: grid;
+    gap: 52px;
+  }
+  .yellow-formats .color-score dl,
+  .paintbox {
+    grid-area: auto;
+  }
+  .yellow-guide ol li {
+    grid-template-columns: 18% minmax(0, 1fr);
+    gap: 16px;
+  }
+  .yellow-guide ol li p {
+    grid-column: 2;
+  }
+  .yellow-guide ol li:before {
+    font-size: 54px;
+  }
+  .showcase .cake-process {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+  .showcase .return-scene span {
+    font-size: clamp(38px, 9vw, 64px);
+  }
+  .showcase .notebook-views {
+    padding: 8px;
+    transform: none;
+  }
+  .showcase .notebook-features dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+  .showcase .cookie-guide figure {
+    transform: rotate(-2deg);
+  }
+  .rushes {
+    width: 88%;
+  }
+  .showcase .notebook-links {
+    gap: 28px;
+  }
+}
+@media (max-width: 600px) {
+  .showcase
+    :is(.pin-features, .pantry-features, .swirl-features, .toast-features)
+    dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
+  }
+  .showcase .toast-features .section-title {
+    font-size: clamp(42px, 12vw, 68px);
+    margin-bottom: 48px;
+  }
+  .showcase .feature-heading .section-title {
+    font-size: clamp(36px, 9vw, 54px);
+  }
+}
+
+@media (max-width: 600px) {
+  .showcase .return-scene {
+    gap: 12px;
+  }
+  .showcase .return-scene img {
+    width: 31%;
+  }
+  .showcase .return-scene span {
+    font-size: clamp(30px, 8.5vw, 44px);
+  }
+}

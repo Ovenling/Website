@@ -1,0 +1,23 @@
+# Original fixture: muted labels and selected-row secondary text use separate colors.
+[General]
+Name=Shared muted text
+
+[Colors:Window]
+BackgroundNormal=255,255,255
+ForegroundNormal=36,36,36
+ForegroundActive=49,91,239
+
+[Colors:View]
+BackgroundNormal=255,255,255
+ForegroundNormal=36,36,36
+ForegroundInactive=120,120,120
+DecorationFocus=49,91,239
+
+[Colors:Selection]
+BackgroundNormal=49,91,239
+ForegroundNormal=255,255,255
+ForegroundInactive=135,163,239
+
+[Colors:Button]
+BackgroundNormal=243,243,243
+ForegroundNormal=36,36,36

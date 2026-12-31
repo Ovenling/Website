@@ -1,0 +1,105 @@
+---
+import EditionImage from '../components/EditionImage.astro';
+import BackToTop from '../components/BackToTop.astro';
+import pause from 'lucide-static/icons/pause.svg?raw';
+import play from 'lucide-static/icons/play.svg?raw';
+import { getCollection } from 'astro:content';
+import SiteLayout from './SiteLayout.astro';
+import '../styles/product.css';
+import showcase from '../styles/showcase.css?url';
+
+interface Props {
+  name: string;
+  slug: string;
+  description: string;
+  mainClass?: string;
+  chapterTitle?: string;
+}
+
+const { name, slug, description, mainClass, chapterTitle } = Astro.props;
+const kitchenArt: Record<string,string> = {
+  'cookie-cutter':'dive/cutter', swirl:'dive/bun', layercake:'dive/cake', parchment:'parchment',
+  'rolling-pin':'dive/pin', pantry:'pantry', toast:'dive/toaster', 'yellow-pi':'dive/pi',
+};
+const Wordmark = chapterTitle ? 'img' : EditionImage;
+const brand = {
+  src: '/images/wordmark.png',
+  alt: 'ovenl.ing',
+  width: 1148,
+  height: 258,
+  animatedSrc: chapterTitle ? undefined : '/images/dive/logo.webp',
+};
+const title = `${chapterTitle ?? name} — Ovenling`;
+const hasDocs = !chapterTitle && (await getCollection('productDocs', (entry) => entry.id === `${slug}/overview`)).length > 0;
+---
+
+<SiteLayout title={title} description={description} bodyClass="product-site" editions={!chapterTitle}>
+  <Fragment slot="head">{!chapterTitle && <script is:inline data-styles={showcase}>
+    if (document.documentElement.classList.contains('coffee')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.setAttribute('blocking', 'render');
+      link.href = document.currentScript.dataset.styles;
+      document.head.append(link);
+    }
+  </script>}</Fragment>
+  <a class="product-skip" href="#main">Skip to content</a>
+  <header class="mast" id="top" tabindex="-1">
+    <div class="mast-inner wrap">
+      <a class="mast-brand" href="/" aria-label="Ovenling home">
+        <Wordmark {...brand} />
+      </a>
+      <span class="mast-product">
+        <img class="mast-icon" src={`/images/products/${slug}/icon.png`} width="32" height="32" alt="" />
+        <span class="mast-name">{name}</span>
+      </span>
+      {!chapterTitle && <button hidden class="poster-motion" aria-label="Pause motion">
+        <Fragment set:html={pause} /><Fragment set:html={play} />
+      </button>}
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class={mainClass}>
+    <slot />
+    {!chapterTitle && <>
+      <template id="animated-product"><slot name="animated" /></template>
+      <script is:inline>
+        if (document.documentElement.classList.contains('coffee')) {
+          const variant = document.getElementById('animated-product');
+          variant.parentElement.replaceChildren(variant.content);
+        }
+      </script>
+      <slot name="guide" />
+    </>}
+  </main>
+  {!chapterTitle && <template id="animated-return">
+    <a href={'/#'+slug} class="return-scene">
+      <span>Back to the kitchen</span>
+      <img src={'/images/'+kitchenArt[slug]+'.webp'} alt="" loading="lazy" />
+    </a>
+    <BackToTop />
+  </template>}
+  <footer class="colophon">
+    <div class="colophon-inner wrap">
+      <a class="mast-brand" href="/" aria-label="Ovenling home">
+        <Wordmark {...brand} />
+      </a>
+      <nav aria-label="Footer">
+        {chapterTitle && <a href={`/${slug}/`}>Product page</a>}
+        {hasDocs && <a href={`/${slug}/docs/`}>Documentation</a>}
+        <a href="/#projects">All tools</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+  {!chapterTitle && <script is:inline data-product={slug}>
+    if (document.documentElement.classList.contains('coffee')) {
+      const end = document.getElementById('animated-return');
+      end.replaceWith(end.content);
+      for (const link of document.querySelectorAll('.mast-brand')) {
+        link.href = '/#' + document.currentScript.dataset.product;
+      }
+      document.querySelector('.colophon a[href="#top"]').remove();
+      document.body.classList.add('showcase', 'show-' + document.currentScript.dataset.product);
+    }
+  </script>}
+</SiteLayout>

@@ -1,0 +1,200 @@
+.gtk-preview {
+  position: relative;
+  color: var(--gtk-windowFg);
+  background: var(--gtk-windowBg);
+  border: 1px solid var(--gtk-border);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.gtk-preview button {
+  font: inherit;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+.gtk-preview .gtk-header {
+  background: var(--gtk-headerBg);
+  color: var(--gtk-headerFg);
+  border-bottom: 1px solid var(--gtk-headerBorder);
+}
+.gtk-preview .gtk-toolbar {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--gtk-border);
+}
+.gtk-preview .gtk-button {
+  color: var(--gtk-buttonFg);
+  background: var(--gtk-buttonBg);
+  border: 1px solid var(--gtk-border);
+  border-radius: 7px;
+  padding: 6px 11px;
+}
+.gtk-preview .gtk-button:hover {
+  color: var(--gtk-buttonHoverFg);
+  background: var(--gtk-buttonHoverBg);
+}
+.gtk-preview .gtk-primary {
+  color: var(--gtk-accentFg);
+  background: var(--gtk-accentBg);
+  border-radius: 7px;
+  padding: 7px 13px;
+}
+.gtk-preview .gtk-destructive {
+  color: var(--gtk-destructiveFg);
+  background: var(--gtk-destructiveBg);
+  border-radius: 7px;
+}
+.gtk-preview .gtk-entry {
+  color: var(--gtk-viewFg);
+  background: var(--gtk-viewBg);
+  border: 1px solid var(--gtk-entryBorder);
+  border-radius: 7px;
+  padding: 7px 10px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+.gtk-preview .gtk-entry:focus {
+  outline: 2px solid var(--gtk-focus);
+}
+.gtk-preview .gtk-content {
+  display: flex;
+}
+.gtk-preview .gtk-sidebar {
+  width: 125px;
+  flex-shrink: 0;
+  padding: 14px 10px;
+  background: var(--gtk-sidebarBg);
+  color: var(--gtk-sidebarFg);
+  border-right: 1px solid var(--gtk-border);
+}
+.gtk-preview .gtk-side-item {
+  width: 100%;
+  text-align: left;
+  margin: 3px 0;
+  padding: 9px 7px;
+  border-radius: 6px;
+}
+.gtk-preview .gtk-view {
+  min-width: 0;
+  flex: 1;
+  background: var(--gtk-viewBg);
+  color: var(--gtk-viewFg);
+}
+.gtk-preview .gtk-columns,
+.gtk-preview .gtk-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+}
+.gtk-preview .gtk-columns {
+  border-bottom: 1px solid var(--gtk-border);
+  font-size: 11px;
+}
+.gtk-preview .gtk-row span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gtk-preview .gtk-row span:last-child {
+  white-space: nowrap;
+  font-size: 11px;
+}
+.gtk-preview .gtk-selected {
+  color: var(--gtk-selectedFg);
+  background: var(--gtk-selectedBg);
+}
+.gtk-preview .gtk-muted {
+  color: var(--gtk-mutedFg);
+}
+.gtk-preview .gtk-card {
+  background: var(--gtk-cardBg);
+  color: var(--gtk-cardFg);
+  border: 1px solid var(--gtk-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.gtk-preview .gtk-switch {
+  display: block;
+  width: 38px;
+  height: 22px;
+  background: var(--gtk-accentBg);
+  border-radius: 15px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.gtk-preview .gtk-switch span {
+  display: block;
+  float: right;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gtk-accentFg);
+}
+.gtk-preview .gtk-link {
+  color: var(--gtk-link);
+  text-decoration: underline;
+}
+.gtk-preview .gtk-success {
+  color: var(--gtk-success);
+}
+.gtk-preview .gtk-tooltip {
+  color: var(--gtk-tooltipFg);
+  background: var(--gtk-tooltipBg);
+  padding: 5px 7px;
+  border-radius: 4px;
+}
+.gtk-preview .gtk-samples {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 25px 12px;
+  align-items: center;
+}
+.gtk-preview .gtk-footer {
+  border-top: 1px solid var(--gtk-border);
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gtk-preview .gtk-repair-sample {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  max-width: calc(100% - 20px);
+  padding: 4px;
+  border: 1px solid var(--gtk-border);
+  border-radius: 6px;
+  background: var(--gtk-windowBg);
+  box-shadow: 0 2px 8px #0002;
+}
+.gtk-preview .gtk-repair-sample button {
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+@container (max-width:400px) {
+  .gtk-preview {
+    font-size: 11px;
+  }
+  .gtk-preview .gtk-sidebar {
+    width: 96px;
+    padding: 10px 4px;
+  }
+  .gtk-preview .gtk-columns,
+  .gtk-preview .gtk-row {
+    padding: 10px 7px;
+  }
+  .gtk-preview .gtk-row span:last-child {
+    display: none;
+  }
+}

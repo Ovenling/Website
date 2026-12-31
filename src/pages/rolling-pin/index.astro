@@ -1,0 +1,88 @@
+---
+import EditionImage from '../../components/EditionImage.astro';
+import Animated from '../../components/animated/RollingPin.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductDocsLink from '../../components/ProductDocsLink.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+import './page.css';
+
+import { features } from '../../features/rolling-pin';
+---
+
+<ProductLayout
+  name="Rolling Pin"
+  slug="rolling-pin"
+  description="Pin a picture above other apps on Linux or Windows 11 with Rolling Pin. Compare photos side by side or trace a sketch in the app underneath."
+  mainClass="pin-page"
+>
+  <section class="pin-cover" aria-labelledby="pin-title">
+    <div class="wrap pin-cover-grid">
+      <figure class="pin-board">
+        <div class="pin-board-print">
+          <img
+            src="/images/products/rolling-pin/desktop-docs.webp"
+            width="1147"
+            height="740"
+            alt="A garden illustration pinned over a Files window"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="doc-meta">The garden picture stays in sight while you browse other files</figcaption>
+      </figure>
+      <div class="pin-intro">
+        <h1 id="pin-title">Rolling Pin</h1>
+        <p>Keep a photo, sketch, or screenshot above other apps on Linux or Windows 11.</p>
+        <ProductDocsLink />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pin-features" id="features" aria-labelledby="pin-features-title">
+    <div class="feature-heading">
+      <h2 class="section-title" id="pin-features-title">Keep it in view.</h2>
+      <EditionImage src="/images/rolling-pin.webp" width="900" height="675" alt="" loading="lazy" />
+    </div>
+    <ProductFeatures product="rolling-pin" features={features} width={990} height={660} />
+  </section>
+
+  <Animated slot="animated" />
+  <Fragment slot="guide">
+  <section class="wrap pin-guide" id="guide" aria-labelledby="pin-guide-title">
+    <figure>
+      <img
+        src="/images/products/rolling-pin/menu-docs.webp"
+        width="630"
+        height="595"
+        loading="lazy"
+        alt="The Rolling Pin context menu over a pinned image, with controls for view, opacity, and click-through"
+      />
+    </figure>
+    <div class="pin-guide-copy">
+      <h2 class="section-title" id="pin-guide-title">Pin your first image</h2>
+      <p>On Windows, click the Rolling Pin tray icon and choose a picture. On Linux, run this command with your image’s filename.</p>
+      <pre><code>rolling-pin reference.png</code></pre>
+      <dl class="pin-controls">
+        <div>
+          <dt>Drag</dt>
+          <dd>Move the pin around or drag it to another screen.</dd>
+        </div>
+        <div>
+          <dt>Ctrl+Drag</dt>
+          <dd>Drop the image into another app as a PNG.</dd>
+        </div>
+        <div>
+          <dt>Scroll</dt>
+          <dd>Change how transparent the pin is. Hold Ctrl to resize it instead.</dd>
+        </div>
+        <div>
+          <dt>Right-click</dt>
+          <dd>Crop the view, save the image, or turn on <strong>Click through</strong>.</dd>
+        </div>
+      </dl>
+      <p>To make pins respond to clicks again, choose <strong>Restore interaction</strong> from the Windows tray icon or run <code>rolling-pin pins interactive</code> on Linux.</p>
+      <p>On Windows, X11, and supported Wayland desktops, <a href="/rolling-pin/docs/controls/#set-up-global-shortcuts">set shortcuts</a> to pin a clipboard image, show or hide all pins, or turn off click-through.</p>
+      <p>Pins stay on screen until you close them, quit Rolling Pin, or log out.</p>
+    </div>
+  </section>
+  </Fragment>
+</ProductLayout>

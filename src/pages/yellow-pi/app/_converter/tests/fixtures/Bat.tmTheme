@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key><string>Harbor</string>
+  <key>author</key><string>Yellow Pi test fixture</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict>
+      <key>foreground</key><string>#E4EAF0</string>
+      <key>background</key><string>#18212B</string>
+      <key>gutterForeground</key><string>#778899</string>
+      <key>lineHighlight</key><string>#243344</string>
+    </dict></dict>
+    <dict><key>name</key><string>Comment</string><key>scope</key><string>comment</string><key>settings</key><dict>
+      <key>foreground</key><string>#667788</string><key>fontStyle</key><string>italic</string>
+    </dict></dict>
+    <dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword, storage</string><key>settings</key><dict>
+      <key>foreground</key><string>#82AAFF</string><key>fontStyle</key><string>bold</string>
+    </dict></dict>
+    <dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict>
+      <key>foreground</key><string>#C3E88D</string>
+    </dict></dict>
+    <dict><key>name</key><string>Number</string><key>scope</key><string>constant.numeric</string><key>settings</key><dict>
+      <key>foreground</key><string>#F78C6C</string>
+    </dict></dict>
+    <dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function</string><key>settings</key><dict>
+      <key>foreground</key><string>#89DDFF</string><key>fontStyle</key><string>underline</string>
+    </dict></dict>
+    <dict><key>name</key><string>Rust function</string><key>scope</key><string>source.rust meta.function entity.name.function - comment</string><key>settings</key><dict>
+      <key>foreground</key><string>#BB99EE</string><key>fontStyle</key><string></string>
+    </dict></dict>
+    <dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid</string><key>settings</key><dict>
+      <key>foreground</key><string>#FFCCCC</string><key>background</key><string>#602020</string>
+    </dict></dict>
+  </array>
+</dict>
+</plist>

@@ -1,0 +1,109 @@
+---
+import Animated from '../../components/animated/Parchment.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductDocsLink from '../../components/ProductDocsLink.astro';
+import ParchmentThemes from '../../components/ParchmentThemes.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+import './page.css';
+
+import { features } from '../../features/parchment';
+---
+
+<ProductLayout
+  name="Parchment"
+  slug="parchment"
+  description="Keep a journal, collect family recipes, and plan trips with Parchment, an offline notebook for Linux, Windows, and Android."
+  mainClass="parchment-page"
+>
+  <section class="notebook-cover" aria-labelledby="notebook-title">
+    <div class="wrap">
+      <div class="notebook-lead">
+        <h1 id="notebook-title">A notebook<br />for every day.</h1>
+        <div>
+          <p>Write a few lines before bed, save a favorite recipe, or make a packing list for the weekend. Parchment works offline on Linux, Windows, and Android.</p>
+          <ProductDocsLink />
+        </div>
+      </div>
+      <figure>
+        <picture>
+          <source media="(max-width: 660px)" srcset="/images/products/parchment/apple-cake-narrow.webp" width="510" height="710" />
+          <img
+            src="/images/products/parchment/themes/graphite.webp"
+            width="1280"
+            height="800"
+            fetchpriority="high"
+            alt="Sunday apple cake notes with a tip about arranging apple slices and a checklist for the next bake"
+          />
+        </picture>
+        <figcaption class="doc-meta">Sunday apple cake in Graphite, the default theme. <a href="#themes">Explore all themes</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="notebook-features wrap" id="features" aria-labelledby="notebook-features-title">
+    <h2 class="section-title" id="notebook-features-title">Inside Parchment.</h2>
+    <ProductFeatures product="parchment" features={features} width={1100} height={735} />
+  </section>
+
+  <Animated slot="animated" />
+  <Fragment slot="guide">
+  <section class="notebook-example wrap" aria-labelledby="notebook-example-title">
+    <div>
+      <h2 class="section-title" id="notebook-example-title">A family cookbook.</h2>
+      <p>Start with a photo of a handwritten recipe. Next time you bake the apple cake, jot down how much cinnamon you actually used.</p>
+      <p>When you have enough recipes for a book, start a checklist. Choose the cover cloth, print a test spread, and punch the holes for the binding.</p>
+      <p>In the example notebook, open <strong>Recipe notebook</strong> under <strong>Projects</strong> to see the checklist. Switch to the board to see how the other winter projects are coming along.</p>
+      <a href="/parchment/docs/#try-the-example-notebook">Try the example notebook →</a>
+    </div>
+    <fieldset class="notebook-views notebook-switch">
+      <legend>Winter projects</legend>
+      <label>
+        <input type="radio" name="view" value="table" checked />
+        Table
+      </label>
+      <label>
+        <input type="radio" name="view" value="board" />
+        Board
+      </label>
+      <img
+        class="table-preview"
+        src="/images/products/parchment/projects-table.webp"
+        width="980"
+        height="580"
+        loading="lazy"
+        alt="Eight projects in a table with columns for status, money spent, and money left"
+      />
+      <img
+        class="board-preview"
+        src="/images/products/parchment/projects-board.webp"
+        width="980"
+        height="580"
+        loading="lazy"
+        alt="The same eight projects grouped into Planned, In progress, and Done columns"
+      />
+    </fieldset>
+  </section>
+
+  <ParchmentThemes />
+
+  <section class="notebook-guides" aria-labelledby="notebook-guides-title">
+    <div class="wrap">
+      <h2 class="section-title" id="notebook-guides-title">Start with a note.</h2>
+      <div class="notebook-links">
+        <div>
+          <h3><a href="/parchment/docs/getting-started/#write-your-first-page">Write your first page</a></h3>
+          <p>Plan a weekend away with your itinerary and packing list open side by side.</p>
+        </div>
+        <div>
+          <h3><a href="/parchment/docs/tasks-and-capture/">Keep a journal</a></h3>
+          <p>Start with a few lines about your day. Tomorrow’s entry gets its own page.</p>
+        </div>
+        <div>
+          <h3><a href="/parchment/docs/sync-and-security/">Take your notes along</a></h3>
+          <p>Sync your shopping list to your phone over home Wi-Fi, then check things off at the store.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </Fragment>
+</ProductLayout>

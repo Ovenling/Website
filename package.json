@@ -1,0 +1,42 @@
+{
+  "name": "ovenling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:yellow-pi": "astro dev --open /yellow-pi/app/",
+    "check": "astro check",
+    "check:yellow-pi": "svelte-check --tsconfig src/pages/yellow-pi/app/_converter/tsconfig.json && tsc -p src/pages/yellow-pi/app/_converter/tsconfig.json",
+    "test:yellow-pi": "vitest run --config src/pages/yellow-pi/app/_converter/vitest.config.ts",
+    "test:browser:yellow-pi": "playwright test --config src/pages/yellow-pi/app/_converter/playwright.config.ts",
+    "format:yellow-pi": "prettier --write --ignore-path src/pages/yellow-pi/app/_converter/.prettierignore \"src/pages/yellow-pi/app/_converter/{src,tests,scripts}/**/*\" \"src/pages/yellow-pi/app/_converter/*.{ts,json}\" --ignore-unknown",
+    "format:check:yellow-pi": "prettier --check --ignore-path src/pages/yellow-pi/app/_converter/.prettierignore \"src/pages/yellow-pi/app/_converter/{src,tests,scripts}/**/*\" \"src/pages/yellow-pi/app/_converter/*.{ts,json}\" --ignore-unknown",
+    "build": "astro build && node scripts/check-layercake-build.mjs && node scripts/check-yellow-pi-build.mjs",
+    "preview": "astro preview",
+    "start": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.2.10",
+    "lucide-static": "1.96.0",
+    "smol-toml": "1.4.2",
+    "svelte": "5.57.0",
+    "yaml": "2.9.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@astrojs/markdown-satteri": "0.4.0",
+    "@astrojs/svelte": "9.0.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.13.4",
+    "prettier": "3.6.2",
+    "prettier-plugin-svelte": "3.4.0",
+    "satteri": "0.10.5",
+    "svelte-check": "4.7.6",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  }
+}

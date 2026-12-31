@@ -1,0 +1,24 @@
+# dependencies
+/node_modules/
+
+# generated output
+/.astro/
+/dist/
+/coverage/
+/work/
+/outputs/
+/src/pages/yellow-pi/app/_converter/artifacts/
+
+# local environment
+.env*
+
+# editor and debug files
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# caches from the former build
+/.next/
+/.vinext/
+/.wrangler/
+/next-env.d.ts

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpy>
+  <Theme>
+    <user_interface>
+      <ThemeUserInterface axis_x="#E56C79" axis_y="#A6C98A" axis_z="#80AADD" axis_w="#DFBC6B" panel_back="#24313FFF" panel_header="#2E4052FF" panel_text="#E4EAF0" panel_title="#FFFFFF">
+        <wcol_regular><ThemeWidgetColors inner="#24313FFF" text="#E4EAF0" inner_sel="#80AADDFF" text_sel="#18212B"/></wcol_regular>
+        <wcol_list_item><ThemeWidgetColors inner_sel="#80AADDFF" text_sel="#18212B"/></wcol_list_item>
+        <wcol_num><ThemeWidgetColors inner="#18212BFF" text="#E4EAF0"/></wcol_num>
+      </ThemeUserInterface>
+    </user_interface>
+    <view_3d><ThemeView3D object_active="#EDB46B" grid="#62758880">
+      <space><ThemeSpaceGradient text="#E4EAF0" header="#24313FFF" header_text="#E4EAF0">
+        <gradients><ThemeGradientColors background_type="LINEAR" high_gradient="#364A60" gradient="#18212B"/></gradients>
+      </ThemeSpaceGradient></space>
+    </ThemeView3D></view_3d>
+    <properties><ThemeProperties><space><ThemeSpaceGeneric back="#24313F" text="#E4EAF0"/></space></ThemeProperties></properties>
+    <outliner><ThemeOutliner active="#80AADD" selected_highlight="#45668A">
+      <space><ThemeSpaceGeneric back="#18212B" text="#E4EAF0" text_hi="#18212B" header="#24313FFF"/></space>
+    </ThemeOutliner></outliner>
+  </Theme>
+  <ThemeStyle><widget><ThemeFontStyle points="14"/></widget></ThemeStyle>
+</bpy>

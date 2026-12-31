@@ -1,0 +1,164 @@
+#edition {
+  display: contents;
+}
+/* Hide the classic layout until the saved edition is mounted. */
+html.coffee .classic #edition {
+  display: none;
+}
+
+.coffee-corner {
+  position: relative;
+  cursor: pointer;
+  min-width: 44px;
+}
+.coffee-corner img {
+  width: 100%;
+  mix-blend-mode: multiply;
+  transform-origin: 50% 80%;
+}
+.coffee-corner .steam {
+  display: none;
+}
+.controls .coffee-return {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+.controls .coffee-return svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+}
+.controls .coffee-return + button {
+  margin-left: auto;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* The printed steam ends at row 184. The overlay shares the cup’s
+     coordinate system and pivot so both streams follow the tilt. */
+  html:not(.motion-paused) .coffee-corner img {
+    clip-path: inset(44% 0 0);
+    transition: transform 0.25s ease;
+  }
+  html:not(.motion-paused) .coffee-corner .steam {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px #bf4f1880);
+    transform-origin: 50% 80%;
+    transition: transform 0.25s ease;
+  }
+  .steam stop {
+    transition: stop-color 0.4s ease;
+  }
+  .coffee-corner:is(:hover, :focus-visible) stop:nth-child(2) {
+    stop-color: #ff5988;
+  }
+  .coffee-corner:is(:hover, :focus-visible) stop:nth-child(3) {
+    stop-color: #8c3ed2;
+  }
+  .coffee-corner:is(:hover, :focus-visible) stop:nth-child(4) {
+    stop-color: #53ccd8;
+  }
+  html:not(.motion-paused) .coffee-corner:is(:hover, :focus-visible) :is(img, .steam) {
+    transform: rotate(-8deg) scale(1.07);
+  }
+  html:not(.motion-paused) .coffee-corner:active :is(img, .steam) {
+    transform: scale(0.94);
+  }
+}
+.brewing
+  .classic
+  :is(
+    .coffee-corner img,
+    #cookie-cutter .project-art,
+    #layercake .shelf-project-art
+  ) {
+  filter: url("#lift-ink");
+}
+.brewing :is(.brand, .wordmark) {
+  view-transition-name: wordmark;
+}
+.brewing :is(.hero h1, .tagline) {
+  view-transition-name: motto;
+}
+.brewing .tagline {
+  display: block;
+}
+.brewing [data-coffee-switch] {
+  view-transition-name: cup;
+}
+.brewing :is(#cookie-cutter .project-art, .treat.cutter img) {
+  view-transition-name: star;
+}
+.brewing :is(#swirl .project-art, .treat.bun img) {
+  view-transition-name: bun;
+}
+.brewing :is(#layercake .shelf-project-art, .treat.cake img) {
+  view-transition-name: cake;
+}
+.brewing :is(#toast .shelf-project-art, .treat.butter img) {
+  view-transition-name: butter;
+}
+html.brewing::view-transition-group(*) {
+  animation-duration: 0.95s;
+  animation-timing-function: cubic-bezier(0.55, 0, 0.16, 1);
+}
+html.brewing::view-transition-new(root) {
+  animation: pour 0.92s cubic-bezier(0.6, 0, 0.22, 1) both;
+}
+html.brewing::view-transition-group(wordmark),
+html.brewing::view-transition-group(motto) {
+  z-index: 2;
+}
+html.brewing::view-transition-group(cup) {
+  z-index: 3;
+}
+html.brewing::view-transition-image-pair(wordmark) {
+  animation: bloom 0.95s ease-in-out both;
+}
+html.brewing::view-transition-image-pair(cup) {
+  animation: tip 0.95s ease-in-out both;
+}
+html.brewing::view-transition-image-pair(star),
+html.brewing::view-transition-image-pair(bun),
+html.brewing::view-transition-image-pair(cake),
+html.brewing::view-transition-image-pair(butter) {
+  animation: toss 0.95s ease-in-out both;
+}
+html.brewing::view-transition-old(*),
+html.brewing::view-transition-new(*) {
+  mix-blend-mode: normal;
+}
+@keyframes pour {
+  from {
+    clip-path: circle(0 at var(--cup-x) var(--cup-y));
+  }
+  to {
+    clip-path: circle(145vmax at var(--cup-x) var(--cup-y));
+  }
+}
+@keyframes bloom {
+  42% {
+    transform: rotate(-7deg) scale(0.86, 1.18);
+  }
+  75% {
+    transform: rotate(2deg) scale(1.09, 0.93);
+  }
+}
+@keyframes tip {
+  35% {
+    transform: rotate(-55deg) scale(1.38);
+  }
+  80% {
+    transform: rotate(12deg) scale(0.92);
+  }
+}
+@keyframes toss {
+  48% {
+    transform: translateY(-8vh) rotate(-28deg) scale(1.12);
+  }
+}

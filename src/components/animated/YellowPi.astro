@@ -1,0 +1,38 @@
+---
+import ProductPoster from '../../components/ProductPoster.astro';
+---
+  <ProductPoster titleId="yellow-title">
+    <div class="color-press">
+      <h1 class="poster-lead" id="yellow-title">Take your<br/>colors along.</h1>
+      <div class="poster-art pigment">
+        {['Lemon','Mint','Rose','Lilac'].map((name,i)=>(
+          <button data-paint={name} aria-pressed={i===0?'true':'false'}><span>{name}</span><b aria-hidden="true">π</b></button>
+        ))}
+        <img src="/images/dive/pi.webp" width="900" height="900" alt=""/>
+      </div>
+      <div class="brief"><p>Use your terminal’s colors in your editor, or try a favorite theme on your desktop.</p><div class="poster-links"><a href="/yellow-pi/app/">Open converter</a><a href="#features">See features</a></div></div>
+    </div>
+  </ProductPoster>
+
+  <section class="wrap yellow-formats" id="features" aria-labelledby="yellow-format-title">
+    <h2 class="section-title" id="yellow-format-title">Where you can use your theme.</h2>
+    <div class="color-score">
+      <fieldset class="paintbox" hidden>
+        <legend>Recolor this page</legend>
+        {['Lemon','Mint','Rose','Lilac'].map((name,i)=>(
+          <label><input type="radio" name="pigment" value={name} aria-label={name} checked={i===0} /></label>
+        ))}
+      </fieldset>
+      <dl>
+      <div><dt>Terminals</dt><dd>Alacritty, Ghostty, Kitty, WezTerm</dd></div>
+      <div><dt>Editors</dt><dd>Neovim, Helix, Zed, VS Code</dd></div>
+      <div><dt>Desktop apps</dt><dd>Qt, KDE, GTK, and more</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="print-proof wrap"><figure>
+      <img src="/images/products/yellow-pi/converter.png" width="1190" height="650" alt="The original Kitty colors beside a preview of the Vicinae launcher and controls for adjusting the new theme" />
+      <figcaption class="doc-meta">How a Kitty terminal theme looks in Vicinae</figcaption>
+    </figure></div>
+

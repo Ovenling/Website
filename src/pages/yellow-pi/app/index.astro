@@ -1,0 +1,47 @@
+---
+import favicon from './_converter/assets/favicon.png?url';
+import stylesheet from './_converter/src/app.css?url';
+
+// This document supplies its own head to keep the converter free of site-wide scripts.
+export const partial = true;
+
+const title = 'Yellow π — Theme converter';
+const description = 'Convert a color theme for another app, preview the colors, and adjust the contrast. Your files stay in your browser.';
+const csp = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  'font-src data:',
+  "connect-src 'none'",
+  'worker-src blob:',
+  "object-src 'none'",
+  "frame-src 'none'",
+  "media-src 'none'",
+  "manifest-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+---
+
+<Fragment set:html={'<!doctype html>'} />
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL('/yellow-pi/app/', Astro.site)} />
+    <link rel="icon" type="image/png" href={favicon} />
+    <link rel="stylesheet" href={stylesheet} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="app" data-about-href="/yellow-pi/"></div>
+    <noscript>Yellow π needs JavaScript to convert themes in your browser.</noscript>
+    <script>
+      import './_converter/src/main';
+    </script>
+  </body>
+</html>

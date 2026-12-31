@@ -1,0 +1,17 @@
+{
+  "name": "Harbor",
+  "base": "dark",
+  "overrides": {
+    "claude": "#7EB8DA",
+    "text": "#E4EAF0",
+    "inactive": "#8799AA",
+    "promptBorder": "#516577",
+    "planMode": "#7CBEB6",
+    "success": "#9ABE82",
+    "error": "#E08086",
+    "warning": "ansi:yellow",
+    "userMessageBackground": "#222F3D",
+    "diffAdded": "#263D32",
+    "diffRemoved": "#422D34"
+  }
+}

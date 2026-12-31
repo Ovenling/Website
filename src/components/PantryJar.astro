@@ -1,0 +1,139 @@
+---
+interface Props { item: string }
+const {item} = Astro.props;
+---
+<span class="glass-jar" aria-hidden="true">
+  <img class="vessel" src="/images/dive/jar.webp" width="530" height="600" alt="" />
+  <span class="load">
+    <img src={'/images/dive/'+item+'.webp'} alt="" />
+  </span>
+  <span class="glass"></span>
+  <span class="lid"></span>
+</span>
+<style>
+  .glass-jar {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 53/60;
+    --jar: url('/images/dive/jar.webp');
+    --reflection: rgba(255, 255, 255, 0.72);
+    --tint: rgba(97, 160, 174, 0.12);
+    --shade: rgba(38, 14, 42, 0.35);
+    --lift: 0;
+    --open: clamp(0, calc(var(--lift) * 4), 1);
+  }
+  .glass-jar > .vessel,
+  .glass,
+  .lid {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: none !important;
+  }
+  .vessel {
+    clip-path: inset(32% 1.5% 0);
+  }
+  .glass-jar:before {
+    content: '';
+    position: absolute;
+    inset: 28% 14% auto;
+    height: 5%;
+    background: var(--shadow);
+    box-shadow: inset 0 0 0 2px var(--milk);
+    border-radius: 50%;
+  }
+  .glass-jar:after {
+    content: '';
+    position: absolute;
+    inset: auto 19% 9%;
+    height: 9%;
+    z-index: -1;
+    background: radial-gradient(ellipse, var(--shade), transparent 68%);
+    opacity: calc(1 - var(--lift));
+  }
+  .vessel {
+    z-index: -2;
+  }
+  .lid {
+    background: var(--jar) center/contain no-repeat;
+    clip-path: inset(0 1.5% 67.7%);
+    transform: translate(calc(55% * var(--open)), calc(-26% * var(--open)))
+      rotate(calc(45deg * var(--open)));
+    transform-origin: top center;
+  }
+  .load {
+    position: absolute;
+    left: 17%;
+    width: 66%;
+    height: 56%;
+    bottom: 11%;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    transform: translateY(calc(-124% * var(--lift))) scale(calc(1 - 0.27 * var(--lift)))
+      rotate(calc(-12deg * var(--lift)));
+    transform-origin: bottom;
+  }
+  .load img {
+    width: auto;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 2px var(--shade)) !important;
+  }
+  /* The rim, foot and vertical window reflections are in front of the contents. */
+  .glass {
+    background: var(--jar) center/contain no-repeat;
+    clip-path: inset(32% 1.5% 0);
+    mask-image:
+      linear-gradient(to right, black 6%, transparent 29% 70%, black 95%),
+      linear-gradient(to top, black 7%, transparent 16% 61%, black 72%);
+  }
+  .glass:after {
+    content: '';
+    position: absolute;
+    inset: 32% 4% 6%;
+    border-radius: 23% / 17%;
+    background: linear-gradient(
+      90deg,
+      var(--tint),
+      var(--reflection) 16%,
+      transparent 22% 76%,
+      var(--reflection) 89%,
+      var(--tint)
+    );
+  }
+  .glass-jar .load:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: calc(1 - var(--lift));
+    background: linear-gradient(90deg, var(--reflection), transparent 18% 77%, var(--reflection));
+    mask-image: linear-gradient(transparent, black 24% 85%, transparent);
+  }
+  :global(.shelf button[aria-pressed='false']) .glass-jar {
+    --lift: 1;
+  }
+  :global(.playing .shelf button[aria-pressed='true']) .glass-jar {
+    --lift: clamp(0, calc(var(--arrive) * 3.8), 1);
+  }
+  :global(.story-motion .pantry-features) .glass-jar {
+    --lift: clamp(0, calc((var(--entry) - 0.12) * 1.8), 1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.playing .shelf button[aria-pressed='false']) .lid {
+      transition: transform 0.25s ease-out;
+    }
+    :global(.playing .shelf button[aria-pressed='false']) .load {
+      transition: transform 0.4s 0.19s;
+    }
+    :global(.playing .shelf button:focus) .load {
+      transition: transform 0.4s;
+    }
+    :global(.playing .shelf button:focus) .lid {
+      transition: transform 0.25s 0.34s;
+    }
+  }
+</style>

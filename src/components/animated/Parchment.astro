@@ -1,0 +1,37 @@
+---
+import ProductPoster from '../../components/ProductPoster.astro';
+import ProductFeatures from '../../components/ProductFeatures.astro';
+
+import { features } from '../../features/parchment';
+---
+  <ProductPoster titleId="notebook-title">
+    <div class="recipe-book">
+      <div class="poster-lead flyleaf">
+        <h1 id="notebook-title">A notebook<br/>for every day.</h1>
+        <div class="brief"><p>Write a few lines before bed, save a favorite recipe, or make a packing list for the weekend. Parchment works offline on Linux, Windows, and Android.</p><div class="poster-links"><a href="/parchment/docs/">Documentation</a><a href="#features">See features</a></div></div>
+      </div>
+      <div class="poster-art notebook-leaf">
+        <nav aria-label="Notebook tabs"><a href="#features">Inside</a><a href="#notebook-example-title">Cookbook</a><a href="#themes">Themes</a></nav>
+        <span>Sunday apple cake</span>
+        <div class="poster-screen"><figure>
+      <picture>
+        <source media="(max-width: 660px)" srcset="/images/products/parchment/apple-cake-narrow.webp" width="510" height="710" />
+        <img
+          src="/images/products/parchment/themes/graphite.webp"
+          width="1280"
+          height="800"
+          fetchpriority="high"
+          alt="Sunday apple cake notes with a tip about arranging apple slices and a checklist for the next bake"
+        />
+      </picture>
+      <figcaption class="doc-meta">Sunday apple cake in Graphite, the default theme. <a href="#themes">Explore all themes</a></figcaption>
+    </figure></div>
+      </div>
+    </div>
+  </ProductPoster>
+
+  <section class="notebook-features wrap" id="features" aria-labelledby="notebook-features-title">
+    <h2 class="section-title" id="notebook-features-title">Inside Parchment.</h2>
+    <ProductFeatures product="parchment" features={features} width={1100} height={735} />
+  </section>
+

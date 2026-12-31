@@ -1,0 +1,26 @@
+palette = 'harbor'
+format = '$directory$git_branch$git_status$character'
+add_newline = false
+[palettes.harbor]
+background = '#18212b'
+foreground = '#e4eaf0'
+blue = '#80aadd'
+green = '#82b580'
+red = '#d86767'
+magenta = '#b69cd8'
+[directory]
+style = 'bold fg:blue bg:background'
+truncation_length = 3
+[git_branch]
+style = 'fg:magenta'
+[git_status]
+style = 'yellow'
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+[cmd_duration]
+style = 'bold fg:#dfbc6b bg:background'
+[custom.example]
+command = 'printf example'
+when = false
+style = 'italic blue'

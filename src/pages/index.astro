@@ -1,0 +1,309 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Animated from '../components/animated/Home.astro';
+import EditionImage from '../components/EditionImage.astro';
+import CoffeeSwitch from '../components/CoffeeSwitch.astro';
+import Note from '../components/Note.astro';
+import '../styles/coffee.css';
+
+// Keep Cookie Factory's card ready to restore when it returns to the showcase.
+const showCookieFactory = false;
+---
+
+<SiteLayout bodyClass="classic">
+  <!-- The print illustrations normally blend into the paper. Give their
+       snapshots transparent edges while they travel over the dark tunnel. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="lift-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -5 -4 11.7 0" />
+    </filter>
+  </svg>
+  <div id="edition">
+  <a class="skip-link" href="#projects">
+    Skip to projects
+  </a>
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <a class="brand" href="#top" aria-label="Ovenling home">
+        <EditionImage
+          src="/images/wordmark.png"
+          alt="ovenl.ing"
+          width="1148"
+          height="258"
+          fetchpriority="high"
+        />
+      </a>
+      <h1>Software from my kitchen.</h1>
+      <CoffeeSwitch />
+    </div>
+  </header>
+  <main class="projects" id="projects" aria-label="Ovenling projects">
+    <div class="primary-projects">
+      <article
+        class="project cookie-cutter"
+        id="cookie-cutter"
+        aria-labelledby="cookie-cutter-title"
+      >
+        <h2 class="project-title" id="cookie-cutter-title">
+          <a class="project-title-link" href="/cookie-cutter/">Cookie <span>Cutter</span></a>
+        </h2>
+        <p class="category"><span>Screenshots</span></p>
+        <p class="project-summary">
+          Mark up a screenshot.
+        </p>
+
+        <p class="project-description">
+          Capture your screen or a single window. Add an arrow, highlight a
+          detail, or cover a name before sharing.
+        </p>
+        <EditionImage
+          class="project-art"
+          src="/images/cookie-cutter.webp"
+          alt="A metal star-shaped cookie cutter beside a star biscuit and crumbs."
+          width="806"
+          height="654"
+          fetchpriority="high"
+        />
+        <Note class="cookie-note">
+          This bit,
+          <br />
+          right here.
+        </Note>
+      </article>
+      <article
+        class="project swirl"
+        id="swirl"
+        aria-labelledby="swirl-title"
+      >
+        <h2 class="project-title" id="swirl-title">
+          <a class="project-title-link" href="/swirl/">Swirl</a>
+        </h2>
+        <p class="category"><span>Radial menu</span></p>
+        <p class="project-summary">
+          Press, steer, release.
+        </p>
+        <p class="project-description">
+          Arrange your favorite apps and shortcuts in a circle around the pointer.
+        </p>
+        <EditionImage
+          class="project-art"
+          src="/images/swirl.webp"
+          alt="A cinnamon roll with a deep spiral."
+          width="472"
+          height="320"
+        />
+        <Note class="swirl-note">
+          Going in
+          <br />
+          circles.
+        </Note>
+      </article>
+    </div>
+    <div class="additional-projects">
+      <article class="project shelf-project layercake" id="layercake" aria-labelledby="layercake-title">
+        <div class="shelf-project-heading">
+          <h2 class="project-title" id="layercake-title">
+            <a class="project-title-link" href="/layercake/">Layercake</a>
+          </h2>
+          <p class="category"><span>Video engine</span></p>
+        </div>
+        <div class="shelf-project-copy">
+          <p class="project-summary">Make videos with code.</p>
+          <p class="project-description">
+            Write a few lines of Lua to slide a title into view or draw a chart bar by bar.
+          </p>
+          <Note class="shelf-note">Just one more frame.</Note>
+        </div>
+        <EditionImage
+          class="shelf-project-art"
+          src="/images/layercake.webp"
+          alt="A slice of cake with pink layers, icing, and a cherry."
+          width="584"
+          height="382"
+        />
+      </article>
+      <article class="project shelf-project parchment" id="parchment" aria-labelledby="parchment-title">
+        <div class="shelf-project-heading">
+          <h2 class="project-title" id="parchment-title">
+            <a class="project-title-link" href="/parchment/">Parchment</a>
+          </h2>
+          <p class="category"><span>Notes and lists</span></p>
+        </div>
+        <div class="shelf-project-copy">
+          <p class="project-summary">A notebook for every day.</p>
+          <p class="project-description">
+            Keep a journal, save recipes, or plan your next trip. Works offline on Linux, Windows, and Android.
+          </p>
+          <Note class="shelf-note">Jot it down.</Note>
+        </div>
+        <EditionImage
+          class="shelf-project-art"
+          src="/images/parchment.webp"
+          alt="A green recipe notebook with handwritten cards, a tomato, and a sprig of rosemary."
+          width="1598"
+          height="984"
+          loading="lazy"
+        />
+      </article>
+    </div>
+    <div class="additional-projects">
+      <article class="project shelf-project rolling-pin" id="rolling-pin" aria-labelledby="rolling-pin-title">
+        <div class="shelf-project-heading">
+          <h2 class="project-title" id="rolling-pin-title">
+            <a class="project-title-link" href="/rolling-pin/">Rolling Pin</a>
+          </h2>
+          <p class="category"><span>Floating images</span></p>
+        </div>
+        <div class="shelf-project-copy">
+          <p class="project-summary">Keep it in view.</p>
+          <p class="project-description">
+            Pin a photo above your drawing app. Fade it and turn on
+            Click through to trace the outline.
+          </p>
+          <Note class="shelf-note">Stay right there.</Note>
+        </div>
+        <EditionImage
+          class="shelf-project-art"
+          src="/images/rolling-pin.webp"
+          alt="A wooden rolling pin resting on a small sheet of dough dusted with flour."
+          width="900"
+          height="675"
+          loading="lazy"
+        />
+      </article>
+      <article class="project shelf-project pantry" id="pantry" aria-labelledby="pantry-title">
+        <div class="shelf-project-heading">
+          <h2 class="project-title" id="pantry-title">
+            <a class="project-title-link" href="/pantry/">Pantry</a>
+          </h2>
+          <p class="category"><span>Desktop shelf</span></p>
+        </div>
+        <div class="shelf-project-copy">
+          <p class="project-summary">Keep things within reach.</p>
+          <p class="project-description">
+            Drop files, photos, notes, and links onto a shelf. They’ll be there
+            when you come back, ready to drag into another app.
+          </p>
+          <Note class="shelf-note">For later.</Note>
+        </div>
+        <EditionImage
+          class="shelf-project-art"
+          src="/images/pantry.webp"
+          alt="Glass pantry jars filled with biscuits and flour, with red lids and a few crumbs."
+          width="900"
+          height="675"
+          loading="lazy"
+        />
+      </article>
+    </div>
+    <div class="additional-projects">
+      {showCookieFactory && (
+        <article class="project shelf-project cookie-factory" id="cookie-factory" aria-labelledby="cookie-factory-title">
+          <div class="shelf-project-heading">
+            <h2 class="project-title" id="cookie-factory-title">Cookie Factory</h2>
+            <p class="category"><span>Image processing</span></p>
+          </div>
+          <div class="shelf-project-copy">
+            <p class="project-summary">One recipe. A whole batch.</p>
+            <p class="project-description">
+              Connect image operations, preview the result, and export a batch
+              as PNG or JPEG. Save recipes and revisit past runs.
+            </p>
+            <Note class="shelf-note">Batch it.</Note>
+          </div>
+          <EditionImage
+            class="shelf-project-art"
+            src="/images/cookie-factory.webp"
+            alt="A cream and red cookie-making machine with three biscuits on its conveyor."
+            width="900"
+            height="675"
+            loading="lazy"
+          />
+        </article>
+      )}
+      <article class="project shelf-project toast" id="toast" aria-labelledby="toast-title">
+        <div class="shelf-project-heading">
+          <h2 class="project-title" id="toast-title">
+            <a class="project-title-link" href="/toast/">Toast</a>
+          </h2>
+          <p class="category"><span>Android signs</span></p>
+        </div>
+        <div class="shelf-project-copy">
+          <p class="project-summary">Say it big.</p>
+          <p class="project-description">
+            Turn your phone into a sign. Hold up a name at the airport or wish
+            a friend happy birthday across a crowded room. Works offline on Android.
+          </p>
+          <Note class="shelf-note">Show it.</Note>
+        </div>
+        <EditionImage
+          class="shelf-project-art"
+          src="/images/toast.webp"
+          alt="A golden slice of toast with melting butter and a few crumbs."
+          width="900"
+          height="675"
+          loading="lazy"
+        />
+      </article>
+      <article class="project shelf-project yellow-pi" id="yellow-pi" aria-labelledby="yellow-pi-title">
+        <div class="shelf-project-heading">
+          <h2 class="project-title" id="yellow-pi-title" aria-label="Yellow Pi">
+            <a class="project-title-link" href="/yellow-pi/">Yellow <span class="pi-symbol">π</span></a>
+          </h2>
+          <p class="category"><span>Theme conversion</span></p>
+        </div>
+        <div class="shelf-project-copy">
+          <p class="project-summary">Convert color themes between apps.</p>
+          <p class="project-description">
+            Like the colors in your terminal? Try them in your editor, tweak a
+            shade or two, and download the new theme. It all runs in your browser.
+          </p>
+          <a class="project-link" href="/yellow-pi/app/">
+            Open converter
+          </a>
+          <Note class="shelf-note yellow-pi-note">
+            Take your
+            <br />
+            colors along.
+          </Note>
+        </div>
+        <EditionImage
+          class="shelf-project-art"
+          src="/images/yellow-pi.webp"
+          alt="A yellow chemical vial with a golden cap and the mathematical symbol π on its label."
+          width="900"
+          height="900"
+          loading="lazy"
+        />
+      </article>
+    </div>
+  </main>
+  <footer class="home-footer">
+    <div class="home-notices">
+      <p>These tools are still in development. Expect bugs before version 1.0. Updates may break older setups.</p>
+      <p>Disclaimer: These tools are made with AI.</p>
+    </div>
+  </footer>
+  </div>
+  <template id="other-edition"><Animated /></template>
+  <script is:inline>
+    // SVG timelines can keep running even when motion settings hide the steam.
+    const steam = document.querySelector('.coffee-corner .steam');
+    new IntersectionObserver((entries) => {
+      if (entries.at(-1).isIntersecting) steam.unpauseAnimations();
+      else steam.pauseAnimations();
+    }).observe(steam);
+
+    // Swap the actual nodes so the inactive site has no live IDs or controls.
+    function switchEdition() {
+      const edition = document.getElementById('edition');
+      const other = document.getElementById('other-edition').content;
+      const next = [...other.childNodes];
+      other.replaceChildren(...edition.childNodes);
+      edition.replaceChildren(...next);
+      document.body.className = document.documentElement.classList.contains('coffee') ? 'dive' : 'classic';
+    }
+    if (document.documentElement.classList.contains('coffee')) switchEdition();
+  </script>
+  <script src="../coffee.ts"></script>
+</SiteLayout>
