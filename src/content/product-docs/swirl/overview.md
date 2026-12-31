@@ -24,7 +24,7 @@ If you disabled automatic startup, [start the listener manually](/swirl/docs/sho
 
 ## Linux on X11 or Wayland
 
-On x86-64 Linux, choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44 or 45.
+On x86-64 Linux, choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44.
 
 For NixOS and Home Manager, see [managed settings](/swirl/docs/configuration/#work-with-managed-settings). To download prebuilt packages, [enable the Ovenling Cachix substituter on NixOS](/swirl/docs/configuration/#enable-cachix-on-nixos).
 

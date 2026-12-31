@@ -26,7 +26,7 @@ To upgrade or uninstall, finish editing and close Settings first. Uninstalling k
 
 ## Linux on X11 or Wayland
 
-On x86-64 Linux, choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44 or 45.
+On x86-64 Linux, choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44.
 
 For NixOS or Home Manager, see [Configure with Nix](/cookie-cutter/docs/configuration/#configure-with-nix). To download prebuilt packages, [enable the Ovenling Cachix substituter on NixOS](/cookie-cutter/docs/configuration/#enable-cachix-on-nixos).
 

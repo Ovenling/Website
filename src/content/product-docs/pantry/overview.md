@@ -40,7 +40,7 @@ $pantry = "$env:LOCALAPPDATA\Programs\Pantry\pantry.exe"
 
 ### Linux x86-64
 
-Choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44 or 45. Both work on X11 and Wayland. Install the package for your distribution, then open **Pantry Settings** from the application menu or run `pantry toggle`.
+Choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44. Both work on X11 and Wayland. Install the package for your distribution, then open **Pantry Settings** from the application menu or run `pantry toggle`.
 
 For NixOS or Home Manager, see [Set defaults with Nix](/pantry/docs/settings-and-storage/#set-defaults-with-nix). To download prebuilt packages, [enable the Ovenling Cachix substituter on NixOS](/pantry/docs/settings-and-storage/#enable-cachix-on-nixos).
 

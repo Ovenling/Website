@@ -10,7 +10,7 @@ Choose the package for your device. Compare its checksum with the entry in `SHA2
 
 ### Linux
 
-On an x86-64 desktop, choose the **DEB** for Debian 13 or Ubuntu 26.04, or the **RPM** for Fedora 44 or 45. Match the distribution and version in the filename. Open the package with your software installer, then launch **Parchment** from the desktop menu. Right-click the launcher for **Quick capture**.
+On an x86-64 desktop, choose the **DEB** for Debian 13 or Ubuntu 26.04, or the **RPM** for Fedora 44. Match the distribution and version in the filename. Open the package with your software installer, then launch **Parchment** from the desktop menu. Right-click the launcher for **Quick capture**.
 
 With **Nix** flakes enabled, run `nix run path:.` from the Parchment source directory to try it or `nix profile add path:.` to install it. For [background sync](/parchment/docs/sync-and-security/#start-the-linux-sync-service), you can also install Parchment with its NixOS or Home Manager module.
 

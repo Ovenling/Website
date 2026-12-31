@@ -33,7 +33,7 @@ Before updating or uninstalling, save any pins you want to keep. Right-click the
 
 ### Linux x86-64
 
-Choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44 or 45.
+Choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44.
 
 For NixOS or Home Manager, see [Configure with Nix](/rolling-pin/docs/configuration/#configure-with-nix). To download prebuilt packages, [enable the Ovenling Cachix substituter on NixOS](/rolling-pin/docs/configuration/#enable-cachix-on-nixos).
 
