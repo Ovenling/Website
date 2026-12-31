@@ -54,8 +54,12 @@ and the Yellow π converter each have a single edition.
   chapters. Check new headings with **Ctrl+K** on a documentation page.
 - `src/components/Note.astro` renders handwritten notes. `src/styles/` contains
   the responsive styles and local font declarations.
-- `src/layouts/SiteLayout.astro` sets document metadata and font preloads.
-  `src/layouts/ProductLayout.astro` provides the product masthead and footer.
+- `src/components/PageMetadata.astro` sets document metadata and Open Graph tags
+  for the site and the Yellow π converter. Store 1200 × 630 JPEG previews in
+  `public/images/og/` and set their alt text in the component. Product pages
+  and their documentation share the image named after the product slug.
+- `src/layouts/SiteLayout.astro` sets font preloads. `src/layouts/ProductLayout.astro`
+  provides the product masthead and footer.
 - `public/images/` holds the illustrations and wordmark. Keep icons and
   screenshots in `public/images/products/` and fonts and licenses in `public/fonts/`.
 - `src/pages/yellow-pi/app/` contains the converter route and license notices

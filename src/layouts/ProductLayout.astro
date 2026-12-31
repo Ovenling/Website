@@ -35,7 +35,7 @@ const title = `${chapterTitle ?? name} — Ovenling`;
 const hasDocs = !chapterTitle && (await getCollection('productDocs', (entry) => entry.id === `${slug}/overview`)).length > 0;
 ---
 
-<SiteLayout title={title} description={description} bodyClass="product-site" editions={!chapterTitle}>
+<SiteLayout {title} {description} product={slug} bodyClass="product-site" editions={!chapterTitle}>
   <Fragment slot="head">{!chapterTitle && <script is:inline data-styles={showcase}>
     if (document.documentElement.classList.contains('coffee')) {
       const link = document.createElement('link');

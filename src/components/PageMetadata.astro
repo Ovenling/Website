@@ -1,0 +1,42 @@
+---
+import { imageDimensions } from '../lib/image-dimensions.mjs';
+
+interface Props {
+  title: string;
+  description: string;
+  product?: string;
+}
+
+const { title, description, product } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const previewAlt: Record<string, string> = {
+  ovenling: 'The Ovenling wordmark above a bread oven, a computer, and pastries.',
+  'cookie-cutter': 'Cookie Cutter — Screenshots. A star-shaped biscuit and its matching cutter.',
+  swirl: 'Swirl — Radial menu. A cinnamon roll with a deep spiral.',
+  layercake: 'Layercake — Video engine. A slice of pink layer cake topped with a cherry.',
+  parchment: 'Parchment — Notes and lists. A green notebook with handwritten recipe cards.',
+  'rolling-pin': 'Rolling Pin — Floating images. A wooden rolling pin on a sheet of dough.',
+  pantry: 'Pantry — Desktop shelf. Two glass jars filled with biscuits and flour.',
+  toast: 'Toast — Android signs. A slice of toast with melting butter.',
+  'yellow-pi': 'Yellow π — Theme conversion. A golden vial with π on its label.',
+};
+const preview = product && previewAlt[product] ? product : 'ovenling';
+const image = `/images/og/${preview}.jpg`;
+const { width, height } = await imageDimensions(image);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:site_name" content="Ovenling" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content={String(width)} />
+<meta property="og:image:height" content={String(height)} />
+<meta property="og:image:alt" content={previewAlt[preview]} />
+<meta name="twitter:card" content="summary_large_image" />

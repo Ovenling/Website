@@ -1,4 +1,5 @@
 ---
+import PageMetadata from '../../../components/PageMetadata.astro';
 import favicon from './_converter/assets/favicon.png?url';
 import stylesheet from './_converter/src/app.css?url';
 
@@ -31,11 +32,9 @@ const csp = [
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <link rel="canonical" href={new URL('/yellow-pi/app/', Astro.site)} />
+    <PageMetadata {title} {description} product="yellow-pi" />
     <link rel="icon" type="image/png" href={favicon} />
     <link rel="stylesheet" href={stylesheet} />
-    <title>{title}</title>
   </head>
   <body>
     <div id="app" data-about-href="/yellow-pi/"></div>
