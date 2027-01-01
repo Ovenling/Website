@@ -25,7 +25,7 @@ These guides follow Layercake 0.1.0. If a scene from an older build won’t open
 [Download Layercake](https://github.com/Ovenling/Layercake/releases/latest) for Windows or Linux. The package includes the Rust renderer, the Preview editor, and the media libraries. You don’t need to install the `ffmpeg` or `ffprobe` commands.
 
 - On **Windows 11 x64**, run the per-user installer and open **Layercake** from Start. Setup offers a desktop shortcut and leaves `PATH` unchanged. For PowerShell commands, see [your first composition](/layercake/docs/first-composition/#inspect-frame-73).
-- On **Debian 13**, **Ubuntu 26.04** or **Fedora 44** for x86-64, install the matching package with `sudo apt install ./filename.deb` or `sudo dnf install ./filename.rpm`, using the downloaded filename. Open **Layercake Preview** or run `layercake-preview` to choose a file.
+- On **Ubuntu 26.04** or **Fedora 44** for x86-64, install the matching package with `sudo apt install ./filename.deb` or `sudo dnf install ./filename.rpm`, using the downloaded filename. Open **Layercake Preview** or run `layercake-preview` to choose a file.
 - **Nix** supports x86-64 and ARM64 Linux. From a Layercake checkout, run `nix run .` to choose a file or `nix run .#layercake -- demo.motion.lua` to open a composition saved as `demo.motion.lua`.
 
 For a declarative Nix install, add Layercake as a flake input named `layercake`. Import `inputs.layercake.nixosModules.default` in NixOS or `inputs.layercake.homeManagerModules.default` in Home Manager and set `programs.layercake.enable = true;`. Open **Layercake Preview** from the menu or run `layercake`.
