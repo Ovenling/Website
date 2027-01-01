@@ -1,0 +1,69 @@
+{
+  "cookie-cutter": {
+    "tag": "v0.1.1",
+    "date": "2027-01-01T00:15:56Z",
+    "sizes": {
+      "windows": 6097027,
+      "ubuntu": 9558002,
+      "debian": 9014792,
+      "fedora": 9892589
+    }
+  },
+  "swirl": {
+    "tag": "v0.1.1",
+    "date": "2027-01-01T01:01:21Z",
+    "sizes": {
+      "windows": 8078321,
+      "ubuntu": 9827540,
+      "debian": 9305360,
+      "fedora": 11438068
+    }
+  },
+  "layercake": {
+    "tag": "v0.1.2",
+    "date": "2027-01-01T01:44:56Z",
+    "sizes": {
+      "windows": 135490128,
+      "ubuntu": 65021632,
+      "fedora": 64349033
+    }
+  },
+  "parchment": {
+    "tag": "v0.1.2",
+    "date": "2027-01-01T01:49:28Z",
+    "sizes": {
+      "windows": 33153641,
+      "ubuntu": 32721974,
+      "debian": 31454148,
+      "fedora": 33947844,
+      "android": 74236329
+    }
+  },
+  "rolling-pin": {
+    "tag": "v0.1.2",
+    "date": "2027-01-01T01:27:27Z",
+    "sizes": {
+      "windows": 6794203,
+      "ubuntu": 8784484,
+      "debian": 8173928,
+      "fedora": 11403072
+    }
+  },
+  "pantry": {
+    "tag": "v0.1.1",
+    "date": "2027-01-01T00:29:32Z",
+    "sizes": {
+      "windows": 9994872,
+      "ubuntu": 11112490,
+      "debian": 10555320,
+      "fedora": 12848015
+    }
+  },
+  "toast": {
+    "tag": "v0.1.1",
+    "date": "2027-01-01T00:15:20Z",
+    "sizes": {
+      "android": 3546764
+    }
+  }
+}
