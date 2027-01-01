@@ -26,7 +26,7 @@ If you disabled automatic startup, [start the listener manually](/swirl/docs/sho
 
 On x86-64 Linux, choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44.
 
-For NixOS and Home Manager, see [managed settings](/swirl/docs/configuration/#work-with-managed-settings). To download prebuilt packages, [enable the Ovenling Cachix substituter on NixOS](/swirl/docs/configuration/#enable-cachix-on-nixos).
+[Install on NixOS with or without Cachix](/swirl/docs/configuration/#install-on-nixos). For Home Manager, see [managed settings](/swirl/docs/configuration/#work-with-managed-settings).
 
 - **X11** works with or without a compositing manager. Compositing adds translucent edges and shadows.
 - **Wayland** takes priority when both displays are available. Swirl supports Hyprland, Sway, Niri, KDE Plasma with KWin, MangoWC, LabWC, and Wayfire. On GNOME Shell 50, sign out and back in, then run `gnome-extensions enable ing.ovenl.swirl`. The companion extension in both packages supports Shell 50 only.

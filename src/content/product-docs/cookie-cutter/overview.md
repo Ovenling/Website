@@ -28,7 +28,7 @@ To upgrade or uninstall, finish editing and close Settings first. Uninstalling k
 
 On x86-64 Linux, choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44.
 
-For NixOS or Home Manager, see [Configure with Nix](/cookie-cutter/docs/configuration/#configure-with-nix). To download prebuilt packages, [enable the Ovenling Cachix substituter on NixOS](/cookie-cutter/docs/configuration/#enable-cachix-on-nixos).
+[Install on NixOS with or without Cachix](/cookie-cutter/docs/configuration/#install-on-nixos). For Home Manager, see [Configure with Nix](/cookie-cutter/docs/configuration/#configure-with-nix).
 
 The DEB and RPM packages start the user service at your next sign-in on desktops that use the systemd graphical session. The Linux capture command needs this service running. To start it now, run these commands in a desktop terminal.
 

@@ -35,7 +35,7 @@ Before updating or uninstalling, save any pins you want to keep. Right-click the
 
 Choose the DEB for Debian 13 or Ubuntu 26.04, or the RPM for Fedora 44.
 
-For NixOS or Home Manager, see [Configure with Nix](/rolling-pin/docs/configuration/#configure-with-nix). To download prebuilt packages, [enable the Ovenling Cachix substituter on NixOS](/rolling-pin/docs/configuration/#enable-cachix-on-nixos).
+[Install on NixOS with or without Cachix](/rolling-pin/docs/configuration/#install-on-nixos). For Home Manager, see [Configure with Nix](/rolling-pin/docs/configuration/#configure-with-nix).
 
 - **X11** — Pins work without a desktop extension. Partial transparency requires a compositing manager.
 - **Wayland** — Your desktop needs layer-shell support or, on GNOME Shell 50, the [companion extension](/rolling-pin/docs/desktop-integration/#use-rolling-pin-on-gnome). Rolling Pin prefers Wayland when both displays are available.
