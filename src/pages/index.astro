@@ -1,4 +1,5 @@
 ---
+import Download from '../components/Download.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Animated from '../components/animated/Home.astro';
 import EditionImage from '../components/EditionImage.astro';
@@ -47,7 +48,7 @@ const showCookieFactory = false;
         <h2 class="project-title" id="cookie-cutter-title">
           <a class="project-title-link" href="/cookie-cutter/">Cookie <span>Cutter</span></a>
         </h2>
-        <p class="category"><span>Screenshots</span></p>
+        <p class="category"><span>Screenshots</span><Download slug="cookie-cutter" compact /></p>
         <p class="project-summary">
           Mark up a screenshot.
         </p>
@@ -78,7 +79,7 @@ const showCookieFactory = false;
         <h2 class="project-title" id="swirl-title">
           <a class="project-title-link" href="/swirl/">Swirl</a>
         </h2>
-        <p class="category"><span>Radial menu</span></p>
+        <p class="category"><span>Radial menu</span><Download slug="swirl" compact /></p>
         <p class="project-summary">
           Press, steer, release.
         </p>
@@ -105,7 +106,7 @@ const showCookieFactory = false;
           <h2 class="project-title" id="layercake-title">
             <a class="project-title-link" href="/layercake/">Layercake</a>
           </h2>
-          <p class="category"><span>Video engine</span></p>
+          <p class="category"><span>Video engine</span><Download slug="layercake" compact /></p>
         </div>
         <div class="shelf-project-copy">
           <p class="project-summary">Make videos with code.</p>
@@ -127,7 +128,7 @@ const showCookieFactory = false;
           <h2 class="project-title" id="parchment-title">
             <a class="project-title-link" href="/parchment/">Parchment</a>
           </h2>
-          <p class="category"><span>Notes and lists</span></p>
+          <p class="category"><span>Notes and lists</span><Download slug="parchment" compact /></p>
         </div>
         <div class="shelf-project-copy">
           <p class="project-summary">A notebook for every day.</p>
@@ -152,7 +153,7 @@ const showCookieFactory = false;
           <h2 class="project-title" id="rolling-pin-title">
             <a class="project-title-link" href="/rolling-pin/">Rolling Pin</a>
           </h2>
-          <p class="category"><span>Floating images</span></p>
+          <p class="category"><span>Floating images</span><Download slug="rolling-pin" compact /></p>
         </div>
         <div class="shelf-project-copy">
           <p class="project-summary">Keep it in view.</p>
@@ -176,7 +177,7 @@ const showCookieFactory = false;
           <h2 class="project-title" id="pantry-title">
             <a class="project-title-link" href="/pantry/">Pantry</a>
           </h2>
-          <p class="category"><span>Desktop shelf</span></p>
+          <p class="category"><span>Desktop shelf</span><Download slug="pantry" compact /></p>
         </div>
         <div class="shelf-project-copy">
           <p class="project-summary">Keep things within reach.</p>
@@ -226,7 +227,7 @@ const showCookieFactory = false;
           <h2 class="project-title" id="toast-title">
             <a class="project-title-link" href="/toast/">Toast</a>
           </h2>
-          <p class="category"><span>Android signs</span></p>
+          <p class="category"><span>Android signs</span><Download slug="toast" compact /></p>
         </div>
         <div class="shelf-project-copy">
           <p class="project-summary">Say it big.</p>

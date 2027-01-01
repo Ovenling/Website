@@ -1,4 +1,5 @@
 ---
+import Download from '../Download.astro';
 import ProductPoster from '../../components/ProductPoster.astro';
 ---
   <ProductPoster titleId="cake-hero-title">
@@ -29,7 +30,7 @@ import ProductPoster from '../../components/ProductPoster.astro';
         <input class="seek" type="range" min="0" max="1000" value="0" aria-label="Scrub Lava Lagoon" />
         <output aria-live="off">0.00 s</output>
       </div>
-      <div class="brief"><p>Write a scene in Lua, then play it back or step through it one frame at a time.</p><div class="poster-links"><a href="/layercake/docs/">Documentation</a><a href="#features">See features</a></div></div>
+      <div class="brief"><p>Write a scene in Lua, then play it back or step through it one frame at a time.</p><Download /><div class="poster-links"><a href="/layercake/docs/">Documentation</a><a href="#features">See features</a></div></div>
     </div>
   </ProductPoster>
 

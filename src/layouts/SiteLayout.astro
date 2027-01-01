@@ -1,4 +1,5 @@
 ---
+import Downloads from '../components/Downloads.astro';
 import '../styles/global.css';
 import PageMetadata from '../components/PageMetadata.astro';
 import PageMorph from '../components/PageMorph.astro';
@@ -43,6 +44,7 @@ const editions = Astro.props.editions || bodyClass === "classic";
   </head>
   <body class={bodyClass}>
     <slot />
+    {editions && product !== "yellow-pi" && <Downloads />}
     {editions && <script is:inline>
       // Only the selected layout is in the document. Images inside the
       // other edition's template remain inert until the cup is clicked.

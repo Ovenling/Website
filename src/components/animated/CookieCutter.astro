@@ -1,4 +1,5 @@
 ---
+import Download from '../Download.astro';
 import ProductPoster from '../../components/ProductPoster.astro';
 import ProductFeatures from '../../components/ProductFeatures.astro';
 
@@ -23,7 +24,7 @@ import { features } from '../../features/cookie-cutter';
         <figcaption class="doc-meta">A color palette open in Cookie Cutter</figcaption>
       </figure>
       <label class="crop-control">Reveal screenshot <input type="range" min="0" max="100" value="24" /></label>
-      <div class="brief"><p>Capture and mark up screenshots on Linux and Windows 11.</p><div class="poster-links"><a href="/cookie-cutter/docs/">Documentation</a><a href="#features">See features</a></div></div>
+      <div class="brief"><p>Capture and mark up screenshots on Linux and Windows 11.</p><Download /><div class="poster-links"><a href="/cookie-cutter/docs/">Documentation</a><a href="#features">See features</a></div></div>
     </div>
   </ProductPoster>
 

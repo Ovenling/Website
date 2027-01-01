@@ -1,0 +1,23 @@
+---
+import download from 'lucide-static/icons/download.svg?raw';
+import chevron from 'lucide-static/icons/chevron-down.svg?raw';
+import { apps } from '../downloads.mjs';
+interface Props { slug?: string; compact?: boolean }
+const { slug = Astro.url.pathname.split('/')[1], compact } = Astro.props;
+const repo = apps[slug as keyof typeof apps][0];
+const name = repo.replaceAll('-', ' ');
+const href = 'https://github.com/Ovenling/' + repo + '/releases/latest';
+---
+{compact ? (
+  <a class="get-icon" aria-haspopup="dialog" data-choose={slug} href={href} title={'Download ' + name} aria-label={'Download ' + name}>
+    <Fragment set:html={download} />
+  </a>
+) : (
+  <div class="get-app" data-app={slug}>
+    <div class="get-split">
+      <a href={href} aria-haspopup="dialog" data-choose={slug}><Fragment set:html={download} /><span>Download</span><Fragment set:html={chevron} /></a>
+      <button type="button" hidden aria-label="All download options" aria-haspopup="dialog" data-choose={slug}><Fragment set:html={chevron} /></button>
+    </div>
+    <small></small>
+  </div>
+)}

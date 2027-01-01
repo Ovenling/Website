@@ -1,0 +1,39 @@
+name: Refresh download index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/downloads.yml
+      - scripts/update-downloads.mjs
+      - src/downloads.mjs
+permissions:
+  contents: write
+concurrency: download-index
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Validate the latest stable releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/update-downloads.mjs
+      - name: Publish only changed metadata on the download-index branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w src/downloads.json)
+          tree=$(printf '100644 blob %s\tdownloads.json\n' "$blob" | git mktree)
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/download-index; then
+            git fetch --depth=1 origin refs/heads/download-index
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then exit 0; fi
+            parent=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'chore: refresh download index')
+          git push origin "$commit:refs/heads/download-index"

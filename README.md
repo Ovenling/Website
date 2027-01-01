@@ -90,3 +90,17 @@ Cloudflare. The site needs no server entry point or Astro Cloudflare adapter.
 
 After building, run `npx wrangler deploy --dry-run` to check the configuration
 without publishing.
+
+## Downloads
+
+Both editions use the same release links. GitHub Actions checks all seven
+stable releases hourly and on manual dispatch. It publishes a small
+`downloads.json` on the `download-index` branch only when metadata changes.
+Installers stay on GitHub Releases. The browser uses the bundled snapshot
+until a newer index is available. Without JavaScript, download links open
+the latest release on GitHub.
+
+Run `node scripts/update-downloads.mjs` to refresh the bundled snapshot
+before a site build. If a package name or supported platform changes, update
+`src/downloads.mjs` and the corresponding label in `src/downloads.ts`.
+The index refresh fails if an expected package or checksum file is missing.

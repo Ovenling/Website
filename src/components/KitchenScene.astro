@@ -1,4 +1,5 @@
 ---
+import Download from './Download.astro';
 import PantryJar from './PantryJar.astro';
 import type catalog from '../home-apps.json';
 type App = typeof catalog[number];
@@ -107,6 +108,7 @@ const items = ['cake', 'cutter', 'bun'];
       <p>{app.description}</p>
       <div class="actions">
         <a href={'/'+slug+'/'}>Explore {name}</a>
+        {slug !== "yellow-pi" && <Download {slug} compact />}
         <button popovertarget={slug+'-preview'}>Screenshot</button>
         {slug==='yellow-pi' && <a href="/yellow-pi/app/">Open converter</a>}
       </div>

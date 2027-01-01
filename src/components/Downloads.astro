@@ -1,0 +1,23 @@
+---
+import close from 'lucide-static/icons/x.svg?raw';
+import download from 'lucide-static/icons/download.svg?raw';
+import arrow from 'lucide-static/icons/arrow-up-right.svg?raw';
+import '../styles/downloads.css';
+---
+<dialog id="downloads" aria-labelledby="download-title" closedby="any">
+  <form method="dialog"><button aria-label="Close downloads"><Fragment set:html={close} /></button></form>
+  <h2 id="download-title"></h2>
+  <div class="release-info"></div>
+  <div class="packages"></div>
+  <template>
+    <a><strong></strong><small></small><Fragment set:html={download} /></a>
+  </template>
+  <a class="nix-install">Install on NixOS <Fragment set:html={arrow} /></a>
+  <nav aria-label="Release details">
+    <a class="notes">Release notes</a>
+    <a class="verify">SHA-256 checksums</a>
+    <a class="source">Source code</a>
+    <a class="releases">All releases</a>
+  </nav>
+</dialog>
+<script src="../downloads.ts"></script>

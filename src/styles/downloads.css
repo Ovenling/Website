@@ -1,0 +1,186 @@
+.category .get-icon,
+.actions a.get-icon {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  flex: none;
+  order: 1;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+  margin-left: 4px;
+}
+.get-icon svg,
+.get-app svg,
+#downloads svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.category .get-icon:hover,
+.actions a.get-icon:hover {
+  background: #ffd098;
+  color: #081c30;
+}
+.get-app {
+  margin-block: 18px 4px;
+  font:
+    700 16px/1.25 "DM Sans",
+    sans-serif;
+  letter-spacing: normal;
+}
+.get-split {
+  display: inline-flex;
+  background: #10283a;
+  color: #fffcf5;
+  border-radius: 30px;
+  box-shadow: 0 0 0 1px #fffcf573;
+}
+.get-app .get-split a,
+.get-app .get-split button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 19px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: inherit;
+  text-decoration: none;
+}
+.get-app .get-split button:not([hidden]) {
+  padding: 0 13px;
+  border-left: 1px solid #fffcf55c;
+  border-radius: 0 30px 30px 0;
+  background: transparent;
+}
+.get-split a:not([data-choose]) svg:last-child {
+  display: none;
+}
+.get-split:has(button:not([hidden])) a {
+  border-radius: 30px 0 0 30px;
+}
+.get-app .get-split :is(a, button):hover {
+  background: #28485f;
+  text-decoration: none;
+}
+.get-app small:not(:empty) {
+  display: block;
+  font:
+    600 14px/1.4 "DM Sans",
+    sans-serif;
+  margin-top: 7px;
+}
+.showcase .get-app {
+  margin-block: 14px;
+}
+.showcase .get-app + .poster-links a:first-child {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  text-decoration: underline;
+}
+html:has(#downloads[open]) {
+  overflow: hidden;
+}
+#downloads {
+  width: min(450px, 94vw);
+  max-height: 92dvh;
+  padding: clamp(18px, 4vw, 28px);
+  margin: auto;
+  background: #fffcf5;
+  color: #081c30;
+  border-radius: 22px;
+  font:
+    500 16px/1.35 "DM Sans",
+    sans-serif;
+  text-align: left;
+  box-shadow: 0 15px 80px #081c3040;
+  overscroll-behavior: contain;
+}
+#downloads::backdrop {
+  background: #081c308c;
+}
+#downloads h2 {
+  font:
+    700 clamp(24px, 5vw, 30px) / 1.1 Fraunces,
+    serif;
+  margin: 0 32px 6px 0;
+}
+#downloads button {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#downloads .release-info,
+#downloads small {
+  color: #495965;
+  font-size: 14px;
+}
+#downloads .packages {
+  margin-top: 18px;
+}
+#downloads .packages a,
+#downloads .nix-install:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  padding: 14px 8px;
+  border-top: 1px solid #e1d5c2;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+#downloads small {
+  margin-left: auto;
+  font-weight: 500;
+}
+#downloads .nix-install svg {
+  margin-left: auto;
+}
+#downloads :is(button, .packages a, .nix-install):hover {
+  background: #ffebce;
+}
+#downloads nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding-top: 18px;
+  border-top: 1px solid #e1d5c2;
+}
+#downloads nav a {
+  font-size: 14px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .get-app {
+    font-size: 14px;
+  }
+  .get-app .get-split a {
+    padding-inline: 13px;
+  }
+  #downloads .packages a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  #downloads small {
+    margin-left: 0;
+  }
+  #downloads .packages svg {
+    grid-area: 1 / 2 / 3;
+  }
+}

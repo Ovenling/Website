@@ -1,4 +1,5 @@
 ---
+import Download from '../Download.astro';
 import ProductPoster from '../../components/ProductPoster.astro';
 import ProductFeatures from '../../components/ProductFeatures.astro';
 
@@ -8,7 +9,7 @@ import { features } from '../../features/parchment';
     <div class="recipe-book">
       <div class="poster-lead flyleaf">
         <h1 id="notebook-title">A notebook<br/>for every day.</h1>
-        <div class="brief"><p>Write a few lines before bed, save a favorite recipe, or make a packing list for the weekend. Parchment works offline on Linux, Windows, and Android.</p><div class="poster-links"><a href="/parchment/docs/">Documentation</a><a href="#features">See features</a></div></div>
+        <div class="brief"><p>Write a few lines before bed, save a favorite recipe, or make a packing list for the weekend. Parchment works offline on Linux, Windows, and Android.</p><Download /><div class="poster-links"><a href="/parchment/docs/">Documentation</a><a href="#features">See features</a></div></div>
       </div>
       <div class="poster-art notebook-leaf">
         <nav aria-label="Notebook tabs"><a href="#features">Inside</a><a href="#notebook-example-title">Cookbook</a><a href="#themes">Themes</a></nav>
