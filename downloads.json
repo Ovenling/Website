@@ -29,14 +29,14 @@
     }
   },
   "parchment": {
-    "tag": "v0.1.2",
-    "date": "2027-01-01T01:49:28Z",
+    "tag": "v0.1.3",
+    "date": "2027-01-02T01:20:45Z",
     "sizes": {
-      "windows": 33153641,
-      "ubuntu": 32721974,
-      "debian": 31454148,
-      "fedora": 33947844,
-      "android": 74236329
+      "windows": 33139486,
+      "ubuntu": 32710472,
+      "debian": 31450120,
+      "fedora": 33946146,
+      "android": 74273193
     }
   },
   "rolling-pin": {
